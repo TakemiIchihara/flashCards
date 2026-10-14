@@ -1,13 +1,14 @@
 import {
-  FLASHCARDS,
-  matchCategory,
-  type CategoryType,
+  VerbFlashcards,
+  NounFlashcards,
+  type VerbCategories,
+  type NounCategories,
 } from '@/assets/Flashcards/Flashcards.registry'
 import type { LanguageOptionsType } from '@/assets/Flashcards/Flashcards.type'
 import { LinkWheel } from '@/utils/LinkWheel'
 import { Link } from 'react-router-dom'
 
-const LANGUAGE_LIST = {
+const LANGUAGE_LIST_CONFIG: Record<LanguageOptionsType, LanguageListType> = {
   DE: {
     title: 'German',
     titleColor: '#ffffff',
@@ -23,22 +24,22 @@ const LANGUAGE_LIST = {
     titleColor: '#FFFFFF',
     bgColor: ['#CD002A', '#F4F9FF', '#008C45'],
   },
-  UA: {
-    title: 'Ukrainian',
-    titleColor: '#FFFFFF',
-    bgColor: ['#0057B7', '#FFDD00'],
-  },
+  // UA: {
+  //   title: 'Ukrainian',
+  //   titleColor: '#FFFFFF',
+  //   bgColor: ['#0057B7', '#FFDD00'],
+  // },
   KR: {
     title: 'Korean',
     titleColor: '#FFFFFF',
     bgColor: ['#CD2E3A', '#0F64CD', '#FFFFFF'],
   },
-  ALL: {
-    title: 'GCU',
+  noun: {
+    title: 'Noun',
     titleColor: '#FFFFFF',
-    bgColor: ['#FFDE00', '#FF0000', '#0057B7'],
+    bgColor: ['#FF0000', '#FFDE00', '#008C45', '#0F64CD'],
   },
-} satisfies Record<LanguageOptionsType, LanguageListType>
+}
 
 type LanguageListType = {
   title: string
@@ -46,8 +47,28 @@ type LanguageListType = {
   bgColor: string[]
 }
 
+type CategoryLink = { key: string; label: string; to: string }
+
+const getCategoryLinks = (lang: LanguageOptionsType): CategoryLink[] => {
+  if (lang === 'noun') {
+    return (Object.keys(NounFlashcards) as NounCategories[]).map(
+      (category) => ({
+        key: category,
+        label: NounFlashcards[category].name,
+        to: `flashcards-${lang}/${category}`,
+      })
+    )
+  }
+
+  return (Object.keys(VerbFlashcards) as VerbCategories[]).map((category) => ({
+    key: category,
+    label: VerbFlashcards[category].name,
+    to: `flashcards-${lang}/${category}`,
+  }))
+}
+
 export const HomeLayout = ({ lang }: { lang: LanguageOptionsType }) => {
-  const { title, titleColor, bgColor } = LANGUAGE_LIST[lang]
+  const { title, titleColor, bgColor } = LANGUAGE_LIST_CONFIG[lang]
 
   const gradient = bgColor.length
     ? `linear-gradient(180deg, ${bgColor.join(', ')})`
@@ -55,24 +76,18 @@ export const HomeLayout = ({ lang }: { lang: LanguageOptionsType }) => {
 
   const linkClass = `w-full block tracking-wider rounded-tl-full rounded-bl-full font-semibold shadow-inner shadow-2xl break-words border-violet-500 bg-amber-300 text-[#f8f8f8] py-6 text-center text-2xl`
 
-  const items = [
-    ...(Object.keys(FLASHCARDS) as CategoryType[]).map((category) => ({
-      key: category,
-      content: (
-        <Link
-          className={linkClass}
-          to={`/flashcards-${lang}/${category}`}
-          style={{
-            backgroundColor: bgColor[0],
-            color: lang === 'ALL' ? 'navy' : 'white',
-            display: 'block',
-          }}
-        >
-          {matchCategory(category).name}
-        </Link>
-      ),
-    })),
-  ]
+  const items = getCategoryLinks(lang).map(({ key, label, to }) => ({
+    key,
+    content: (
+      <Link
+        className={linkClass}
+        to={to}
+        style={{ backgroundColor: lang === 'noun' ? bgColor[1] : bgColor[0] }}
+      >
+        {label}
+      </Link>
+    ),
+  }))
 
   return (
     <div
@@ -89,7 +104,7 @@ export const HomeLayout = ({ lang }: { lang: LanguageOptionsType }) => {
         >
           {title}
         </h1>
-        {lang === 'UA' && (
+        {/* {lang === 'UA' && (
           <div className="flex items-end gap-2">
             <p className="text-amber-100">More to Learn? </p>
             <Link
@@ -100,7 +115,7 @@ export const HomeLayout = ({ lang }: { lang: LanguageOptionsType }) => {
               Alphabets
             </Link>
           </div>
-        )}
+        )} */}
       </div>
 
       <div className="w-full self-end pl-6">

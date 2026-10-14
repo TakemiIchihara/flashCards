@@ -104,7 +104,7 @@ export const useSwipeableCard = ({
         draggableRef.current?.enable()
       },
     })
-    if (goingToTail && flashcardKind === 'word' && !hasAnimated.current) {
+    if (goingToTail && flashcardKind === 'verb' && !hasAnimated.current) {
       hasAnimated.current = true
       createTailAnimationWord(tailRef.current!)
     }

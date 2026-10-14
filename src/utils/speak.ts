@@ -7,7 +7,7 @@ const speechLanguageMap: Partial<
 > = {
   DE: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Algieba' },
   CN: { languageCode: 'cmn-CN', name: 'cmn-CN-Chirp3-HD-Iapetus' },
-  UA: { languageCode: 'uk-UA', name: 'uk-UA-Chirp3-HD-Alnilam' },
+  // UA: { languageCode: 'uk-UA', name: 'uk-UA-Chirp3-HD-Alnilam' },
   IT: { languageCode: 'it-IT', name: 'it-IT-Chirp3-HD-Iapetus' },
   KR: { languageCode: 'ko-KR', name: 'ko-KR-Chirp3-HD-Iapetus' },
   JP: { languageCode: 'ja-JP', name: 'ja-JP-Chirp3-HD-Alnilam' },

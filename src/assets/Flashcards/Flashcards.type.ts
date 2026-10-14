@@ -1,18 +1,17 @@
 // when you want to create a type using the content of an array, define the array first and turn it into a type
-export const LANGUAGE_CODES = ['DE', 'CN', 'IT', 'UA', 'KR', 'JP'] as const
-export type LanguageCodesType = (typeof LANGUAGE_CODES)[number]
+const LANGUAGE_LIST = ['DE', 'CN', 'IT', 'UA', 'KR', 'JP'] as const
+type AnyLanguage = (typeof LANGUAGE_LIST)[number]
 
-export const LANGUAGE_OPTIONS = ['DE', 'CN', 'IT', 'UA', 'KR', 'ALL'] as const
-export type LanguageOptionsType = (typeof LANGUAGE_OPTIONS)[number]
+export type LanguageCodesType = Exclude<AnyLanguage, 'UA'>
+export const LANGUAGE_CODES = LANGUAGE_LIST.filter(
+  (lang): lang is LanguageCodesType => lang !== 'UA'
+)
 
-export const CATEGORIES = {
-  Greeting: 'greeting',
-  Fruits: 'fruits',
-  Animals: 'animals',
-  Colors: 'colors',
-  Numbers: 'numbers',
-  Family: 'family',
-} as const // by adding this, typeScript now reads it as readonly Greeting: "greeting", not as Greeting: string for further precision and striction
+export type LanguageOptionsType = 'noun' | Exclude<LanguageCodesType, 'JP'>
+export const LANGUAGE_OPTIONS: LanguageOptionsType[] = [
+  'noun',
+  ...LANGUAGE_CODES.filter((lang) => lang !== 'JP'),
+]
 
 type MasteryLevel = 1 | 2 | 3 | 4 | 5
 
@@ -20,7 +19,7 @@ type MasteryLevel = 1 | 2 | 3 | 4 | 5
 type CardBase<TTail> = {
   id: string
   word: string
-  head: string
+  head?: string
   tail: TTail
   // options?: TOptions
   masteryLevel?: MasteryLevel
@@ -42,10 +41,11 @@ export type PhraseTail = {
   }[]
 }
 
-export type WordTail = {
-  translations: Partial<Record<LanguageCodesType, string>>
-  pronunciations: Partial<Record<LanguageCodesType, string>>
-  examples: Partial<Record<LanguageCodesType, WordExample[]>>
+// ---------- verb ----------
+export type VerbTail = {
+  translations: Partial<Record<AnyLanguage, string>>
+  pronunciations: Partial<Record<AnyLanguage, string>>
+  examples: Partial<Record<AnyLanguage, WordExample[]>>
 }
 export type WordExample = {
   exPhrase: string
@@ -54,6 +54,26 @@ export type WordExample = {
   usedNewWords: usedNewWordsProps[]
 }
 
+// ---------- noun ----------
+const ART = {
+  DE: { m: 'der', f: 'die', n: 'das' },
+  IT: { m: 'il', f: 'la' },
+} as const
+
+type ArtLang = keyof typeof ART
+
+type Gender = {
+  [L in ArtLang]: keyof (typeof ART)[L]
+}
+
+export type NounTail = {
+  translation: { DE: string; CN: string; IT: string; KR: string; JP: string }
+  pronunciation?: Partial<Record<LanguageCodesType, string>>
+  gender?: Gender
+  plural?: Partial<Record<ArtLang, string>>
+}
+
+// ---------- char ----------
 export type CharTail = {
   romanization: string
   examples: {
@@ -63,9 +83,11 @@ export type CharTail = {
   }[]
 }
 
+/* ----------  mapping out the tail config ----------*/
 type TailMap = {
   phrase: PhraseTail
-  word: WordTail
+  verb: VerbTail
+  noun: NounTail
   char: CharTail
 }
 
@@ -74,18 +96,18 @@ export type CardKinds = keyof TailMap
 export type CardOf<K extends CardKinds> = CardBase<TailMap[K]>
 
 // type WithoutId<T extends WordCardProps | A = Omit<T, 'id'>
-export type FlashcardsType<K extends CardKinds = 'word'> = {
+export type FlashcardsType<K extends CardKinds = 'verb'> = {
   name: string
   id: string
   kind: CardKinds
-  cards: Omit<CardOf<K>, 'id' | 'kind'>[]
+  cards: CardOf<K>[]
 }
 
 // export type PhraseDeck = FlashcardsType<'phrase'>
 // export type WordDeck = FlashcardsType<'word'>
 // export type CharDeck = FlashcardsType<'char'>
 
-export type HydratedFlashcardsType<K extends CardKinds = 'word'> = {
+export type HydratedFlashcardsType<K extends CardKinds = 'verb'> = {
   name: string
   id: string
   cards: CardOf<K>[]

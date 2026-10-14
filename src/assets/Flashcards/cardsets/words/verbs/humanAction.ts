@@ -1,11 +1,12 @@
 import type { FlashcardsType } from '@/assets/Flashcards/Flashcards.type'
 
-export const humanAction: FlashcardsType<'word'> = {
+export const humanAction: FlashcardsType<'verb'> = {
   name: 'human action',
   id: 'humanaction',
-  kind: 'word',
+  kind: 'verb',
   cards: [
     {
+      id: 'ha-go',
       word: 'Go',
       head: 'Go',
       tail: {
@@ -217,6 +218,7 @@ export const humanAction: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'ha-sleep',
       word: 'Sleep',
       head: 'Sleep',
       tail: {
@@ -402,6 +404,7 @@ export const humanAction: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'ha-stay',
       word: 'Stay',
       head: 'Stay',
       tail: {
@@ -604,6 +607,7 @@ export const humanAction: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'ha-talk',
       word: 'Talk',
       head: 'Talk',
       tail: {
@@ -803,6 +807,7 @@ export const humanAction: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'ha-say',
       word: 'Say',
       head: 'Say',
       tail: {
@@ -983,6 +988,7 @@ export const humanAction: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'ha-think',
       word: 'Think',
       head: 'Think',
       tail: {
@@ -1159,6 +1165,7 @@ export const humanAction: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'ha-leave',
       word: 'Leave',
       head: 'Leave',
       tail: {
@@ -1338,6 +1345,7 @@ export const humanAction: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'ha-eat',
       word: 'Eat',
       head: 'Eat',
       tail: {
@@ -1508,6 +1516,7 @@ export const humanAction: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'ha-want',
       word: 'Want',
       head: 'Want',
       tail: {
@@ -1648,6 +1657,7 @@ export const humanAction: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'ha-like',
       word: 'Like',
       head: 'Like',
       tail: {
@@ -1810,6 +1820,7 @@ export const humanAction: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'ha-write',
       word: 'Write',
       head: 'Write',
       tail: {
@@ -1988,6 +1999,7 @@ export const humanAction: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'ha-read',
       word: 'Read',
       head: 'Read',
       tail: {
@@ -2125,6 +2137,7 @@ export const humanAction: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'ha-use',
       word: 'Use',
       head: 'Use',
       tail: {
@@ -2297,6 +2310,7 @@ export const humanAction: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'ha-wait',
       word: 'Wait',
       head: 'Wait',
       tail: {
@@ -2450,6 +2464,7 @@ export const humanAction: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'ha-getup',
       word: 'Get up',
       head: 'Get up',
       tail: {
@@ -2595,6 +2610,7 @@ export const humanAction: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'ha-buy',
       word: 'Buy',
       head: 'Buy',
       tail: {

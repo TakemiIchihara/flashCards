@@ -4,9 +4,10 @@ import type {
   CardOf,
   CardKinds,
 } from '../../assets/Flashcards/Flashcards.type'
-import { TailLayoutChar } from './tailLayout/TailLayout.Char'
-import { TailLayoutPhrase } from './tailLayout/TailLayout.Phrase'
+// import { TailLayoutChar } from './tailLayout/TailLayout.Char'
+// import { TailLayoutPhrase } from './tailLayout/TailLayout.Phrase'
 import { TailLayoutWord } from './tailLayout/TailLayout.word'
+import { TailLayoutNoun } from './tailLayout/TailLayout.Noun'
 
 // discriminated union
 export type FlashcardsLayoutProps = {
@@ -27,30 +28,41 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
     flashcardKind,
   })
 
-  const renderTail = () =>
-    selectedLanguageCode.map((code) => {
-      switch (props.flashcardKind) {
-        case 'word':
+  const renderTail = () => {
+    switch (props.flashcardKind) {
+      case 'noun':
+        return (
+          <TailLayoutNoun
+            content={props.flashcard.tail}
+            lang={selectedLanguageCode}
+          />
+        )
+      case 'verb':
+        selectedLanguageCode.map((code) => {
           return (
             <TailLayoutWord
+              key={code}
               content={props.flashcard.tail}
               lang={code}
               ref={tailRef}
             />
           )
-        case 'char':
-          return (
-            <TailLayoutChar
-              char={props.flashcard.head}
-              content={props.flashcard.tail}
-              lang={code}
-              // ref={tailRef}
-            />
-          )
-        case 'phrase':
-          return <TailLayoutPhrase content={props.flashcard.tail} lang={code} />
-      }
-    })
+        })
+      // case 'char':
+      //   return (
+      //     <TailLayoutChar
+      //       char={props.flashcard.head}
+      //       content={props.flashcard.tail}
+      //       lang={code}
+      //       // ref={tailRef}
+      //     />
+      //   )
+      // case 'phrase':
+      //   selectedLanguageCode.map((code) => {
+      //     return <TailLayoutPhrase content={props.flashcard.tail} lang={code} />
+      //   })
+    }
+  }
 
   return (
     <div
@@ -79,7 +91,7 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
 
         {/* tail */}
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center gap-8 rounded-xl bg-amber-400"
+          className="absolute inset-0 rounded-xl bg-amber-400"
           style={{
             backfaceVisibility: 'hidden',
             transform: 'rotateY(180deg)',

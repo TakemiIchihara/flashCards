@@ -1,7 +1,7 @@
 import type {
   LanguageCodesType,
   WordExample,
-  WordTail,
+  VerbTail,
 } from '@/assets/Flashcards/Flashcards.type'
 import { speak } from '@/utils/speak'
 import { useState } from 'react'
@@ -11,7 +11,7 @@ export const TailLayoutWord = ({
   lang,
   ref,
 }: {
-  content: WordTail
+  content: VerbTail
   lang: LanguageCodesType
   ref: React.Ref<HTMLDivElement>
 }) => {

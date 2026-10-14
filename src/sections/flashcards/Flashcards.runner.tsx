@@ -2,7 +2,7 @@ import { useState } from 'react'
 import {
   LANGUAGE_CODES,
   type CardKinds,
-  type HydratedFlashcardsType,
+  type FlashcardsType,
   type LanguageOptionsType,
 } from '../../assets/Flashcards/Flashcards.type'
 import {
@@ -14,7 +14,7 @@ import { Link } from 'react-router-dom'
 type FlashcardsRunnerProps<K extends CardKinds = CardKinds> = {
   kind: K
   lang: LanguageOptionsType
-  cards: HydratedFlashcardsType<K>
+  cards: FlashcardsType<K>
 }
 
 function getVisible<T extends { id: string }>(
@@ -35,7 +35,7 @@ export const FlashcardsRunner = <K extends CardKinds>(
 ) => {
   const { kind, lang } = props
   const [currentIndex, setCurrentIndex] = useState<number>(0)
-  const selectedLanguage = lang === 'ALL' ? [...LANGUAGE_CODES] : [lang]
+  const selectedLanguage = lang === 'noun' ? [...LANGUAGE_CODES] : [lang]
 
   const handleResolve = () => {
     // const card = FlashcardsAll[currentIndex]
@@ -53,13 +53,9 @@ export const FlashcardsRunner = <K extends CardKinds>(
       </div>
     )
 
-  console.log('this is the card set: ', props.cards)
-
   return (
     <div className="relative flex h-dvh flex-col items-center justify-end pb-10 md:justify-center">
       {getVisible(props.cards.cards, currentIndex).map(({ card, isFront }) => {
-        // safe: `card` comes from HydratedFlashcardsType<K>, so kind and tail are
-        // correlated at runtime; TS can't verify that correlation across a generic K.
         const layoutProps = {
           flashcardKind: kind,
           flashcard: card,

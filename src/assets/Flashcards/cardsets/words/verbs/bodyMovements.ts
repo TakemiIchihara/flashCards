@@ -1,11 +1,12 @@
 import type { FlashcardsType } from '@/assets/Flashcards/Flashcards.type'
 
-export const bodyMovements: FlashcardsType<'word'> = {
+export const bodyMovements: FlashcardsType<'verb'> = {
   name: 'body movement',
   id: 'bodymovement',
-  kind: 'word',
+  kind: 'verb',
   cards: [
     {
+      id: 'bm-walk',
       word: 'Walk',
       head: 'Walk',
       tail: {
@@ -206,6 +207,7 @@ export const bodyMovements: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'bm-run',
       word: 'Run',
       head: 'Run',
       tail: {
@@ -405,6 +407,7 @@ export const bodyMovements: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'bm-jump',
       word: 'Jump',
       head: 'Jump',
       tail: {
@@ -610,6 +613,7 @@ export const bodyMovements: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'bm-sit',
       word: 'Sit',
       head: 'Sit',
       tail: {
@@ -782,6 +786,7 @@ export const bodyMovements: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'bm-stand',
       word: 'Stand',
       head: 'Stand',
       tail: {
@@ -939,6 +944,7 @@ export const bodyMovements: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'bm-move',
       word: 'Move',
       head: 'Move',
       tail: {
@@ -1108,6 +1114,7 @@ export const bodyMovements: FlashcardsType<'word'> = {
       masteryLevel: 1,
     },
     {
+      id: 'bm-stop',
       word: 'Stop',
       head: 'Stop',
       tail: {
