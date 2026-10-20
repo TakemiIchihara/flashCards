@@ -15,7 +15,7 @@ export const LANGUAGE_OPTIONS: LanguageOptionsType[] = [
 
 type MasteryLevel = 1 | 2 | 3 | 4 | 5
 
-/* ----------  the constryctor  ---------- */
+/* ----------  the constructor  ---------- */
 type CardBase<TTail> = {
   id: string
   word: string
@@ -32,19 +32,24 @@ type usedNewWordsProps = {
   meaning: string
 }
 
+// ---------- phrase ----------
 export type PhraseTail = {
-  translations: Partial<Record<LanguageCodesType, string>>
-  pronunciations: Partial<Record<LanguageCodesType, string>>
+  translation: Partial<Record<LanguageCodesType, string>>
+  pronunciation: Partial<Record<LanguageCodesType, string>>
   usedNewWords: {
     word: string
-    meaning: usedNewWordsProps[]
+    meaning: {
+      lang: Partial<LanguageCodesType>
+      text: string
+      pronunciation?: string
+    }[]
   }[]
 }
 
 // ---------- verb ----------
 export type VerbTail = {
-  translations: Partial<Record<AnyLanguage, string>>
-  pronunciations: Partial<Record<AnyLanguage, string>>
+  translation: Partial<Record<AnyLanguage, string>>
+  pronunciation: Partial<Record<AnyLanguage, string>>
   examples: Partial<Record<AnyLanguage, WordExample[]>>
 }
 export type WordExample = {
@@ -75,11 +80,11 @@ export type NounTail = {
 
 // ---------- char ----------
 export type CharTail = {
-  romanization: string
+  romanization: string[]
   examples: {
     word: string
     romanized: string
-    translation: string
+    meaning: string
   }[]
 }
 
@@ -102,17 +107,3 @@ export type FlashcardsType<K extends CardKinds = 'verb'> = {
   kind: CardKinds
   cards: CardOf<K>[]
 }
-
-// export type PhraseDeck = FlashcardsType<'phrase'>
-// export type WordDeck = FlashcardsType<'word'>
-// export type CharDeck = FlashcardsType<'char'>
-
-export type HydratedFlashcardsType<K extends CardKinds = 'verb'> = {
-  name: string
-  id: string
-  cards: CardOf<K>[]
-}
-
-// type Category = (typeof CATEGORIES)[keyof typeof CATEGORIES]
-// first typeof: turning the real object into a "blueprint" that TypeScript can reason about.
-// first keyof: getting the keyof the type of each column so that when it's called then it can 'despense' its respective type

@@ -14,23 +14,32 @@ export const TailLayoutPhrase = ({
 }) => {
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false)
 
-  const { pronunciations, translations } = content
+  const { pronunciation, translation, usedNewWords } = content
   return (
-    <div className="flex flex-col items-center justify-center gap-2">
-      <div className="flex w-full flex-col items-center px-2 text-center wrap-break-word">
-        {lang in pronunciations && (
-          <small className="leading-[90%] text-yellow-900">
-            {pronunciations?.[lang]}
-          </small>
-        )}
-        <h2 className="w-full text-5xl font-extrabold text-amber-950">
-          {translations[lang]}
-        </h2>
-      </div>
+    <div
+      className={`relative grid h-full w-full grid-rows-[3rem_1fr] flex-col gap-3 px-6 py-6`}
+    >
+      {/* box - the target words, optional pronunciation, and a speak button */}
+      <div
+        className="row-start-1 flex h-fit w-fit items-center justify-center gap-1.5 self-center text-center wrap-break-word"
+        data-container
+      >
+        <div className="flex flex-col gap-0.5" data-flip>
+          {lang in pronunciation && (
+            <small className="leading-[90%] text-yellow-900" data-flip>
+              {pronunciation?.[lang]}
+            </small>
+          )}
+          <h2
+            className="text-3xl leading-[90%] font-extrabold text-nowrap text-amber-950"
+            data-flip
+          >
+            {translation[lang]}
+          </h2>
+        </div>
 
-      <div>
         <button
-          className="click: flex cursor-pointer flex-col items-center justify-center rounded-4xl border border-solid border-violet-400 px-4 py-2"
+          className="mx-auto flex w-fit cursor-pointer flex-col items-center justify-center rounded-4xl border border-solid border-violet-400"
           style={{
             background: !isSpeaking ? 'aliceblue' : 'cornflowerblue',
             color: !isSpeaking ? 'cornflowerblue' : 'aliceblue',
@@ -39,30 +48,35 @@ export const TailLayoutPhrase = ({
           onClick={(e) => {
             e.stopPropagation()
             speak(
-              translations[lang],
+              translation[lang],
               lang,
               () => setIsSpeaking(true),
               () => setIsSpeaking(false)
             )
           }}
+          data-flip
         >
-          <span className="block -translate-y-px">pronounce 🗣️</span>
+          <span className="inline-block px-4 py-2">pronounce 🗣️</span>
         </button>
       </div>
-      {/* <div>
-        {examples[lang]?.map((ex: WordExample, i) => (
-          <div className="text-base">
-            <small>{ex.romanized}</small>
-            <p className="text-lg">{ex.exPhrase}</p>
-            <p className="text-base">{ex.translation}</p>
-            {ex.usedNewWords.map((word) => (
-              <small>
-                {word.word}: {word.meaning}
-              </small>
-            ))}
-          </div>
-        ))}
-      </div> */}
+
+      <div
+        className="row-start-2 flex flex-col gap-4 overflow-y-scroll"
+        data-container
+      >
+        <ul className="justify mt-1 flex flex-wrap gap-x-4 gap-y-1 pl-2">
+          {usedNewWords.map((word) => (
+            <li className="text-base/[100%] text-nowrap">
+              <span className="font-semibold tracking-wide">{word.word}</span>:{' '}
+              <span className="tracking-tighter">
+                {word.meaning.map((item) => {
+                  if (item.lang === lang) return item.text
+                })}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   )
 }

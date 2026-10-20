@@ -2,6 +2,7 @@ import { gsap, Flip } from '@/lib/gsap'
 
 export const createTailAnimationWord = (component: HTMLDivElement) => {
   if (!component) return
+  console.log('[tailLayout.animation] animation launched')
 
   const q = gsap.utils.selector(component)
   const [box, secondary] = q<HTMLDivElement>('[data-container]')

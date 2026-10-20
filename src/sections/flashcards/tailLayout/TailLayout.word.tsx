@@ -8,20 +8,20 @@ import { useState } from 'react'
 
 export const TailLayoutWord = ({
   content,
+  animationRef,
   lang,
-  ref,
 }: {
   content: VerbTail
+  animationRef: React.Ref<HTMLDivElement>
   lang: LanguageCodesType
-  ref: React.Ref<HTMLDivElement>
 }) => {
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false)
-  const { pronunciations, translations, examples } = content
+  const { pronunciation, translation, examples } = content
 
   return (
     <div
+      ref={animationRef}
       className={`relative grid h-full w-full grid-rows-[3rem_1fr] flex-col gap-3 px-6 py-6`}
-      ref={ref}
     >
       {/* box - the target words, optional pronunciation, and a speak button */}
       <div
@@ -29,16 +29,16 @@ export const TailLayoutWord = ({
         data-container
       >
         <div className="flex flex-col gap-0.5" data-flip>
-          {lang in pronunciations && (
+          {lang in pronunciation && (
             <small className="leading-[90%] text-yellow-900" data-flip>
-              {pronunciations?.[lang]}
+              {pronunciation?.[lang]}
             </small>
           )}
           <h2
             className="text-3xl leading-[90%] font-extrabold text-nowrap text-amber-950"
             data-flip
           >
-            {translations[lang]}
+            {translation[lang]}
           </h2>
         </div>
 
@@ -52,7 +52,7 @@ export const TailLayoutWord = ({
           onClick={(e) => {
             e.stopPropagation()
             speak(
-              translations[lang],
+              translation[lang],
               lang,
               () => setIsSpeaking(true),
               () => setIsSpeaking(false)

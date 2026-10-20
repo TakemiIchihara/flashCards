@@ -5,9 +5,11 @@ import type {
   CardKinds,
 } from '../../assets/Flashcards/Flashcards.type'
 // import { TailLayoutChar } from './tailLayout/TailLayout.Char'
-// import { TailLayoutPhrase } from './tailLayout/TailLayout.Phrase'
+import { TailLayoutPhrase } from './tailLayout/TailLayout.Phrase'
 import { TailLayoutWord } from './tailLayout/TailLayout.word'
 import { TailLayoutNoun } from './tailLayout/TailLayout.Noun'
+import { Fragment } from 'react/jsx-runtime'
+import { TailLayoutChar } from './tailLayout/TailLayout.Char'
 
 // discriminated union
 export type FlashcardsLayoutProps = {
@@ -38,29 +40,36 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
           />
         )
       case 'verb':
-        selectedLanguageCode.map((code) => {
-          return (
-            <TailLayoutWord
-              key={code}
-              content={props.flashcard.tail}
-              lang={code}
-              ref={tailRef}
-            />
-          )
-        })
-      // case 'char':
-      //   return (
-      //     <TailLayoutChar
-      //       char={props.flashcard.head}
-      //       content={props.flashcard.tail}
-      //       lang={code}
-      //       // ref={tailRef}
-      //     />
-      //   )
-      // case 'phrase':
-      //   selectedLanguageCode.map((code) => {
-      //     return <TailLayoutPhrase content={props.flashcard.tail} lang={code} />
-      //   })
+        return (
+          <Fragment>
+            {selectedLanguageCode.map((code) => (
+              <TailLayoutWord
+                key={code}
+                content={props.flashcard.tail}
+                animationRef={tailRef}
+                lang={code}
+              />
+            ))}
+          </Fragment>
+        )
+      case 'char':
+        return (
+          <TailLayoutChar
+            content={props.flashcard.tail}
+            animationRef={tailRef}
+            lang={selectedLanguageCode}
+          />
+        )
+      case 'phrase':
+        return (
+          <Fragment>
+            {selectedLanguageCode.map((code) => {
+              return (
+                <TailLayoutPhrase content={props.flashcard.tail} lang={code} />
+              )
+            })}
+          </Fragment>
+        )
     }
   }
 

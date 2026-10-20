@@ -8,6 +8,10 @@ import {
   VerbFlashcards,
   type VerbCategories,
   type NounCategories,
+  PhraseFlashcards,
+  type PhraseCategories,
+  CNCharFlashCards,
+  type CNCharCategories,
 } from './assets/Flashcards/Flashcards.registry'
 // import { uaAlphabets } from './assets/Flashcards/cardsets/chars/uaAlphabets'
 import { VoiceSamples } from '@/VoiceSamples'
@@ -25,12 +29,28 @@ function App() {
             (Object.keys(VerbFlashcards) as VerbCategories[]).map(
               (category) => (
                 <Route
-                  path={`/flashcards-${lang}/${category}`}
+                  path={`/flashcards-${lang}/verb/${category}`}
                   element={
                     <FlashcardsRunner
                       kind="verb"
                       lang={`${lang}`}
                       cards={VerbFlashcards[category]}
+                    />
+                  }
+                />
+              )
+            )
+          )}
+          {LANGUAGE_OPTIONS.map((lang) =>
+            (Object.keys(PhraseFlashcards) as PhraseCategories[]).map(
+              (category) => (
+                <Route
+                  path={`/flashcards-${lang}/phrase/${category}`}
+                  element={
+                    <FlashcardsRunner
+                      kind="phrase"
+                      lang={`${lang}`}
+                      cards={PhraseFlashcards[category]}
                     />
                   }
                 />
@@ -50,12 +70,20 @@ function App() {
               }
             />
           ))}
-          {/* <Route
-            path="/flashcards-UA/alphabets"
-            element={
-              <FlashcardsRunner kind="char" lang="UA" cards={uaAlphabets} />
-            }
-          /> */}
+          {(Object.keys(CNCharFlashCards) as CNCharCategories[]).map(
+            (category) => (
+              <Route
+                path={`/flashcards-CN/char/${category}`}
+                element={
+                  <FlashcardsRunner
+                    kind="char"
+                    lang="CN"
+                    cards={CNCharFlashCards[category]}
+                  />
+                }
+              />
+            )
+          )}
           <Route path="/voice-samples" element={<VoiceSamples />} />
         </Routes>
       </div>

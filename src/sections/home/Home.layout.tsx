@@ -3,6 +3,10 @@ import {
   NounFlashcards,
   type VerbCategories,
   type NounCategories,
+  type PhraseCategories,
+  PhraseFlashcards,
+  CNCharFlashCards,
+  type CNCharCategories,
 } from '@/assets/Flashcards/Flashcards.registry'
 import type { LanguageOptionsType } from '@/assets/Flashcards/Flashcards.type'
 import { LinkWheel } from '@/utils/LinkWheel'
@@ -49,22 +53,31 @@ type LanguageListType = {
 
 type CategoryLink = { key: string; label: string; to: string }
 
+const buildLinks = <T extends string>(
+  registry: Record<T, { name: string }>,
+  lang: LanguageOptionsType,
+  kind: 'noun' | 'verb' | 'phrase' | 'char'
+): CategoryLink[] =>
+  (Object.keys(registry) as T[]).map((category) => ({
+    key: category,
+    label: registry[category].name,
+    to:
+      kind === 'noun'
+        ? `flashcards-${lang}/${category}`
+        : kind === 'char' && lang === 'CN'
+          ? `flashcards-${lang}/char/${category}`
+          : `flashcards-${lang}/${kind}/${category}`,
+  }))
+
 const getCategoryLinks = (lang: LanguageOptionsType): CategoryLink[] => {
   if (lang === 'noun') {
-    return (Object.keys(NounFlashcards) as NounCategories[]).map(
-      (category) => ({
-        key: category,
-        label: NounFlashcards[category].name,
-        to: `flashcards-${lang}/${category}`,
-      })
-    )
+    return buildLinks<NounCategories>(NounFlashcards, lang, 'noun')
   }
 
-  return (Object.keys(VerbFlashcards) as VerbCategories[]).map((category) => ({
-    key: category,
-    label: VerbFlashcards[category].name,
-    to: `flashcards-${lang}/${category}`,
-  }))
+  return [
+    ...buildLinks<VerbCategories>(VerbFlashcards, lang, 'verb'),
+    ...buildLinks<PhraseCategories>(PhraseFlashcards, lang, 'phrase'),
+  ]
 }
 
 export const HomeLayout = ({ lang }: { lang: LanguageOptionsType }) => {
@@ -74,7 +87,16 @@ export const HomeLayout = ({ lang }: { lang: LanguageOptionsType }) => {
     ? `linear-gradient(180deg, ${bgColor.join(', ')})`
     : undefined
 
-  const linkClass = `w-full block tracking-wider rounded-tl-full rounded-bl-full font-semibold shadow-inner shadow-2xl break-words border-violet-500 bg-amber-300 text-[#f8f8f8] py-6 text-center text-2xl`
+  const linkClass = [
+    `w-full block tracking-wider font-semibold shadow-inner shadow-2xl break-words py-6 text-center text-2xl`,
+    'rounded-tl-full rounded-bl-full',
+    // frosty effect
+    'backdrop-blur-md backdrop-saturate-150',
+    'border border-neutral-200/30',
+    'shadow shadow-black/10',
+    'bg-gradient-to-b from-white/30 to-white/10',
+    'text-[#f8f8f8] [text-shadow:0_1px_4px_rgba(0,0,0,0.3)]',
+  ].join(' ')
 
   const items = getCategoryLinks(lang).map(({ key, label, to }) => ({
     key,
@@ -82,12 +104,35 @@ export const HomeLayout = ({ lang }: { lang: LanguageOptionsType }) => {
       <Link
         className={linkClass}
         to={to}
-        style={{ backgroundColor: lang === 'noun' ? bgColor[1] : bgColor[0] }}
+        style={
+          {
+            // backgroundColor:
+            //   lang === 'noun' ? `${bgColor[1]}80` : `${bgColor[0]}99`,
+          }
+        }
       >
         {label}
       </Link>
     ),
   }))
+
+  const getCNCharList = () => {
+    const cnCharOptions = buildLinks<CNCharCategories>(
+      CNCharFlashCards,
+      lang,
+      'char'
+    )
+    return cnCharOptions.map((opt, i) => (
+      <Link
+        key={opt.key + i}
+        className="w-fit rounded-full bg-white px-4 py-2"
+        style={{ color: bgColor[0] }}
+        to={opt.to}
+      >
+        {`Hanji ${i + 1}`}
+      </Link>
+    ))
+  }
 
   return (
     <div
@@ -104,18 +149,13 @@ export const HomeLayout = ({ lang }: { lang: LanguageOptionsType }) => {
         >
           {title}
         </h1>
-        {/* {lang === 'UA' && (
+
+        {lang === 'CN' && (
           <div className="flex items-end gap-2">
             <p className="text-amber-100">More to Learn? </p>
-            <Link
-              className="w-fit rounded-full bg-white px-4 py-2"
-              style={{ color: bgColor[0] }}
-              to={'/flashcards-UA/alphabets'}
-            >
-              Alphabets
-            </Link>
+            {getCNCharList()}
           </div>
-        )} */}
+        )}
       </div>
 
       <div className="w-full self-end pl-6">

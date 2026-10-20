@@ -1,8 +1,2 @@
-// export { fruits } from './words/fruits'
-// export { humanRelation } from './words/humanRelation'
-// export { numbers } from './words/numbers'
 export { bodyMovements } from './bodyMovements'
 export { humanAction } from './humanAction'
-// export { usefulPhrases } from './phrases/usefulPhrases'
-// export { facialExpression } from './words/facialExpression'
-// export { greetings } from './phrases/greetings'

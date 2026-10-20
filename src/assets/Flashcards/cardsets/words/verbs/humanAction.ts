@@ -10,7 +10,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       word: 'Go',
       head: 'Go',
       tail: {
-        translations: {
+        translation: {
           DE: 'gehen',
           CN: '去',
           IT: 'andare',
@@ -18,7 +18,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           KR: '가다',
           JP: '行く',
         },
-        pronunciations: { CN: 'qù', UA: 'yty', KR: 'gada', JP: 'iku' },
+        pronunciation: { CN: 'qù', UA: 'yty', KR: 'gada', JP: 'iku' },
         examples: {
           DE: [
             {
@@ -222,7 +222,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       word: 'Sleep',
       head: 'Sleep',
       tail: {
-        translations: {
+        translation: {
           DE: 'schlafen',
           CN: '睡觉',
           IT: 'dormire',
@@ -230,7 +230,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           KR: '자다',
           JP: '寝る',
         },
-        pronunciations: { CN: 'shuìjiào', UA: 'spaty', KR: 'jada', JP: 'neru' },
+        pronunciation: { CN: 'shuìjiào', UA: 'spaty', KR: 'jada', JP: 'neru' },
         examples: {
           DE: [
             {
@@ -408,7 +408,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       word: 'Stay',
       head: 'Stay',
       tail: {
-        translations: {
+        translation: {
           DE: 'bleiben',
           CN: '留',
           IT: 'rimanere',
@@ -416,7 +416,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           KR: '머물다',
           JP: 'いる',
         },
-        pronunciations: {
+        pronunciation: {
           CN: 'liú',
           UA: 'zalyshatysya',
           KR: 'meomulda',
@@ -611,7 +611,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       word: 'Talk',
       head: 'Talk',
       tail: {
-        translations: {
+        translation: {
           DE: 'sprechen',
           CN: '聊天',
           IT: 'parlare',
@@ -619,7 +619,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           KR: '이야기하다',
           JP: '話す',
         },
-        pronunciations: {
+        pronunciation: {
           CN: 'liáotiān',
           UA: 'hovoryty',
           KR: 'iyagihada',
@@ -811,7 +811,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       word: 'Say',
       head: 'Say',
       tail: {
-        translations: {
+        translation: {
           DE: 'sagen',
           CN: '说',
           IT: 'dire',
@@ -819,7 +819,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           KR: '말하다',
           JP: '言う',
         },
-        pronunciations: { CN: 'shuō', UA: 'skazaty', KR: 'malhada', JP: 'iu' },
+        pronunciation: { CN: 'shuō', UA: 'skazaty', KR: 'malhada', JP: 'iu' },
         examples: {
           DE: [
             {
@@ -992,7 +992,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       word: 'Think',
       head: 'Think',
       tail: {
-        translations: {
+        translation: {
           DE: 'denken',
           CN: '觉得',
           IT: 'pensare',
@@ -1000,7 +1000,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           KR: '생각하다',
           JP: '思う',
         },
-        pronunciations: {
+        pronunciation: {
           CN: 'juéde',
           UA: 'dumaty',
           KR: 'saenggakhada',
@@ -1169,7 +1169,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       word: 'Leave',
       head: 'Leave',
       tail: {
-        translations: {
+        translation: {
           DE: 'verlassen',
           CN: '离开',
           IT: 'lasciare',
@@ -1177,7 +1177,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           KR: '떠나다',
           JP: '出る',
         },
-        pronunciations: {
+        pronunciation: {
           CN: 'líkāi',
           UA: 'pokynuty',
           KR: 'tteonada',
@@ -1349,7 +1349,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       word: 'Eat',
       head: 'Eat',
       tail: {
-        translations: {
+        translation: {
           DE: 'essen',
           CN: '吃',
           IT: 'mangiare',
@@ -1357,7 +1357,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           KR: '먹다',
           JP: '食べる',
         },
-        pronunciations: { CN: 'chī', UA: 'yisty', KR: 'meokda', JP: 'taberu' },
+        pronunciation: { CN: 'chī', UA: 'yisty', KR: 'meokda', JP: 'taberu' },
         examples: {
           DE: [
             {
@@ -1520,7 +1520,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       word: 'Want',
       head: 'Want',
       tail: {
-        translations: {
+        translation: {
           DE: 'wollen',
           CN: '要',
           IT: 'volere',
@@ -1528,7 +1528,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           KR: '원하다 / 싶다',
           JP: '～たい / 欲しい',
         },
-        pronunciations: {
+        pronunciation: {
           CN: 'yào',
           UA: 'khotity',
           KR: 'wonhada / sipda',
@@ -1661,7 +1661,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       word: 'Like',
       head: 'Like',
       tail: {
-        translations: {
+        translation: {
           DE: 'mögen',
           CN: '喜欢',
           IT: 'piacere',
@@ -1669,7 +1669,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           KR: '좋아하다',
           JP: '好き',
         },
-        pronunciations: {
+        pronunciation: {
           CN: 'xǐhuan',
           UA: 'podobatysya',
           KR: 'joahada',
@@ -1824,7 +1824,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       word: 'Write',
       head: 'Write',
       tail: {
-        translations: {
+        translation: {
           DE: 'schreiben',
           CN: '写',
           IT: 'scrivere',
@@ -1832,7 +1832,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           KR: '쓰다',
           JP: '書く',
         },
-        pronunciations: { CN: 'xiě', UA: 'pysaty', KR: 'sseuda', JP: 'kaku' },
+        pronunciation: { CN: 'xiě', UA: 'pysaty', KR: 'sseuda', JP: 'kaku' },
         examples: {
           DE: [
             {
@@ -2003,7 +2003,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       word: 'Read',
       head: 'Read',
       tail: {
-        translations: {
+        translation: {
           DE: 'lesen',
           CN: '读',
           IT: 'leggere',
@@ -2011,7 +2011,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           KR: '읽다',
           JP: '読む',
         },
-        pronunciations: { CN: 'dú', UA: 'chytaty', KR: 'ikda', JP: 'yomu' },
+        pronunciation: { CN: 'dú', UA: 'chytaty', KR: 'ikda', JP: 'yomu' },
         examples: {
           DE: [
             {
@@ -2141,7 +2141,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       word: 'Use',
       head: 'Use',
       tail: {
-        translations: {
+        translation: {
           DE: 'benutzen',
           CN: '用',
           IT: 'usare',
@@ -2149,7 +2149,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           KR: '사용하다',
           JP: '使う',
         },
-        pronunciations: {
+        pronunciation: {
           CN: 'yòng',
           UA: 'vykorystovuvaty',
           KR: 'sayonghada',
@@ -2314,7 +2314,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       word: 'Wait',
       head: 'Wait',
       tail: {
-        translations: {
+        translation: {
           DE: 'warten',
           CN: '等',
           IT: 'aspettare',
@@ -2322,7 +2322,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           KR: '기다리다',
           JP: '待つ',
         },
-        pronunciations: {
+        pronunciation: {
           CN: 'děng',
           UA: 'chekaty',
           KR: 'gidarida',
@@ -2468,7 +2468,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       word: 'Get up',
       head: 'Get up',
       tail: {
-        translations: {
+        translation: {
           DE: 'aufstehen',
           CN: '起床',
           IT: 'alzarsi',
@@ -2476,7 +2476,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           KR: '일어나다',
           JP: '起きる',
         },
-        pronunciations: {
+        pronunciation: {
           CN: 'qǐchuáng',
           UA: 'vstavaty',
           KR: 'ireonada',
@@ -2614,7 +2614,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       word: 'Buy',
       head: 'Buy',
       tail: {
-        translations: {
+        translation: {
           DE: 'kaufen',
           CN: '买',
           IT: 'comprare',
@@ -2622,7 +2622,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           KR: '사다',
           JP: '買う',
         },
-        pronunciations: { CN: 'mǎi', UA: 'kupuvaty', KR: 'sada', JP: 'kau' },
+        pronunciation: { CN: 'mǎi', UA: 'kupuvaty', KR: 'sada', JP: 'kau' },
         examples: {
           DE: [
             {

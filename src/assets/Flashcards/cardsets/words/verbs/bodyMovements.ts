@@ -10,7 +10,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
       word: 'Walk',
       head: 'Walk',
       tail: {
-        translations: {
+        translation: {
           DE: 'gehen',
           CN: '走',
           IT: 'camminare',
@@ -18,7 +18,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           KR: '걷다',
           JP: '歩く',
         },
-        pronunciations: { CN: 'zǒu', UA: 'khodyty', KR: 'geotda', JP: 'aruku' },
+        pronunciation: { CN: 'zǒu', UA: 'khodyty', KR: 'geotda', JP: 'aruku' },
         examples: {
           DE: [
             {
@@ -211,7 +211,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
       word: 'Run',
       head: 'Run',
       tail: {
-        translations: {
+        translation: {
           DE: 'laufen',
           CN: '跑',
           IT: 'correre',
@@ -219,7 +219,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           KR: '뛰다',
           JP: '走る',
         },
-        pronunciations: {
+        pronunciation: {
           CN: 'pǎo',
           UA: 'bihaty',
           KR: 'ttwida',
@@ -411,7 +411,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
       word: 'Jump',
       head: 'Jump',
       tail: {
-        translations: {
+        translation: {
           DE: 'springen',
           CN: '跳',
           IT: 'saltare',
@@ -419,7 +419,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           KR: '뛰어오르다',
           JP: '跳ぶ',
         },
-        pronunciations: {
+        pronunciation: {
           CN: 'tiào',
           UA: 'strybaty',
           KR: 'ttwieoreuda',
@@ -617,7 +617,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
       word: 'Sit',
       head: 'Sit',
       tail: {
-        translations: {
+        translation: {
           DE: 'sitzen',
           CN: '坐',
           IT: 'sedersi',
@@ -625,7 +625,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           KR: '앉다',
           JP: '座る',
         },
-        pronunciations: { CN: 'zuò', UA: 'sydity', KR: 'antda', JP: 'suwaru' },
+        pronunciation: { CN: 'zuò', UA: 'sydity', KR: 'antda', JP: 'suwaru' },
         examples: {
           DE: [
             {
@@ -790,7 +790,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
       word: 'Stand',
       head: 'Stand',
       tail: {
-        translations: {
+        translation: {
           DE: 'stehen',
           CN: '站',
           IT: 'stare in piedi',
@@ -798,7 +798,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           KR: '서다',
           JP: '立つ',
         },
-        pronunciations: { CN: 'zhàn', UA: 'stoyaty', KR: 'seoda', JP: 'tatsu' },
+        pronunciation: { CN: 'zhàn', UA: 'stoyaty', KR: 'seoda', JP: 'tatsu' },
         examples: {
           DE: [
             {
@@ -948,7 +948,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
       word: 'Move',
       head: 'Move',
       tail: {
-        translations: {
+        translation: {
           DE: 'sich bewegen',
           CN: '移动',
           IT: 'muoversi',
@@ -956,7 +956,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           KR: '움직이다',
           JP: '動く',
         },
-        pronunciations: {
+        pronunciation: {
           CN: 'yídòng',
           UA: 'rukhatysya',
           KR: 'umjikida',
@@ -1118,7 +1118,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
       word: 'Stop',
       head: 'Stop',
       tail: {
-        translations: {
+        translation: {
           DE: 'anhalten',
           CN: '停',
           IT: 'fermarsi',
@@ -1126,7 +1126,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           KR: '멈추다',
           JP: '止まる',
         },
-        pronunciations: {
+        pronunciation: {
           CN: 'tíng',
           UA: 'zupynyatysya',
           KR: 'meomchuda',
