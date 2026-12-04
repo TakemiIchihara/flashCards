@@ -36,12 +36,13 @@ const DeckPage = () => {
   const found = findDeck(lang, kind, category)
   if (!found) return <NotFound />
 
-  // keyed so switching decks starts the new one from its first card
+  // keyed so switching decks resets the runner, which then resumes the new deck's saved spot
   return (
     <FlashcardsRunner
       key={`${lang}/${kind}/${category}`}
       lang={found.lang}
       deck={found.deck}
+      progressKey={found.path}
     />
   )
 }

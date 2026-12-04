@@ -8,10 +8,14 @@ import {
 import { FlashcardsLayout, type KindAndCard } from './Flashcards.layout'
 import { Link } from 'react-router'
 import type { LazyDeck } from '@/assets/Flashcards/lazyDeck'
+import { clearProgress, loadProgress, saveProgress } from './deckProgress'
+import { homePath } from './deckRoutes'
 
 type FlashcardsRunnerProps = {
   lang: LanguageOptionsType
   deck: LazyDeck<CardKinds>
+  // identifies this deck in saved progress (its URL path)
+  progressKey: string
 }
 
 function getVisible<T extends { id: string }>(
@@ -28,28 +32,37 @@ function getVisible<T extends { id: string }>(
 }
 
 export const FlashcardsRunner = (props: FlashcardsRunnerProps) => {
-  const { lang } = props
-  const [currentIndex, setCurrentIndex] = useState<number>(0)
+  const { lang, progressKey } = props
+  // resume where this deck was left off today, if anywhere
+  const [currentIndex, setCurrentIndex] = useState<number>(() =>
+    loadProgress(progressKey)
+  )
   // Suspends (shows App's loading screen) until this deck's cards have downloaded
   const deck: FlashcardsType<CardKinds> = use(props.deck.load())
   const selectedLanguage = lang === 'noun' ? [...LANGUAGE_CODES] : [lang]
+  // a saved spot past the end (e.g. the deck got shorter) just shows the end screen
+  const index = Math.min(currentIndex, deck.cards.length)
 
   const handleResolve = () => {
     // TODO: update card.masteryLevel based on `change`
-    setCurrentIndex((i) => i + 1)
+    const next = index + 1
+    // finishing the deck forgets its spot, so the next visit starts over
+    if (next >= deck.cards.length) clearProgress(progressKey)
+    else saveProgress(progressKey, next)
+    setCurrentIndex(next)
   }
 
-  if (currentIndex >= deck.cards.length)
+  if (index >= deck.cards.length)
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-4">
         <h2>No More Cards :)</h2>
-        <Link to={'/'}>Go back to HOME</Link>
+        <Link to={homePath(lang)}>Go back to HOME</Link>
       </div>
     )
 
   return (
     <div className="relative flex h-dvh flex-col items-center justify-end pb-10 md:justify-center">
-      {getVisible(deck.cards, currentIndex).map(({ card, isFront }) => {
+      {getVisible(deck.cards, index).map(({ card, isFront }) => {
         // Every card in a deck matches the deck's kind, but TypeScript can't see that
         // through the loaded deck, so it's stated once here
         const kindAndCard = {
