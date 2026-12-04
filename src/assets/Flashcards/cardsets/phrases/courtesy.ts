@@ -2,7 +2,6 @@ import type { FlashcardsType } from '../../Flashcards.type'
 
 export const courtesy: FlashcardsType<'phrase'> = {
   id: 'phrases-courtesy',
-  name: 'Thanks, apologies & wishes',
   kind: 'phrase',
   cards: [
     {

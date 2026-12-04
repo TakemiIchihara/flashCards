@@ -5,12 +5,17 @@ import {
   type NounCategories,
   type PhraseCategories,
   PhraseFlashcards,
-  CNCharFlashCards,
+  CNCharFlashcards,
   type CNCharCategories,
 } from '@/assets/Flashcards/Flashcards.registry'
-import type { LanguageOptionsType } from '@/assets/Flashcards/Flashcards.type'
-import { LinkWheel } from '@/utils/LinkWheel'
-import { Link } from 'react-router-dom'
+import type {
+  CardKinds,
+  LanguageOptionsType,
+} from '@/assets/Flashcards/Flashcards.type'
+import { deckPath } from '@/sections/flashcards/deckRoutes'
+import { LinkWheel } from '@/components/LinkWheel'
+import { Link } from 'react-router'
+import { useMemo } from 'react'
 
 const LANGUAGE_LIST_CONFIG: Record<LanguageOptionsType, LanguageListType> = {
   DE: {
@@ -28,11 +33,6 @@ const LANGUAGE_LIST_CONFIG: Record<LanguageOptionsType, LanguageListType> = {
     titleColor: '#FFFFFF',
     bgColor: ['#CD002A', '#F4F9FF', '#008C45'],
   },
-  // UA: {
-  //   title: 'Ukrainian',
-  //   titleColor: '#FFFFFF',
-  //   bgColor: ['#0057B7', '#FFDD00'],
-  // },
   KR: {
     title: 'Korean',
     titleColor: '#FFFFFF',
@@ -56,17 +56,12 @@ type CategoryLink = { key: string; label: string; to: string }
 const buildLinks = <T extends string>(
   registry: Record<T, { name: string }>,
   lang: LanguageOptionsType,
-  kind: 'noun' | 'verb' | 'phrase' | 'char'
+  kind: CardKinds
 ): CategoryLink[] =>
   (Object.keys(registry) as T[]).map((category) => ({
     key: category,
     label: registry[category].name,
-    to:
-      kind === 'noun'
-        ? `flashcards-${lang}/${category}`
-        : kind === 'char' && lang === 'CN'
-          ? `flashcards-${lang}/char/${category}`
-          : `flashcards-${lang}/${kind}/${category}`,
+    to: deckPath(lang, kind, category),
   }))
 
 const getCategoryLinks = (lang: LanguageOptionsType): CategoryLink[] => {
@@ -80,6 +75,17 @@ const getCategoryLinks = (lang: LanguageOptionsType): CategoryLink[] => {
   ]
 }
 
+const linkClass = [
+  `w-full block tracking-wider font-semibold shadow-inner shadow-2xl break-words py-6 text-center text-2xl`,
+  'rounded-tl-full rounded-bl-full',
+  // frosty effect
+  'backdrop-blur-md backdrop-saturate-150',
+  'border border-neutral-200/30',
+  'shadow shadow-black/10',
+  'bg-gradient-to-b from-white/30 to-white/10',
+  'text-[#f8f8f8] [text-shadow:0_1px_4px_rgba(0,0,0,0.3)]',
+].join(' ')
+
 export const HomeLayout = ({ lang }: { lang: LanguageOptionsType }) => {
   const { title, titleColor, bgColor } = LANGUAGE_LIST_CONFIG[lang]
 
@@ -87,38 +93,23 @@ export const HomeLayout = ({ lang }: { lang: LanguageOptionsType }) => {
     ? `linear-gradient(180deg, ${bgColor.join(', ')})`
     : undefined
 
-  const linkClass = [
-    `w-full block tracking-wider font-semibold shadow-inner shadow-2xl break-words py-6 text-center text-2xl`,
-    'rounded-tl-full rounded-bl-full',
-    // frosty effect
-    'backdrop-blur-md backdrop-saturate-150',
-    'border border-neutral-200/30',
-    'shadow shadow-black/10',
-    'bg-gradient-to-b from-white/30 to-white/10',
-    'text-[#f8f8f8] [text-shadow:0_1px_4px_rgba(0,0,0,0.3)]',
-  ].join(' ')
-
-  const items = getCategoryLinks(lang).map(({ key, label, to }) => ({
-    key,
-    content: (
-      <Link
-        className={linkClass}
-        to={to}
-        style={
-          {
-            // backgroundColor:
-            //   lang === 'noun' ? `${bgColor[1]}80` : `${bgColor[0]}99`,
-          }
-        }
-      >
-        {label}
-      </Link>
-    ),
-  }))
+  // Memoised so LinkWheel gets the same array each render and doesn't rebuild its Draggable
+  const items = useMemo(
+    () =>
+      getCategoryLinks(lang).map(({ key, label, to }) => ({
+        key,
+        content: (
+          <Link className={linkClass} to={to}>
+            {label}
+          </Link>
+        ),
+      })),
+    [lang]
+  )
 
   const getCNCharList = () => {
     const cnCharOptions = buildLinks<CNCharCategories>(
-      CNCharFlashCards,
+      CNCharFlashcards,
       lang,
       'char'
     )
@@ -129,7 +120,7 @@ export const HomeLayout = ({ lang }: { lang: LanguageOptionsType }) => {
         style={{ color: bgColor[0] }}
         to={opt.to}
       >
-        {`Hanji ${i + 1}`}
+        {`Hanzi ${i + 1}`}
       </Link>
     ))
   }
@@ -159,10 +150,7 @@ export const HomeLayout = ({ lang }: { lang: LanguageOptionsType }) => {
       </div>
 
       <div className="w-full self-end pl-6">
-        <LinkWheel
-          items={items}
-          onSelect={(key) => console.log('selected:', key)}
-        />
+        <LinkWheel items={items} />
       </div>
     </div>
   )

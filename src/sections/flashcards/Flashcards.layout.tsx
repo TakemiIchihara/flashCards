@@ -4,23 +4,22 @@ import type {
   CardOf,
   CardKinds,
 } from '../../assets/Flashcards/Flashcards.type'
-// import { TailLayoutChar } from './tailLayout/TailLayout.Char'
 import { TailLayoutPhrase } from './tailLayout/TailLayout.Phrase'
-import { TailLayoutWord } from './tailLayout/TailLayout.word'
+import { TailLayoutWord } from './tailLayout/TailLayout.Word'
 import { TailLayoutNoun } from './tailLayout/TailLayout.Noun'
-import { Fragment } from 'react/jsx-runtime'
+import { Fragment } from 'react'
 import { TailLayoutChar } from './tailLayout/TailLayout.Char'
 
-// discriminated union
-export type FlashcardsLayoutProps = {
-  [K in CardKinds]: {
-    flashcardKind: K
-    flashcard: CardOf<K>
-    isFront: boolean
-    selectedLanguageCode: LanguageCodesType[]
-    onResolve: (change: MLChange) => void
-  }
+// discriminated union: a 'verb' card always comes with flashcardKind 'verb', and so on
+export type KindAndCard = {
+  [K in CardKinds]: { flashcardKind: K; flashcard: CardOf<K> }
 }[CardKinds]
+
+export type FlashcardsLayoutProps = KindAndCard & {
+  isFront: boolean
+  selectedLanguageCode: LanguageCodesType[]
+  onResolve: (change: MLChange) => void
+}
 
 export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
   const { isFront, selectedLanguageCode, onResolve, flashcardKind } = props
@@ -65,7 +64,11 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
           <Fragment>
             {selectedLanguageCode.map((code) => {
               return (
-                <TailLayoutPhrase content={props.flashcard.tail} lang={code} />
+                <TailLayoutPhrase
+                  key={code}
+                  content={props.flashcard.tail}
+                  lang={code}
+                />
               )
             })}
           </Fragment>
@@ -75,7 +78,7 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
 
   return (
     <div
-      className={`cursor-point absolute aspect-2/3 h-auto w-[90%] max-w-100 ${!isFront ? 'pointer-events-none' : ''}`}
+      className={`absolute aspect-2/3 h-auto w-[90%] max-w-100 cursor-pointer ${!isFront ? 'pointer-events-none' : ''}`}
       style={{ perspective: 1000 }}
       ref={containerRef}
     >

@@ -1,7 +1,6 @@
 import type { FlashcardsType } from '@/assets/Flashcards/Flashcards.type'
 
 export const bodyMovements: FlashcardsType<'verb'> = {
-  name: 'body movement',
   id: 'bodymovement',
   kind: 'verb',
   cards: [
@@ -14,11 +13,10 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           DE: 'gehen',
           CN: '走',
           IT: 'camminare',
-          UA: 'ходити',
           KR: '걷다',
           JP: '歩く',
         },
-        pronunciation: { CN: 'zǒu', UA: 'khodyty', KR: 'geotda', JP: 'aruku' },
+        pronunciation: { CN: 'zǒu', KR: 'geotda', JP: 'aruku' },
         examples: {
           DE: [
             {
@@ -111,39 +109,6 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: 'insieme', meaning: 'together' }],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Я щодня йду пішки до школи.',
-              romanized: 'Ya shchodnya ydu pishky do shkoly.',
-              translation: 'I walk to school every day.',
-              usedNewWords: [
-                { word: 'Я', meaning: 'I' },
-                { word: 'щодня', meaning: 'every day' },
-                { word: 'пішки', meaning: 'on foot' },
-                { word: 'до', meaning: 'to' },
-                { word: 'школи', meaning: 'school' },
-              ],
-            },
-            {
-              exPhrase: 'Вона повільно йде в парку.',
-              romanized: 'Vona povilno yde v parku.',
-              translation: 'She walks slowly in the park.',
-              usedNewWords: [
-                { word: 'Вона', meaning: 'she' },
-                { word: 'повільно', meaning: 'slowly' },
-                { word: 'в', meaning: 'in' },
-              ],
-            },
-            {
-              exPhrase: 'Давай підемо разом.',
-              romanized: 'Davay pidemo razom.',
-              translation: "Let's walk together.",
-              usedNewWords: [
-                { word: 'Давай', meaning: "let's" },
-                { word: 'разом', meaning: 'together' },
-              ],
-            },
-          ],
           KR: [
             {
               exPhrase: '나는 매일 학교에 걸어갑니다.',
@@ -215,13 +180,11 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           DE: 'laufen',
           CN: '跑',
           IT: 'correre',
-          UA: 'бігати',
           KR: '뛰다',
           JP: '走る',
         },
         pronunciation: {
           CN: 'pǎo',
-          UA: 'bihaty',
           KR: 'ttwida',
           JP: 'hashiru',
         },
@@ -314,35 +277,6 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               ],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Він бігає щоранку.',
-              romanized: 'Vin bihaye shchoranku.',
-              translation: 'He runs every morning.',
-              usedNewWords: [
-                { word: 'Він', meaning: 'he' },
-                { word: 'щоранку', meaning: 'every morning' },
-              ],
-            },
-            {
-              exPhrase: 'Собака швидко бігає.',
-              romanized: 'Sobaka shvydko bihaye.',
-              translation: 'The dog runs fast.',
-              usedNewWords: [
-                { word: 'Собака', meaning: 'dog' },
-                { word: 'швидко', meaning: 'fast / quickly' },
-              ],
-            },
-            {
-              exPhrase: 'Нам треба бігти до автобуса.',
-              romanized: 'Nam treba bihty do avtobusa.',
-              translation: 'We need to run to the bus.',
-              usedNewWords: [
-                { word: 'Нам', meaning: 'to us / we' },
-                { word: 'треба', meaning: 'need to' },
-              ],
-            },
-          ],
           KR: [
             {
               exPhrase: '그는 매일 아침 달립니다.',
@@ -415,13 +349,11 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           DE: 'springen',
           CN: '跳',
           IT: 'saltare',
-          UA: 'стрибати',
           KR: '뛰어오르다',
           JP: '跳ぶ',
         },
         pronunciation: {
           CN: 'tiào',
-          UA: 'strybaty',
           KR: 'ttwieoreuda',
           JP: 'tobu',
         },
@@ -521,37 +453,6 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               ],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Кіт стрибнув на стіл.',
-              romanized: 'Kit strybnuv na stil.',
-              translation: 'The cat jumped onto the table.',
-              usedNewWords: [
-                { word: 'Кіт', meaning: 'cat' },
-                { word: 'на', meaning: 'on / onto' },
-                { word: 'стіл', meaning: 'table' },
-              ],
-            },
-            {
-              exPhrase: 'Діти люблять стрибати на ліжку.',
-              romanized: 'Dity lyublyat strybaty na lizhku.',
-              translation: 'Children love to jump on the bed.',
-              usedNewWords: [
-                { word: 'Діти', meaning: 'children' },
-                { word: 'люблять', meaning: 'love / like' },
-                { word: 'ліжку', meaning: 'bed' },
-              ],
-            },
-            {
-              exPhrase: 'Перестриб через калюжу.',
-              romanized: 'Perestryb cherez kalyuzhu.',
-              translation: 'Jump over the puddle.',
-              usedNewWords: [
-                { word: 'через', meaning: 'over / across' },
-                { word: 'калюжу', meaning: 'puddle' },
-              ],
-            },
-          ],
           KR: [
             {
               exPhrase: '고양이가 테이블 위로 뛰어올랐어요.',
@@ -621,11 +522,10 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           DE: 'sitzen',
           CN: '坐',
           IT: 'sedersi',
-          UA: 'сидіти',
           KR: '앉다',
           JP: '座る',
         },
-        pronunciation: { CN: 'zuò', UA: 'sydity', KR: 'antda', JP: 'suwaru' },
+        pronunciation: { CN: 'zuò', KR: 'antda', JP: 'suwaru' },
         examples: {
           DE: [
             {
@@ -702,35 +602,6 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               ],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Будь ласка, сідай тут.',
-              romanized: 'Bud laska, siday tut.',
-              translation: 'Please sit down here.',
-              usedNewWords: [
-                { word: 'Будь ласка', meaning: 'please' },
-                { word: 'тут', meaning: 'here' },
-              ],
-            },
-            {
-              exPhrase: 'Вона сидить біля вікна.',
-              romanized: 'Vona sydyt bilya vikna.',
-              translation: 'She sits by the window.',
-              usedNewWords: [
-                { word: 'біля', meaning: 'near / by' },
-                { word: 'вікна', meaning: 'window' },
-              ],
-            },
-            {
-              exPhrase: 'Ми сиділи на траві.',
-              romanized: 'My sydily na travi.',
-              translation: 'We sat on the grass.',
-              usedNewWords: [
-                { word: 'Ми', meaning: 'we' },
-                { word: 'траві', meaning: 'grass' },
-              ],
-            },
-          ],
           KR: [
             {
               exPhrase: '여기 앉으세요.',
@@ -794,11 +665,10 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           DE: 'stehen',
           CN: '站',
           IT: 'stare in piedi',
-          UA: 'стояти',
           KR: '서다',
           JP: '立つ',
         },
-        pronunciation: { CN: 'zhàn', UA: 'stoyaty', KR: 'seoda', JP: 'tatsu' },
+        pronunciation: { CN: 'zhàn', KR: 'seoda', JP: 'tatsu' },
         examples: {
           DE: [
             {
@@ -866,29 +736,6 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: 'fila', meaning: 'line / queue' }],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Будь ласка, встань.',
-              romanized: 'Bud laska, vstan.',
-              translation: 'Please stand up.',
-              usedNewWords: [],
-            },
-            {
-              exPhrase: 'Він стоїть біля дверей.',
-              romanized: 'Vin stoyit bilya dverey.',
-              translation: 'He stands near the door.',
-              usedNewWords: [{ word: 'дверей', meaning: 'door (genitive)' }],
-            },
-            {
-              exPhrase: 'Вони стояли в черзі.',
-              romanized: 'Vony stoyaly v chersi.',
-              translation: 'They stood in line.',
-              usedNewWords: [
-                { word: 'Вони', meaning: 'they' },
-                { word: 'черзі', meaning: 'line / queue' },
-              ],
-            },
-          ],
           KR: [
             {
               exPhrase: '일어서세요.',
@@ -952,13 +799,11 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           DE: 'sich bewegen',
           CN: '移动',
           IT: 'muoversi',
-          UA: 'рухатися',
           KR: '움직이다',
           JP: '動く',
         },
         pronunciation: {
           CN: 'yídòng',
-          UA: 'rukhatysya',
           KR: 'umjikida',
           JP: 'ugoku',
         },
@@ -1040,29 +885,6 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               ],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Не рухайся!',
-              romanized: 'Ne rukhaysya!',
-              translation: "Don't move!",
-              usedNewWords: [{ word: 'Не', meaning: 'not' }],
-            },
-            {
-              exPhrase: 'Машина повільно рухалася.',
-              romanized: 'Mashyna povilno rukhalasya.',
-              translation: 'The car moved slowly.',
-              usedNewWords: [{ word: 'Машина', meaning: 'car' }],
-            },
-            {
-              exPhrase: 'Ми переїжджаємо в новий будинок.',
-              romanized: 'My pereyizhdzhayemo v novyy budynok.',
-              translation: 'We are moving to a new house.',
-              usedNewWords: [
-                { word: 'новий', meaning: 'new' },
-                { word: 'будинок', meaning: 'house' },
-              ],
-            },
-          ],
           KR: [
             {
               exPhrase: '움직이지 마세요!',
@@ -1122,13 +944,11 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           DE: 'anhalten',
           CN: '停',
           IT: 'fermarsi',
-          UA: 'зупинятися',
           KR: '멈추다',
           JP: '止まる',
         },
         pronunciation: {
           CN: 'tíng',
-          UA: 'zupynyatysya',
           KR: 'meomchuda',
           JP: 'tomaru',
         },
@@ -1202,26 +1022,6 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               exPhrase: 'Per favore, smetti di parlare.',
               translation: 'Please stop talking.',
               usedNewWords: [{ word: 'parlare', meaning: 'to talk' }],
-            },
-          ],
-          UA: [
-            {
-              exPhrase: 'Зупинись там.',
-              romanized: 'Zupynys tam.',
-              translation: 'Stop right there.',
-              usedNewWords: [{ word: 'там', meaning: 'there' }],
-            },
-            {
-              exPhrase: 'Автобус раптово зупинився.',
-              romanized: 'Avtobus raptovo zupynyvsya.',
-              translation: 'The bus stopped suddenly.',
-              usedNewWords: [{ word: 'раптово', meaning: 'suddenly' }],
-            },
-            {
-              exPhrase: 'Будь ласка, перестань говорити.',
-              romanized: 'Bud laska, perestan hovoryty.',
-              translation: 'Please stop talking.',
-              usedNewWords: [{ word: 'говорити', meaning: 'to talk / speak' }],
             },
           ],
           KR: [

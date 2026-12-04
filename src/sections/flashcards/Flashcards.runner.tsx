@@ -1,20 +1,17 @@
-import { useState } from 'react'
+import { use, useState } from 'react'
 import {
   LANGUAGE_CODES,
   type CardKinds,
   type FlashcardsType,
   type LanguageOptionsType,
 } from '../../assets/Flashcards/Flashcards.type'
-import {
-  FlashcardsLayout,
-  type FlashcardsLayoutProps,
-} from './Flashcards.layout'
-import { Link } from 'react-router-dom'
+import { FlashcardsLayout, type KindAndCard } from './Flashcards.layout'
+import { Link } from 'react-router'
+import type { LazyDeck } from '@/assets/Flashcards/lazyDeck'
 
-type FlashcardsRunnerProps<K extends CardKinds = CardKinds> = {
-  kind: K
+type FlashcardsRunnerProps = {
   lang: LanguageOptionsType
-  cards: FlashcardsType<K>
+  deck: LazyDeck<CardKinds>
 }
 
 function getVisible<T extends { id: string }>(
@@ -30,24 +27,21 @@ function getVisible<T extends { id: string }>(
   ].filter(Boolean) as { card: T; isFront: boolean }[]
 }
 
-export const FlashcardsRunner = <K extends CardKinds>(
-  props: FlashcardsRunnerProps<K>
-) => {
-  const { kind, lang } = props
+export const FlashcardsRunner = (props: FlashcardsRunnerProps) => {
+  const { lang } = props
   const [currentIndex, setCurrentIndex] = useState<number>(0)
+  // Suspends (shows App's loading screen) until this deck's cards have downloaded
+  const deck: FlashcardsType<CardKinds> = use(props.deck.load())
   const selectedLanguage = lang === 'noun' ? [...LANGUAGE_CODES] : [lang]
 
   const handleResolve = () => {
-    // const card = FlashcardsAll[currentIndex]
     // TODO: update card.masteryLevel based on `change`
-    console.log('handleResolve fired, currentIndex was', currentIndex)
     setCurrentIndex((i) => i + 1)
-    // })
   }
 
-  if (currentIndex >= props.cards.cards.length)
+  if (currentIndex >= deck.cards.length)
     return (
-      <div className="align-center flex h-full w-full flex-col justify-center gap-4">
+      <div className="flex h-full w-full flex-col items-center justify-center gap-4">
         <h2>No More Cards :)</h2>
         <Link to={'/'}>Go back to HOME</Link>
       </div>
@@ -55,19 +49,18 @@ export const FlashcardsRunner = <K extends CardKinds>(
 
   return (
     <div className="relative flex h-dvh flex-col items-center justify-end pb-10 md:justify-center">
-      {getVisible(props.cards.cards, currentIndex).map(({ card, isFront }) => {
-        const layoutProps = {
-          flashcardKind: kind,
+      {getVisible(deck.cards, currentIndex).map(({ card, isFront }) => {
+        // Every card in a deck matches the deck's kind, but TypeScript can't see that
+        // through the loaded deck, so it's stated once here
+        const kindAndCard = {
+          flashcardKind: deck.kind,
           flashcard: card,
-          isFront: isFront,
-          selectedLanguageCode: selectedLanguage,
-          onResolve: isFront ? handleResolve : () => {},
-        } as FlashcardsLayoutProps
+        } as KindAndCard
 
         return (
           <FlashcardsLayout
             key={card.id}
-            {...layoutProps}
+            {...kindAndCard}
             isFront={isFront}
             selectedLanguageCode={selectedLanguage}
             onResolve={isFront ? handleResolve : () => {}}

@@ -1,5 +1,15 @@
-// manipulate the exporting flashcard files here and it will automatically modify the list of cardsets to show on menu
-export { dates } from './dates'
-export { furniture } from './furniture'
-export { kitchenware } from './kitchenware'
-export { roomEquipment } from './roomEquipment'
+// The decks listed here appear on the menu. Each deck's cards are only downloaded when its page opens.
+import { lazyDeck } from '../../../lazyDeck'
+
+export const dates = lazyDeck('date', () =>
+  import('./dates').then((m) => m.dates)
+)
+export const furniture = lazyDeck('Furniture', () =>
+  import('./furniture').then((m) => m.furniture)
+)
+export const kitchenware = lazyDeck('Kitchenware', () =>
+  import('./kitchenware').then((m) => m.kitchenware)
+)
+export const roomEquipment = lazyDeck('Room equipment', () =>
+  import('./roomEquipment').then((m) => m.roomEquipment)
+)

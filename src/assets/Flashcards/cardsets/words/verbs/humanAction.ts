@@ -1,7 +1,6 @@
 import type { FlashcardsType } from '@/assets/Flashcards/Flashcards.type'
 
 export const humanAction: FlashcardsType<'verb'> = {
-  name: 'human action',
   id: 'humanaction',
   kind: 'verb',
   cards: [
@@ -14,11 +13,10 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'gehen',
           CN: '去',
           IT: 'andare',
-          UA: 'йти',
           KR: '가다',
           JP: '行く',
         },
-        pronunciation: { CN: 'qù', UA: 'yty', KR: 'gada', JP: 'iku' },
+        pronunciation: { CN: 'qù', KR: 'gada', JP: 'iku' },
         examples: {
           DE: [
             {
@@ -116,40 +114,6 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Я щодня йду до школи.',
-              romanized: 'Ya shchodnya ydu do shkoly.',
-              translation: 'I go to school every day.',
-              usedNewWords: [
-                { word: 'Я', meaning: 'I' },
-                { word: 'щодня', meaning: 'every day' },
-                { word: 'до', meaning: 'to' },
-                { word: 'школи', meaning: 'school' },
-              ],
-            },
-            {
-              exPhrase: 'Вона вранці йде на роботу.',
-              romanized: 'Vona vrantsi yde na robotu.',
-              translation: 'She goes to work in the morning.',
-              usedNewWords: [
-                { word: 'Вона', meaning: 'she' },
-                { word: 'вранці', meaning: 'in the morning' },
-                { word: 'на', meaning: 'to / on' },
-                { word: 'роботу', meaning: 'work' },
-              ],
-            },
-            {
-              exPhrase: 'Давай зараз підемо додому.',
-              romanized: 'Davay zaraz pidemo dodomu.',
-              translation: "Let's go home now.",
-              usedNewWords: [
-                { word: 'Давай', meaning: "let's / come on" },
-                { word: 'зараз', meaning: 'now' },
-                { word: 'додому', meaning: 'home (direction)' },
-              ],
-            },
-          ],
           KR: [
             {
               exPhrase: '저는 매일 학교에 가요.',
@@ -226,11 +190,10 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'schlafen',
           CN: '睡觉',
           IT: 'dormire',
-          UA: 'спати',
           KR: '자다',
           JP: '寝る',
         },
-        pronunciation: { CN: 'shuìjiào', UA: 'spaty', KR: 'jada', JP: 'neru' },
+        pronunciation: { CN: 'shuìjiào', KR: 'jada', JP: 'neru' },
         examples: {
           DE: [
             {
@@ -313,33 +276,6 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Я сплю вісім годин щоночі.',
-              romanized: 'Ya splyu visim hodyn shchonochi.',
-              translation: 'I sleep for eight hours every night.',
-              usedNewWords: [
-                { word: 'вісім', meaning: 'eight' },
-                { word: 'годин', meaning: 'hours' },
-                { word: 'щоночі', meaning: 'every night' },
-              ],
-            },
-            {
-              exPhrase: 'Малюк зараз спить.',
-              romanized: 'Malyuk zaraz spyt.',
-              translation: 'The baby is sleeping now.',
-              usedNewWords: [{ word: 'Малюк', meaning: 'baby' }],
-            },
-            {
-              exPhrase: 'Лягай спати раніше сьогодні ввечері.',
-              romanized: "Lyahay spaty ranishe s'ohodni vvecheri.",
-              translation: 'Go to sleep early tonight.',
-              usedNewWords: [
-                { word: 'раніше', meaning: 'earlier' },
-                { word: 'сьогодні ввечері', meaning: 'tonight' },
-              ],
-            },
-          ],
           KR: [
             {
               exPhrase: '저는 매일 밤 여덟 시간 자요.',
@@ -412,13 +348,11 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'bleiben',
           CN: '留',
           IT: 'rimanere',
-          UA: 'залишатися',
           KR: '머물다',
           JP: 'いる',
         },
         pronunciation: {
           CN: 'liú',
-          UA: 'zalyshatysya',
           KR: 'meomulda',
           JP: 'iru',
         },
@@ -513,37 +447,6 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Будь ласка, залишся тут зі мною.',
-              romanized: 'Bud laska, zalyshsya tut zi mnoyu.',
-              translation: 'Please stay here with me.',
-              usedNewWords: [
-                { word: 'Будь ласка', meaning: 'please' },
-                { word: 'тут', meaning: 'here' },
-                { word: 'зі мною', meaning: 'with me' },
-              ],
-            },
-            {
-              exPhrase: 'Ми залишалися вдома цілий день.',
-              romanized: 'My zalyshalysya vdoma tsilyy den.',
-              translation: 'We stayed at home all day.',
-              usedNewWords: [
-                { word: 'Ми', meaning: 'we' },
-                { word: 'вдома', meaning: 'at home' },
-                { word: 'цілий день', meaning: 'all day' },
-              ],
-            },
-            {
-              exPhrase: 'Вона хоче залишитися ще трохи.',
-              romanized: 'Vona khoche zalyshytysya shche trokhy.',
-              translation: 'She wants to stay a little longer.',
-              usedNewWords: [
-                { word: 'хоче', meaning: 'wants' },
-                { word: 'ще трохи', meaning: 'a little longer' },
-              ],
-            },
-          ],
           KR: [
             {
               exPhrase: '여기 저와 함께 있어 주세요.',
@@ -615,13 +518,11 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'sprechen',
           CN: '聊天',
           IT: 'parlare',
-          UA: 'говорити',
           KR: '이야기하다',
           JP: '話す',
         },
         pronunciation: {
           CN: 'liáotiān',
-          UA: 'hovoryty',
           KR: 'iyagihada',
           JP: 'hanasu',
         },
@@ -712,36 +613,6 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Можемо ми трохи поговорити?',
-              romanized: 'Mozhemo my trokhy pohovoryty?',
-              translation: 'Can we talk for a minute?',
-              usedNewWords: [
-                { word: 'Можемо', meaning: 'can' },
-                { word: 'трохи', meaning: 'a bit' },
-              ],
-            },
-            {
-              exPhrase: 'Він щодня розмовляє зі своїм другом.',
-              romanized: 'Vin shchodnya rozmovlyaye zi svoyim druhom.',
-              translation: 'He talks to his friend every day.',
-              usedNewWords: [
-                { word: 'Він', meaning: 'he' },
-                { word: 'своїм', meaning: 'his (own)' },
-                { word: 'другом', meaning: 'friend' },
-              ],
-            },
-            {
-              exPhrase: 'Давайте поговоримо про план.',
-              romanized: 'Davayte pohovorymo pro plan.',
-              translation: "Let's talk about the plan.",
-              usedNewWords: [
-                { word: 'Давайте', meaning: "let's (formal/group)" },
-                { word: 'про', meaning: 'about' },
-              ],
-            },
-          ],
           KR: [
             {
               exPhrase: '우리 잠깐 이야기할 수 있어요?',
@@ -815,11 +686,10 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'sagen',
           CN: '说',
           IT: 'dire',
-          UA: 'сказати',
           KR: '말하다',
           JP: '言う',
         },
-        pronunciation: { CN: 'shuō', UA: 'skazaty', KR: 'malhada', JP: 'iu' },
+        pronunciation: { CN: 'shuō', KR: 'malhada', JP: 'iu' },
         examples: {
           DE: [
             {
@@ -904,35 +774,6 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Що ти сказав?',
-              romanized: 'Shcho ty skazav?',
-              translation: 'What did you say?',
-              usedNewWords: [
-                { word: 'Що', meaning: 'what' },
-                { word: 'ти', meaning: 'you' },
-              ],
-            },
-            {
-              exPhrase: 'Вона привіталася з усіма.',
-              romanized: 'Vona pryvitalasya z usima.',
-              translation: 'She said hello to everyone.',
-              usedNewWords: [
-                { word: 'з', meaning: 'with' },
-                { word: 'усіма', meaning: 'everyone' },
-              ],
-            },
-            {
-              exPhrase: 'Мені є що сказати.',
-              romanized: 'Meni ye shcho skazaty.',
-              translation: 'I have something to say.',
-              usedNewWords: [
-                { word: 'Мені', meaning: 'to me (I have)' },
-                { word: 'є', meaning: 'is / there is' },
-              ],
-            },
-          ],
           KR: [
             {
               exPhrase: '뭐라고 말했어요?',
@@ -996,13 +837,11 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'denken',
           CN: '觉得',
           IT: 'pensare',
-          UA: 'думати',
           KR: '생각하다',
           JP: '思う',
         },
         pronunciation: {
           CN: 'juéde',
-          UA: 'dumaty',
           KR: 'saenggakhada',
           JP: 'omou',
         },
@@ -1083,32 +922,6 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Я думаю, що це гарна ідея.',
-              romanized: 'Ya dumayu, shcho tse harna ideya.',
-              translation: 'I think this is a good idea.',
-              usedNewWords: [
-                { word: 'це', meaning: 'this / it' },
-                { word: 'гарна', meaning: 'good / nice' },
-              ],
-            },
-            {
-              exPhrase: 'Що ти думаєш?',
-              romanized: 'Shcho ty dumayesh?',
-              translation: 'What do you think?',
-              usedNewWords: [],
-            },
-            {
-              exPhrase: 'Він думає над питанням.',
-              romanized: 'Vin dumaye nad pytannyam.',
-              translation: 'He is thinking about the question.',
-              usedNewWords: [
-                { word: 'над', meaning: 'about / over' },
-                { word: 'питанням', meaning: 'question' },
-              ],
-            },
-          ],
           KR: [
             {
               exPhrase: '저는 이게 좋은 생각이라고 생각해요.',
@@ -1173,13 +986,11 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'verlassen',
           CN: '离开',
           IT: 'lasciare',
-          UA: 'покинути',
           KR: '떠나다',
           JP: '出る',
         },
         pronunciation: {
           CN: 'líkāi',
-          UA: 'pokynuty',
           KR: 'tteonada',
           JP: 'deru',
         },
@@ -1254,35 +1065,6 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Вона сьогодні вранці рано пішла з дому.',
-              romanized: "Vona s'ohodni vrantsi rano pishla z domu.",
-              translation: 'She left home early this morning.',
-              usedNewWords: [
-                { word: 'рано', meaning: 'early' },
-                { word: 'з дому', meaning: 'from home' },
-              ],
-            },
-            {
-              exPhrase: 'Не покидай мене.',
-              romanized: 'Ne pokyday mene.',
-              translation: 'Don\u2019t leave me.',
-              usedNewWords: [
-                { word: 'Не', meaning: 'not' },
-                { word: 'мене', meaning: 'me' },
-              ],
-            },
-            {
-              exPhrase: 'Мені треба зараз покинути зустріч.',
-              romanized: 'Meni treba zaraz pokynuty zustrich.',
-              translation: 'I have to leave the meeting now.',
-              usedNewWords: [
-                { word: 'треба', meaning: 'need to / have to' },
-                { word: 'зустріч', meaning: 'meeting' },
-              ],
-            },
-          ],
           KR: [
             {
               exPhrase: '그녀는 오늘 아침 일찍 집을 떠났어요.',
@@ -1353,11 +1135,10 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'essen',
           CN: '吃',
           IT: 'mangiare',
-          UA: 'їсти',
           KR: '먹다',
           JP: '食べる',
         },
-        pronunciation: { CN: 'chī', UA: 'yisty', KR: 'meokda', JP: 'taberu' },
+        pronunciation: { CN: 'chī', KR: 'meokda', JP: 'taberu' },
         examples: {
           DE: [
             {
@@ -1431,32 +1212,6 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Я їм сніданок щоранку.',
-              romanized: 'Ya yim snidanok shchoranku.',
-              translation: 'I eat breakfast every morning.',
-              usedNewWords: [
-                { word: 'сніданок', meaning: 'breakfast' },
-                { word: 'щоранку', meaning: 'every morning' },
-              ],
-            },
-            {
-              exPhrase: 'Ми разом вечеряли вчора ввечері.',
-              romanized: 'My razom vecheryaly vchora vvecheri.',
-              translation: 'We ate dinner together last night.',
-              usedNewWords: [
-                { word: 'разом', meaning: 'together' },
-                { word: 'вчора ввечері', meaning: 'last night' },
-              ],
-            },
-            {
-              exPhrase: "Давайте щось з'їмо.",
-              romanized: "Davayte shchos z'yimo.",
-              translation: "Let's eat something.",
-              usedNewWords: [{ word: 'щось', meaning: 'something' }],
-            },
-          ],
           KR: [
             {
               exPhrase: '저는 매일 아침 아침을 먹어요.',
@@ -1524,13 +1279,11 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'wollen',
           CN: '要',
           IT: 'volere',
-          UA: 'хотіти',
           KR: '원하다 / 싶다',
           JP: '～たい / 欲しい',
         },
         pronunciation: {
           CN: 'yào',
-          UA: 'khotity',
           KR: 'wonhada / sipda',
           JP: '~tai / hoshii',
         },
@@ -1592,26 +1345,6 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Я хочу піти додому.',
-              romanized: 'Ya khochu pity dodomu.',
-              translation: 'I want to go home.',
-              usedNewWords: [],
-            },
-            {
-              exPhrase: 'Що ти хочеш їсти?',
-              romanized: 'Shcho ty khochesh yisty?',
-              translation: 'What do you want to eat?',
-              usedNewWords: [],
-            },
-            {
-              exPhrase: 'Він хоче чашку кави.',
-              romanized: 'Vin khoche chashku kavy.',
-              translation: 'He wants a cup of coffee.',
-              usedNewWords: [{ word: 'чашку', meaning: 'a cup (of)' }],
-            },
-          ],
           KR: [
             {
               exPhrase: '저는 집에 가고 싶어요.',
@@ -1665,13 +1398,11 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'mögen',
           CN: '喜欢',
           IT: 'piacere',
-          UA: 'подобатися',
           KR: '좋아하다',
           JP: '好き',
         },
         pronunciation: {
           CN: 'xǐhuan',
-          UA: 'podobatysya',
           KR: 'joahada',
           JP: 'suki',
         },
@@ -1742,29 +1473,6 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: 'Ci', meaning: 'to us (we like)' }],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Мені подобається ця книга.',
-              romanized: 'Meni podobayetsya tsya knyha.',
-              translation: 'I like this book.',
-              usedNewWords: [
-                { word: 'ця', meaning: 'this' },
-                { word: 'книга', meaning: 'book' },
-              ],
-            },
-            {
-              exPhrase: 'Тобі подобається кава?',
-              romanized: 'Tobi podobayetsya kava?',
-              translation: 'Do you like coffee?',
-              usedNewWords: [{ word: 'Тобі', meaning: 'to you (do you...)' }],
-            },
-            {
-              exPhrase: 'Нам подобається розмовляти разом.',
-              romanized: 'Nam podobayetsya rozmovlyaty razom.',
-              translation: 'We like to talk together.',
-              usedNewWords: [{ word: 'Нам', meaning: 'to us (we like...)' }],
-            },
-          ],
           KR: [
             {
               exPhrase: '저는 이 책을 좋아해요.',
@@ -1828,11 +1536,10 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'schreiben',
           CN: '写',
           IT: 'scrivere',
-          UA: 'писати',
           KR: '쓰다',
           JP: '書く',
         },
-        pronunciation: { CN: 'xiě', UA: 'pysaty', KR: 'sseuda', JP: 'kaku' },
+        pronunciation: { CN: 'xiě', KR: 'sseuda', JP: 'kaku' },
         examples: {
           DE: [
             {
@@ -1921,33 +1628,6 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Я пишу другу листа.',
-              romanized: 'Ya pyshu druhu lysta.',
-              translation: 'I write a letter to my friend.',
-              usedNewWords: [{ word: 'листа', meaning: 'letter' }],
-            },
-            {
-              exPhrase: "Він написав своє ім'я на папері.",
-              romanized: "Vin napysav svoye im'ya na paperi.",
-              translation: 'He wrote his name on the paper.',
-              usedNewWords: [
-                { word: 'своє', meaning: 'his own (neuter)' },
-                { word: "ім'я", meaning: 'name' },
-                { word: 'папері', meaning: 'paper' },
-              ],
-            },
-            {
-              exPhrase: 'Будь ласка, напиши свою відповідь тут.',
-              romanized: 'Bud laska, napyshy svoyu vidpovid tut.',
-              translation: 'Please write your answer here.',
-              usedNewWords: [
-                { word: 'свою', meaning: 'your (own)' },
-                { word: 'відповідь', meaning: 'answer' },
-              ],
-            },
-          ],
           KR: [
             {
               exPhrase: '저는 친구에게 편지를 써요.',
@@ -2007,11 +1687,10 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'lesen',
           CN: '读',
           IT: 'leggere',
-          UA: 'читати',
           KR: '읽다',
           JP: '読む',
         },
-        pronunciation: { CN: 'dú', UA: 'chytaty', KR: 'ikda', JP: 'yomu' },
+        pronunciation: { CN: 'dú', KR: 'ikda', JP: 'yomu' },
         examples: {
           DE: [
             {
@@ -2072,26 +1751,6 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Я читаю книгу щоночі.',
-              romanized: 'Ya chytayu knyhu shchonochi.',
-              translation: 'I read a book every night.',
-              usedNewWords: [],
-            },
-            {
-              exPhrase: 'Вона читає листа.',
-              romanized: 'Vona chytaye lysta.',
-              translation: 'She is reading a letter.',
-              usedNewWords: [],
-            },
-            {
-              exPhrase: 'Тобі подобається читати?',
-              romanized: 'Tobi podobayetsya chytaty?',
-              translation: 'Do you like to read?',
-              usedNewWords: [],
-            },
-          ],
           KR: [
             {
               exPhrase: '저는 매일 밤 책을 읽어요.',
@@ -2145,13 +1804,11 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'benutzen',
           CN: '用',
           IT: 'usare',
-          UA: 'використовувати',
           KR: '사용하다',
           JP: '使う',
         },
         pronunciation: {
           CN: 'yòng',
-          UA: 'vykorystovuvaty',
           KR: 'sayonghada',
           JP: 'tsukau',
         },
@@ -2231,34 +1888,6 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Я щодня використовую телефон.',
-              romanized: 'Ya shchodnya vykorystovuyu telefon.',
-              translation: 'I use my phone every day.',
-              usedNewWords: [],
-            },
-            {
-              exPhrase: 'Можна мені використати твою ручку?',
-              romanized: 'Mozhna meni vykorystaty tvoyu ruchku?',
-              translation: 'Can I use your pen?',
-              usedNewWords: [
-                { word: 'Можна', meaning: 'may / can' },
-                { word: 'твою', meaning: 'your' },
-                { word: 'ручку', meaning: 'pen' },
-              ],
-            },
-            {
-              exPhrase: 'Ми використовуємо цю кімнату для зустрічей.',
-              romanized: 'My vykorystovuyemo tsyu kimnatu dlya zustrichey.',
-              translation: 'We use this room for meetings.',
-              usedNewWords: [
-                { word: 'цю', meaning: 'this (feminine, this case)' },
-                { word: 'кімнату', meaning: 'room' },
-                { word: 'для', meaning: 'for' },
-              ],
-            },
-          ],
           KR: [
             {
               exPhrase: '저는 매일 휴대폰을 사용해요.',
@@ -2318,13 +1947,11 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'warten',
           CN: '等',
           IT: 'aspettare',
-          UA: 'чекати',
           KR: '기다리다',
           JP: '待つ',
         },
         pronunciation: {
           CN: 'děng',
-          UA: 'chekaty',
           KR: 'gidarida',
           JP: 'matsu',
         },
@@ -2394,29 +2021,6 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: 'Puoi', meaning: 'can you' }],
             },
           ],
-          UA: [
-            {
-              exPhrase: 'Будь ласка, чекай тут.',
-              romanized: 'Bud laska, chekay tut.',
-              translation: 'Please wait here.',
-              usedNewWords: [],
-            },
-            {
-              exPhrase: 'Я чекав на автобус годину.',
-              romanized: 'Ya chekav na avtobus hodynu.',
-              translation: 'I waited for the bus for an hour.',
-              usedNewWords: [],
-            },
-            {
-              exPhrase: 'Можеш почекати хвилинку?',
-              romanized: 'Mozhesh pochekaty khvylynku?',
-              translation: 'Can you wait a minute?',
-              usedNewWords: [
-                { word: 'Можеш', meaning: 'can you' },
-                { word: 'хвилинку', meaning: 'a minute' },
-              ],
-            },
-          ],
           KR: [
             {
               exPhrase: '여기서 기다려 주세요.',
@@ -2472,13 +2076,11 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'aufstehen',
           CN: '起床',
           IT: 'alzarsi',
-          UA: 'вставати',
           KR: '일어나다',
           JP: '起きる',
         },
         pronunciation: {
           CN: 'qǐchuáng',
-          UA: 'vstavaty',
           KR: 'ireonada',
           JP: 'okiru',
         },
@@ -2536,26 +2138,6 @@ export const humanAction: FlashcardsType<'verb'> = {
             },
             {
               exPhrase: 'Alzati adesso, per favore.',
-              translation: 'Please get up now.',
-              usedNewWords: [],
-            },
-          ],
-          UA: [
-            {
-              exPhrase: 'Я встаю рано щоранку.',
-              romanized: 'Ya vstayu rano shchoranku.',
-              translation: 'I get up early every morning.',
-              usedNewWords: [],
-            },
-            {
-              exPhrase: 'Вона сьогодні встала пізно.',
-              romanized: "Vona s'ohodni vstala pizno.",
-              translation: 'She got up late today.',
-              usedNewWords: [{ word: 'пізно', meaning: 'late' }],
-            },
-            {
-              exPhrase: 'Будь ласка, встань зараз.',
-              romanized: 'Bud laska, vstan zaraz.',
               translation: 'Please get up now.',
               usedNewWords: [],
             },
@@ -2618,11 +2200,10 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'kaufen',
           CN: '买',
           IT: 'comprare',
-          UA: 'купувати',
           KR: '사다',
           JP: '買う',
         },
-        pronunciation: { CN: 'mǎi', UA: 'kupuvaty', KR: 'sada', JP: 'kau' },
+        pronunciation: { CN: 'mǎi', KR: 'sada', JP: 'kau' },
         examples: {
           DE: [
             {
@@ -2676,26 +2257,6 @@ export const humanAction: FlashcardsType<'verb'> = {
               exPhrase: 'Puoi comprare del pane?',
               translation: 'Can you buy some bread?',
               usedNewWords: [{ word: 'pane', meaning: 'bread' }],
-            },
-          ],
-          UA: [
-            {
-              exPhrase: 'Я хочу купити нову книгу.',
-              romanized: 'Ya khochu kupyty novu knyhu.',
-              translation: 'I want to buy a new book.',
-              usedNewWords: [{ word: 'нову', meaning: 'new (feminine)' }],
-            },
-            {
-              exPhrase: 'Вона купила трохи кави.',
-              romanized: 'Vona kupyla trokhy kavy.',
-              translation: 'She bought some coffee.',
-              usedNewWords: [],
-            },
-            {
-              exPhrase: 'Можеш купити трохи хліба?',
-              romanized: 'Mozhesh kupyty trokhy khliba?',
-              translation: 'Can you buy some bread?',
-              usedNewWords: [{ word: 'хліба', meaning: 'bread' }],
             },
           ],
           KR: [

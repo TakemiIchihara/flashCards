@@ -2,7 +2,6 @@ import type { FlashcardsType } from '@/assets/Flashcards/Flashcards.type'
 
 export const dates: FlashcardsType<'noun'> = {
   id: 'noun-date',
-  name: 'date',
   kind: 'noun',
   cards: [
     // ---------- Weekdays ----------

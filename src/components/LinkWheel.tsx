@@ -22,11 +22,16 @@ export const LinkWheel = ({
   const wheelHeight = ITEM_HEIGHT * VISIBLE_COUNT
   const spacerCount = (VISIBLE_COUNT - 1) / 2
 
+  // Keep the latest onSelect in a ref so a new callback each render doesn't rebuild the Draggable
+  const onSelectRef = useRef(onSelect)
+  onSelectRef.current = onSelect
+
   useGSAP(() => {
     const track = trackRef.current
     if (!track) return
 
-    // dear cluade: what do these minY and maxY play role here?
+    // drag limits for the track: maxY = 0 stops at the first item (it sits in the centre slot),
+    // minY stops where the last item is centred
     const minY = -(items.length - 1) * ITEM_HEIGHT
     const maxY = 0
 
@@ -40,16 +45,17 @@ export const LinkWheel = ({
         const ratio = Math.min(dist / ITEM_HEIGHT, 2) // when it is centered it is 0. The more element is far away from the center, the higher the value it gets except 2 is the maxmum count
         const isSelectable = dist < ITEM_HEIGHT / 2
 
-        gsap.to(el, {
+        // gsap.set applies the values immediately. This runs every frame while dragging,
+        // so starting a new tween per item per frame (gsap.to) was wasted work
+        gsap.set(el, {
           scale: 1 - ratio * 0.18,
           autoAlpha:
             dist < ITEM_HEIGHT * 2 + ITEM_HEIGHT / 2
               ? Math.max(1 - ratio * 0.4, 0.15)
               : 0,
-          filter: `blur(${Math.pow(ratio, 1.5) * 1.5}px)`,
+          // rounded so the browser only re-blurs when the value really changes
+          filter: `blur(${Math.round(Math.pow(ratio, 1.5) * 15) / 10}px)`,
           x: ratio * (ratio / 2) * 60,
-          duration: 0.16,
-          overwrite: 'auto',
         })
 
         el.style.pointerEvents = isSelectable ? 'auto' : 'none'
@@ -67,8 +73,8 @@ export const LinkWheel = ({
       onThrowComplete: () => {
         const y = gsap.getProperty(track, 'y') as number
         const index = Math.round(-y / ITEM_HEIGHT)
-        console.log('[LinkWheel]This is how the index looks like: ', index)
-        onSelect?.(items[index]?.key)
+        const key = items[index]?.key
+        if (key) onSelectRef.current?.(key)
       },
     })[0]
 
@@ -77,7 +83,7 @@ export const LinkWheel = ({
     return () => {
       draggable.kill()
     }
-  }, [items, onSelect, wheelHeight])
+  }, [items, wheelHeight])
 
   return (
     <div

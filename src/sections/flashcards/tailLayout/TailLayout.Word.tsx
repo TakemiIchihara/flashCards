@@ -91,9 +91,9 @@ export const TailLayoutWord = ({
             </div>
 
             <p className="mt-2 pl-0.5 text-xl/[100%]">- {ex.translation}</p>
-            <ul className="justify mt-1 flex flex-wrap gap-x-4 gap-y-1 pl-2">
+            <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 pl-2">
               {ex.usedNewWords.map((word) => (
-                <li className="text-base/[100%] text-nowrap">
+                <li key={word.word} className="text-base/[100%] text-nowrap">
                   <span className="font-semibold tracking-wide">
                     {word.word}
                   </span>

@@ -2,7 +2,6 @@ import type { FlashcardsType } from '../../Flashcards.type'
 
 export const introductions: FlashcardsType<'phrase'> = {
   id: 'phrases-introductions',
-  name: 'Introductions & communication',
   kind: 'phrase',
   cards: [
     {

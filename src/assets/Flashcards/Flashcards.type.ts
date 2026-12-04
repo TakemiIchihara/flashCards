@@ -1,11 +1,6 @@
 // when you want to create a type using the content of an array, define the array first and turn it into a type
-const LANGUAGE_LIST = ['DE', 'CN', 'IT', 'UA', 'KR', 'JP'] as const
-type AnyLanguage = (typeof LANGUAGE_LIST)[number]
-
-export type LanguageCodesType = Exclude<AnyLanguage, 'UA'>
-export const LANGUAGE_CODES = LANGUAGE_LIST.filter(
-  (lang): lang is LanguageCodesType => lang !== 'UA'
-)
+export const LANGUAGE_CODES = ['DE', 'CN', 'IT', 'KR', 'JP'] as const
+export type LanguageCodesType = (typeof LANGUAGE_CODES)[number]
 
 export type LanguageOptionsType = 'noun' | Exclude<LanguageCodesType, 'JP'>
 export const LANGUAGE_OPTIONS: LanguageOptionsType[] = [
@@ -27,7 +22,8 @@ type CardBase<TTail> = {
 // TOptions = { tag: string }
 
 /* ----------  tails ----------*/
-type usedNewWordsProps = {
+// a new word used in an example sentence, with its meaning
+type UsedNewWord = {
   word: string
   meaning: string
 }
@@ -39,7 +35,7 @@ export type PhraseTail = {
   usedNewWords: {
     word: string
     meaning: {
-      lang: Partial<LanguageCodesType>
+      lang: LanguageCodesType
       text: string
       pronunciation?: string
     }[]
@@ -48,15 +44,15 @@ export type PhraseTail = {
 
 // ---------- verb ----------
 export type VerbTail = {
-  translation: Partial<Record<AnyLanguage, string>>
-  pronunciation: Partial<Record<AnyLanguage, string>>
-  examples: Partial<Record<AnyLanguage, WordExample[]>>
+  translation: Partial<Record<LanguageCodesType, string>>
+  pronunciation: Partial<Record<LanguageCodesType, string>>
+  examples: Partial<Record<LanguageCodesType, WordExample[]>>
 }
 export type WordExample = {
   exPhrase: string
   romanized?: string
   translation: string
-  usedNewWords: usedNewWordsProps[]
+  usedNewWords: UsedNewWord[]
 }
 
 // ---------- noun ----------
@@ -72,7 +68,7 @@ type Gender = {
 }
 
 export type NounTail = {
-  translation: { DE: string; CN: string; IT: string; KR: string; JP: string }
+  translation: Record<LanguageCodesType, string>
   pronunciation?: Partial<Record<LanguageCodesType, string>>
   gender?: Gender
   plural?: Partial<Record<ArtLang, string>>
@@ -102,8 +98,7 @@ export type CardOf<K extends CardKinds> = CardBase<TailMap[K]>
 
 // type WithoutId<T extends WordCardProps | A = Omit<T, 'id'>
 export type FlashcardsType<K extends CardKinds = 'verb'> = {
-  name: string
   id: string
-  kind: CardKinds
+  kind: K
   cards: CardOf<K>[]
 }

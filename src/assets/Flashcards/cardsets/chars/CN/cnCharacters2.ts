@@ -2,7 +2,6 @@ import type { FlashcardsType } from '@/assets/Flashcards/Flashcards.type'
 
 export const cnCharacters2: FlashcardsType<'char'> = {
   id: 'cnCharacters2',
-  name: 'cnCharacters2',
   kind: 'char',
   cards: [
     {

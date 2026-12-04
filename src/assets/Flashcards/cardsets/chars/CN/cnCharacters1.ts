@@ -1,7 +1,6 @@
 import type { FlashcardsType } from '../../../Flashcards.type'
 
 export const cnCharacters1: FlashcardsType<'char'> = {
-  name: 'Chinese Character Nouns',
   id: 'cnCharNouns',
   kind: 'char',
   cards: [

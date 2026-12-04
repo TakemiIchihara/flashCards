@@ -1,17 +1,13 @@
 import { useRef, useState } from 'react'
 
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
-import { Draggable } from 'gsap/Draggable'
+import { Draggable, gsap, useGSAP } from '@/lib/gsap'
 import { createTailAnimationWord } from '@/sections/flashcards/tailLayout/tailLayoutAnimation'
 import type { CardKinds } from '@/assets/Flashcards/Flashcards.type'
 
-gsap.registerPlugin(useGSAP, Draggable)
-
 export type MLChange = 'up' | 'same' | 'down'
 
-const SWIP_THLESHOLD_X = 120
-const SWIP_THLESHOLD_Y = 100
+const SWIPE_THRESHOLD_X = 120
+const SWIPE_THRESHOLD_Y = 100
 
 export const useSwipeableCard = ({
   isFront,
@@ -26,13 +22,11 @@ export const useSwipeableCard = ({
   const cardRef = useRef<HTMLDivElement>(null)
   const tailRef = useRef<HTMLDivElement>(null)
   const draggableRef = useRef<Draggable | null>(null)
+  // always call the latest onResolve, without re-creating the Draggable when it changes
   const onResolveRef = useRef(onResolve)
+  onResolveRef.current = onResolve
   const hasAnimated = useRef(false)
   const [isFlipped, setIsFlipped] = useState<boolean>(false)
-
-  useGSAP(() => {
-    onResolveRef.current = onResolve
-  }, [onResolve])
 
   const { contextSafe } = useGSAP(() => {
     // Draggable.create returns an array of Draggable instances, and the square brackets deconstruct to pull the first element.
@@ -44,9 +38,9 @@ export const useSwipeableCard = ({
         gsap.set(cardRef.current, { rotate: tilt })
       },
       onDragEnd: function () {
-        if (this.x > SWIP_THLESHOLD_X) return resolveSwipe('up', 'right')
-        if (this.x < -SWIP_THLESHOLD_X) return resolveSwipe('same', 'left')
-        if (this.y > SWIP_THLESHOLD_Y) return resolveSwipe('down', 'down')
+        if (this.x > SWIPE_THRESHOLD_X) return resolveSwipe('up', 'right')
+        if (this.x < -SWIPE_THRESHOLD_X) return resolveSwipe('same', 'left')
+        if (this.y > SWIPE_THRESHOLD_Y) return resolveSwipe('down', 'down')
         gsap.to(cardRef.current, {
           x: 0,
           y: 0,

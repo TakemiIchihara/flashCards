@@ -5,7 +5,7 @@ import type {
 import { speak } from '@/utils/speak'
 import { Fragment, useState } from 'react'
 
-type FlashcardLayoutProps = {
+type TailLayoutCharProps = {
   content: CharTail
   animationRef: React.Ref<HTMLDivElement>
   lang: LanguageCodesType[]
@@ -15,7 +15,7 @@ export const TailLayoutChar = ({
   content,
   animationRef,
   lang,
-}: FlashcardLayoutProps) => {
+}: TailLayoutCharProps) => {
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false)
 
   const { romanization, examples } = content

@@ -1,0 +1,67 @@
+import {
+  LANGUAGE_OPTIONS,
+  type CardKinds,
+  type LanguageOptionsType,
+} from '@/assets/Flashcards/Flashcards.type'
+import {
+  CNCharFlashcards,
+  NounFlashcards,
+  PhraseFlashcards,
+  VerbFlashcards,
+} from '@/assets/Flashcards/Flashcards.registry'
+import type { LazyDeck } from '@/assets/Flashcards/lazyDeck'
+
+// Deck URLs look like /flashcards/:lang/:kind/:category, e.g. /flashcards/DE/verb/humanAction.
+// Noun decks show every language at once, so their lang segment is "all".
+const langSegment = (lang: LanguageOptionsType) =>
+  lang === 'noun' ? 'all' : lang
+
+export const deckPath = (
+  lang: LanguageOptionsType,
+  kind: CardKinds,
+  category: string
+) => `/flashcards/${langSegment(lang)}/${kind}/${category}`
+
+// Verb and phrase decks are studied one language at a time; 'noun' is its own all-languages deck
+const STUDY_LANGUAGES = LANGUAGE_OPTIONS.filter((lang) => lang !== 'noun')
+
+// Where each kind of deck lives, and which languages it can be opened in
+const DECKS: Record<
+  CardKinds,
+  {
+    registry: Record<string, LazyDeck<CardKinds>>
+    langs: readonly LanguageOptionsType[]
+  }
+> = {
+  verb: { registry: VerbFlashcards, langs: STUDY_LANGUAGES },
+  phrase: { registry: PhraseFlashcards, langs: STUDY_LANGUAGES },
+  noun: { registry: NounFlashcards, langs: ['noun'] },
+  char: { registry: CNCharFlashcards, langs: ['CN'] },
+}
+
+// Looks up the deck for a URL's params; null when the combination doesn't exist
+export const findDeck = (
+  langParam?: string,
+  kindParam?: string,
+  categoryParam?: string
+) => {
+  if (!kindParam || !categoryParam || !Object.hasOwn(DECKS, kindParam))
+    return null
+  const { registry, langs } = DECKS[kindParam as CardKinds]
+
+  const lang = langs.find((l) => langSegment(l) === langParam)
+  if (!lang || !Object.hasOwn(registry, categoryParam)) return null
+
+  return { lang, deck: registry[categoryParam] }
+}
+
+// Old links looked like /flashcards-DE/verb/humanAction or /flashcards-noun/dates.
+// Returns the new URL for one of those, so bookmarks keep working.
+export const redirectFromOldPath = (pathname: string) => {
+  const match = pathname.match(/^\/flashcards-([^/]+)\/(.+)$/)
+  if (!match) return null
+  const [, lang, rest] = match
+  return lang === 'noun'
+    ? `/flashcards/all/noun/${rest}`
+    : `/flashcards/${lang}/${rest}`
+}

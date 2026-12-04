@@ -64,17 +64,18 @@ export const TailLayoutPhrase = ({
         className="row-start-2 flex flex-col gap-4 overflow-y-scroll"
         data-container
       >
-        <ul className="justify mt-1 flex flex-wrap gap-x-4 gap-y-1 pl-2">
-          {usedNewWords.map((word) => (
-            <li className="text-base/[100%] text-nowrap">
-              <span className="font-semibold tracking-wide">{word.word}</span>:{' '}
-              <span className="tracking-tighter">
-                {word.meaning.map((item) => {
-                  if (item.lang === lang) return item.text
-                })}
-              </span>
-            </li>
-          ))}
+        <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 pl-2">
+          {usedNewWords.map((word) => {
+            // Skip words that have no meaning in this language (e.g. "morning" in Italian)
+            const meaning = word.meaning.find((m) => m.lang === lang)?.text
+            if (!meaning) return null
+            return (
+              <li key={word.word} className="text-base/[100%] text-nowrap">
+                <span className="font-semibold tracking-wide">{word.word}</span>
+                : <span className="tracking-tighter">{meaning}</span>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </div>

@@ -2,7 +2,6 @@ import type { FlashcardsType } from '@/assets/Flashcards/Flashcards.type'
 
 export const roomEquipment: FlashcardsType<'noun'> = {
   id: 'home-room-equipment',
-  name: 'Room equipment',
   kind: 'noun',
   cards: [
     {
