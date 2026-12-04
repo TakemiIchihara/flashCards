@@ -1,17 +1,31 @@
 import type { LanguageCodesType } from '@/assets/Flashcards/Flashcards.type'
 
-const GOOGLE_TTS_API_KEY = import.meta.env.VITE_GOOGLE_TTS_API_KEY
+// Audio already fetched this session, keyed by "lang:text", so repeated taps don't call Google again
+const audioCache = new Map<string, string>()
 
-const speechLanguageMap: Partial<
-  Record<LanguageCodesType, { languageCode: string; name: string }>
-> = {
-  DE: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Algieba' },
-  CN: { languageCode: 'cmn-CN', name: 'cmn-CN-Chirp3-HD-Iapetus' },
-  // UA: { languageCode: 'uk-UA', name: 'uk-UA-Chirp3-HD-Alnilam' },
-  IT: { languageCode: 'it-IT', name: 'it-IT-Chirp3-HD-Iapetus' },
-  KR: { languageCode: 'ko-KR', name: 'ko-KR-Chirp3-HD-Iapetus' },
-  JP: { languageCode: 'ja-JP', name: 'ja-JP-Chirp3-HD-Alnilam' },
+// Asks our own /api/tts function for the audio; the API key stays on the server
+const fetchAudio = async (text: string, lang: LanguageCodesType) => {
+  const cacheKey = `${lang}:${text}`
+  const cached = audioCache.get(cacheKey)
+  if (cached) return cached
+
+  const response = await fetch('/api/tts', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, lang }),
+  })
+  if (!response.ok) {
+    throw new Error(`TTS request failed (${response.status}): ${await response.text()}`)
+  }
+
+  const { audioContent } = (await response.json()) as { audioContent?: string }
+  if (!audioContent) throw new Error('TTS response had no audio')
+
+  const src = `data:audio/mpeg;base64,${audioContent}`
+  audioCache.set(cacheKey, src)
+  return src
 }
+
 export const speak = async (
   word: string | undefined,
   speechLang: LanguageCodesType,
@@ -26,43 +40,17 @@ export const speak = async (
     ).audioSession.type = 'ambient'
   }
 
-  const voice = speechLanguageMap[speechLang]
-
   onStart?.()
 
   try {
-    const response = await fetch(
-      `https://texttospeech.googleapis.com/v1/text:synthesize?key=${GOOGLE_TTS_API_KEY}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          input: { text: word },
-          voice: {
-            languageCode: voice?.languageCode,
-            name: voice?.name,
-          },
-          audioConfig: {
-            audioEncoding: 'MP3',
-            speakingRate: 0.9,
-          },
-        }),
-      }
-    )
-
-    const data = await response.json()
-
-    if (!data.audioContent) {
-      console.error('TTS Error ', data)
-      return
-    }
-
-    const audio = new Audio(`data:audio/MP3;base64,${data.audioContent}`)
+    const audio = new Audio(await fetchAudio(word, speechLang))
 
     await new Promise<void>((resolve) => {
       audio.onended = () => resolve()
       audio.onerror = () => resolve()
-      audio.play()
+      // play() rejects (without firing onerror) when the browser blocks playback,
+      // so resolve here too or the speak buttons would stay disabled
+      audio.play().catch(() => resolve())
     })
   } catch (err) {
     console.error('Failed to fetch speech: ', err)
