@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+
+# generated during the build by scripts/build-tts-allowlist.mjs
+server/ttsAllowlist.ts

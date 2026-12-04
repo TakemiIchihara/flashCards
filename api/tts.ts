@@ -1,3 +1,5 @@
+import { TTS_ALLOWLIST } from '../server/ttsAllowlist.js'
+
 const VOICES = {
   DE: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Algieba' },
   CN: { languageCode: 'cmn-CN', name: 'cmn-CN-Chirp3-HD-Iapetus' },
@@ -6,12 +8,24 @@ const VOICES = {
   JP: { languageCode: 'ja-JP', name: 'ja-JP-Chirp3-HD-Alnilam' },
 } as const
 
+// Every text a card can speak, per language (generated from the decks at build time)
+const ALLOWED = new Map(
+  Object.entries(TTS_ALLOWLIST).map(([lang, texts]) => [lang, new Set(texts)])
+)
+
 export async function POST(req: Request) {
-  const { text, lang } = (await req.json()) as { text?: unknown; lang?: string }
+  const body = (await req.json().catch(() => ({}))) as {
+    text?: unknown
+    lang?: string
+  }
+  const { text, lang } = body
   const voice = VOICES[lang as keyof typeof VOICES]
-  //turn down off requests so strangers cannot use this as free TTS
-  if (!voice || typeof text != 'string' || text.length > 200) {
+  if (!voice || typeof text !== 'string') {
     return new Response('Bad request', { status: 400 })
+  }
+  // Only text that appears on a card, so strangers can't use this as a free TTS service
+  if (!ALLOWED.get(lang!)?.has(text)) {
+    return new Response('Text is not on any card', { status: 403 })
   }
   const r = await fetch(
     `https://texttospeech.googleapis.com/v1/text:synthesize?key=${process.env.GOOGLE_TTS_API_KEY}`,
