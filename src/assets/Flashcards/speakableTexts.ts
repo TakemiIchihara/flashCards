@@ -20,20 +20,25 @@ export const collectSpeakableTexts = async () => {
     if (text) texts[lang].add(text)
   }
 
-  // TailLayout.Word: the translation and each example sentence
+  // TailLayout.Word: the translation, each example sentence, and each new word in it
   for (const deck of Object.values(VerbFlashcards)) {
     for (const { tail } of (await deck.load()).cards) {
       for (const lang of LANGUAGE_CODES) {
         add(lang, tail.translation[lang])
-        tail.examples[lang]?.forEach((ex) => add(lang, ex.exPhrase))
+        tail.examples[lang]?.forEach((ex) => {
+          add(lang, ex.exPhrase)
+          ex.usedNewWords.forEach((word) => add(lang, word.word))
+        })
       }
     }
   }
 
-  // TailLayout.Phrase: the translation
+  // TailLayout.Phrase: the translation, and each new word's meaning in that language
   for (const deck of Object.values(PhraseFlashcards)) {
     for (const { tail } of (await deck.load()).cards) {
       for (const lang of LANGUAGE_CODES) add(lang, tail.translation[lang])
+      for (const word of tail.usedNewWords)
+        for (const meaning of word.meaning) add(meaning.lang, meaning.text)
     }
   }
 

@@ -100,7 +100,7 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
 
   return (
     <div
-      className={`absolute aspect-2/3 h-auto w-[90%] max-w-100 cursor-pointer ${!isFront ? 'pointer-events-none' : ''}`}
+      className={`absolute aspect-3/2 h-auto w-[90%] max-w-100 cursor-pointer ${!isFront ? 'pointer-events-none' : ''}`}
       style={{ perspective: 1000 }}
       ref={containerRef}
     >
@@ -125,7 +125,7 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
 
         {/* tail */}
         <div
-          className="absolute inset-0 rounded-xl bg-amber-400"
+          className="absolute inset-0 rounded-xl bg-white"
           style={{
             backfaceVisibility: 'hidden',
             transform: 'rotateY(180deg)',

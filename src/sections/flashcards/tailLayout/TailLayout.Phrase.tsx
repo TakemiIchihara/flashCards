@@ -4,6 +4,7 @@ import type {
 } from '@/assets/Flashcards/Flashcards.type'
 import { speak } from '@/utils/speak'
 import { useState } from 'react'
+import { SpeakableText } from './SpeakableText'
 
 export const TailLayoutPhrase = ({
   content,
@@ -13,33 +14,45 @@ export const TailLayoutPhrase = ({
   lang: LanguageCodesType
 }) => {
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false)
+  const say = (text: string) =>
+    speak(
+      text,
+      lang,
+      () => setIsSpeaking(true),
+      () => setIsSpeaking(false)
+    )
 
   const { pronunciation, translation, usedNewWords } = content
   return (
     <div
-      className={`relative grid h-full w-full grid-rows-[3rem_1fr] flex-col gap-3 px-6 py-6`}
+      className={`relative grid h-full w-full grid-rows-[auto_1fr] gap-2 px-5 py-4`}
     >
-      {/* box - the target words, optional pronunciation, and a speak button */}
+      {/* box - the phrase, centred and wrapping to the card's width, with its
+          optional pronunciation and a speak button underneath */}
       <div
-        className="row-start-1 flex h-fit w-fit items-center justify-center gap-1.5 self-center text-center wrap-break-word"
+        className="row-start-1 flex min-w-0 flex-col items-center justify-center gap-1.5 text-center"
         data-container
       >
-        <div className="flex flex-col gap-0.5" data-flip>
+        <div className="flex max-w-full flex-col gap-0.5" data-flip>
           {lang in pronunciation && (
-            <small className="leading-[90%] text-yellow-900" data-flip>
+            <small className="text-xs leading-tight text-yellow-900" data-flip>
               {pronunciation?.[lang]}
             </small>
           )}
           <h2
-            className="text-3xl leading-[90%] font-extrabold text-nowrap text-amber-950"
+            className="text-2xl leading-[115%] font-extrabold wrap-break-word text-[cornflowerblue]"
             data-flip
           >
-            {translation[lang]}
+            <SpeakableText
+              text={translation[lang]}
+              onSpeak={say}
+              busy={isSpeaking}
+            />
           </h2>
         </div>
 
         <button
-          className="mx-auto flex w-fit cursor-pointer flex-col items-center justify-center rounded-4xl border border-solid border-violet-400"
+          className="flex w-fit shrink-0 cursor-pointer flex-col items-center justify-center rounded-4xl border border-solid border-violet-400"
           style={{
             background: !isSpeaking ? 'aliceblue' : 'cornflowerblue',
             color: !isSpeaking ? 'cornflowerblue' : 'aliceblue',
@@ -47,32 +60,34 @@ export const TailLayoutPhrase = ({
           disabled={isSpeaking}
           onClick={(e) => {
             e.stopPropagation()
-            speak(
-              translation[lang],
-              lang,
-              () => setIsSpeaking(true),
-              () => setIsSpeaking(false)
-            )
+            const text = translation[lang]
+            if (text) say(text)
           }}
           data-flip
         >
-          <span className="inline-block px-4 py-2">pronounce 🗣️</span>
+          <span className="inline-block px-3 py-1 text-sm">pronounce 🗣️</span>
         </button>
       </div>
 
       <div
-        className="row-start-2 flex flex-col gap-4 overflow-y-scroll"
+        className="row-start-2 flex min-h-0 flex-col overflow-y-auto"
         data-container
       >
-        <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 pl-2">
+        <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-neutral-700">
           {usedNewWords.map((word) => {
             // Skip words that have no meaning in this language (e.g. "morning" in Italian)
             const meaning = word.meaning.find((m) => m.lang === lang)?.text
             if (!meaning) return null
             return (
-              <li key={word.word} className="text-base/[100%] text-nowrap">
+              <li key={word.word} className="text-sm/[110%]">
                 <span className="font-semibold tracking-wide">{word.word}</span>
-                : <span className="tracking-tighter">{meaning}</span>
+                :{' '}
+                <SpeakableText
+                  text={meaning}
+                  onSpeak={say}
+                  busy={isSpeaking}
+                  className="tracking-tighter text-[cornflowerblue]"
+                />
               </li>
             )
           })}

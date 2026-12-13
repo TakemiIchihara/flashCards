@@ -10,7 +10,7 @@ export const createTailAnimationWord = (component: HTMLDivElement) => {
   // start state
   gsap.set([box, secondary], { autoAlpha: 0 })
   gsap.set(box, { flexDirection: 'column' })
-  gsap.set(title, { fontSize: '4rem' })
+  gsap.set(title, { fontSize: '3rem' })
 
   const x = component.clientWidth / 2 - (box.offsetLeft + box.offsetWidth / 2)
   const y = component.clientHeight / 2 - (box.offsetTop + box.offsetHeight / 2)

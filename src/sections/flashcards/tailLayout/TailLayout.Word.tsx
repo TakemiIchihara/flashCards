@@ -5,6 +5,8 @@ import type {
 } from '@/assets/Flashcards/Flashcards.type'
 import { speak } from '@/utils/speak'
 import { useState } from 'react'
+import { SpeakableText } from './SpeakableText'
+import { ExamplePages } from './ExamplePages'
 
 export const TailLayoutWord = ({
   content,
@@ -17,33 +19,44 @@ export const TailLayoutWord = ({
 }) => {
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false)
   const { pronunciation, translation, examples } = content
+  const say = (text: string) =>
+    speak(
+      text,
+      lang,
+      () => setIsSpeaking(true),
+      () => setIsSpeaking(false)
+    )
 
   return (
     <div
       ref={animationRef}
-      className={`relative grid h-full w-full grid-rows-[3rem_1fr] flex-col gap-3 px-6 py-6`}
+      className={`relative grid h-full w-full grid-rows-[auto_1fr] flex-col gap-2 px-5 py-4`}
     >
       {/* box - the target words, optional pronunciation, and a speak button */}
       <div
-        className="row-start-1 flex h-fit w-fit items-center justify-center gap-1.5 self-center text-center wrap-break-word"
+        className="row-start-1 flex h-fit max-w-full min-w-0 items-center justify-center gap-1.5 self-center text-center"
         data-container
       >
-        <div className="flex flex-col gap-0.5" data-flip>
+        <div className="flex min-w-0 flex-col gap-0.5" data-flip>
           {lang in pronunciation && (
-            <small className="leading-[90%] text-yellow-900" data-flip>
+            <small className="text-xs leading-tight text-yellow-900" data-flip>
               {pronunciation?.[lang]}
             </small>
           )}
           <h2
-            className="text-3xl leading-[90%] font-extrabold text-nowrap text-amber-950"
+            className="text-2xl leading-[90%] font-extrabold wrap-break-word text-[cornflowerblue]"
             data-flip
           >
-            {translation[lang]}
+            <SpeakableText
+              text={translation[lang]}
+              onSpeak={say}
+              busy={isSpeaking}
+            />
           </h2>
         </div>
 
         <button
-          className="mx-auto flex w-fit cursor-pointer flex-col items-center justify-center rounded-4xl border border-solid border-violet-400"
+          className="mx-auto flex w-fit shrink-0 cursor-pointer flex-col items-center justify-center rounded-4xl border border-solid border-violet-400"
           style={{
             background: !isSpeaking ? 'aliceblue' : 'cornflowerblue',
             color: !isSpeaking ? 'cornflowerblue' : 'aliceblue',
@@ -51,59 +64,47 @@ export const TailLayoutWord = ({
           disabled={isSpeaking}
           onClick={(e) => {
             e.stopPropagation()
-            speak(
-              translation[lang],
-              lang,
-              () => setIsSpeaking(true),
-              () => setIsSpeaking(false)
-            )
+            const text = translation[lang]
+            if (text) say(text)
           }}
           data-flip
         >
-          <span className="inline-block px-4 py-2">pronounce 🗣️</span>
+          <span className="inline-block px-3 py-1 text-sm">pronounce 🗣️</span>
         </button>
       </div>
 
-      <div
-        className="row-start-2 flex flex-col gap-4 overflow-y-scroll"
-        data-container
-      >
-        {examples[lang]?.map((ex: WordExample, i) => (
-          <div key={i} className="text-black">
-            <div className="flex flex-col gap-1">
-              <small className="pl-1 text-sm/[90%]">{ex.romanized}</small>
-              <button
-                className="w-fit cursor-pointer text-left leading-[90%]"
-                style={{ color: !isSpeaking ? 'aliceblue' : 'cornflowerblue' }}
-                disabled={isSpeaking}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  speak(
-                    ex.exPhrase,
-                    lang,
-                    () => setIsSpeaking(true),
-                    () => setIsSpeaking(false)
-                  )
-                }}
-              >
-                <span className="text-3xl/[100%] font-bold">{ex.exPhrase}</span>
-              </button>
-            </div>
+      <ExamplePages
+        pages={
+          examples[lang]?.map((ex: WordExample, i) => (
+            <div key={i} className="text-black">
+              <div className="flex flex-col gap-1">
+                <small className="pl-1 text-xs/[90%]">{ex.romanized}</small>
+                <SpeakableText
+                  text={ex.exPhrase}
+                  onSpeak={say}
+                  busy={isSpeaking}
+                  className="text-left text-xl/[115%] font-bold text-[cornflowerblue]"
+                />
+              </div>
 
-            <p className="mt-2 pl-0.5 text-xl/[100%]">- {ex.translation}</p>
-            <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 pl-2">
-              {ex.usedNewWords.map((word) => (
-                <li key={word.word} className="text-base/[100%] text-nowrap">
-                  <span className="font-semibold tracking-wide">
-                    {word.word}
-                  </span>
-                  : <span className="tracking-tighter">{word.meaning}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+              <p className="mt-1 pl-0.5 text-base/[110%]">- {ex.translation}</p>
+              <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 pl-2">
+                {ex.usedNewWords.map((word) => (
+                  <li key={word.word} className="text-sm/[110%]">
+                    <SpeakableText
+                      text={word.word}
+                      onSpeak={say}
+                      busy={isSpeaking}
+                      className="font-semibold tracking-wide text-[cornflowerblue]"
+                    />
+                    : <span className="tracking-tighter">{word.meaning}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )) ?? []
+        }
+      />
     </div>
   )
 }

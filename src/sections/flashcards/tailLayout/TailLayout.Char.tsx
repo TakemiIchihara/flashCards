@@ -4,6 +4,8 @@ import type {
 } from '@/assets/Flashcards/Flashcards.type'
 import { speak } from '@/utils/speak'
 import { Fragment, useState } from 'react'
+import { SpeakableText } from './SpeakableText'
+import { ExamplePages } from './ExamplePages'
 
 type TailLayoutCharProps = {
   content: CharTail
@@ -19,77 +21,55 @@ export const TailLayoutChar = ({
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false)
 
   const { romanization, examples } = content
+  // Hanzi cards are read in Chinese
+  const say = (text: string) =>
+    speak(
+      text,
+      lang[0],
+      () => setIsSpeaking(true),
+      () => setIsSpeaking(false)
+    )
 
   return (
     <div
       ref={animationRef}
-      className={`relative grid h-full w-full grid-rows-[3rem_1fr] flex-col gap-3 px-6 py-6`}
+      className={`relative grid h-full w-full grid-rows-[auto_1fr] flex-col gap-2 px-5 py-4`}
     >
       {/* box - the target words, optional pronunciation, and a speak button */}
       <div
-        className="row-start-1 flex h-fit w-fit items-center justify-center gap-1.5 self-center text-center wrap-break-word"
+        className="row-start-1 flex h-fit max-w-full min-w-0 flex-wrap items-center justify-center gap-1.5 self-center text-center"
         data-container
       >
         {romanization.map((el, i) => (
           <Fragment key={el + i}>
-            <button
-              className="mx-auto flex w-fit cursor-pointer flex-col items-center justify-center"
-              style={{
-                // background: !isSpeaking ? 'aliceblue' : 'cornflowerblue',
-                color: !isSpeaking ? 'cornflowerblue' : 'aliceblue',
-              }}
-              disabled={isSpeaking}
-              onClick={(e) => {
-                e.stopPropagation()
-                speak(
-                  el,
-                  lang[0],
-                  () => setIsSpeaking(true),
-                  () => setIsSpeaking(false)
-                )
-              }}
+            <h2
+              className="text-2xl leading-[90%] font-extrabold wrap-break-word text-[cornflowerblue]"
               data-flip
             >
-              <h2
-                className="text-3xl leading-[90%] font-extrabold text-nowrap text-amber-950"
-                data-flip
-              >
-                {el}
-              </h2>
-            </button>
+              <SpeakableText text={el} onSpeak={say} busy={isSpeaking} />
+            </h2>
           </Fragment>
         ))}
       </div>
-      <div
-        className="row-start-2 flex flex-col gap-4 overflow-y-scroll"
-        data-container
-      >
-        {examples.map((ex, i) => (
-          <div key={i} className="text-black">
-            <div className="flex flex-col gap-1">
-              <small className="pl-1 text-sm/[90%]">{ex.romanized}</small>
-              <button
-                className="w-fit cursor-pointer text-left leading-[90%]"
-                style={{ color: !isSpeaking ? 'aliceblue' : 'cornflowerblue' }}
-                disabled={isSpeaking}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  speak(
-                    ex.word,
-                    lang[0],
-                    () => setIsSpeaking(true),
-                    () => setIsSpeaking(false)
-                  )
-                }}
-              >
-                <span className="text-3xl/[100%] font-bold">{ex.word}</span>
-              </button>
-            </div>
+      <ExamplePages
+        pages={
+          examples.map((ex, i) => (
+            <div key={i} className="text-black">
+              <div className="flex flex-col gap-1">
+                <small className="pl-1 text-xs/[90%]">{ex.romanized}</small>
+                <SpeakableText
+                  text={ex.word}
+                  onSpeak={say}
+                  busy={isSpeaking}
+                  className="text-left text-xl/[115%] font-bold text-[cornflowerblue]"
+                />
+              </div>
 
-            <p className="mt-2 pl-0.5 text-xl/[100%]">- {ex.meaning}</p>
-          </div>
-        ))}
-      </div>
+              <p className="mt-1 pl-0.5 text-base/[110%]">- {ex.meaning}</p>
+            </div>
+          )) ?? []
+        }
+      />
     </div>
   )
 }

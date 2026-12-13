@@ -9,7 +9,11 @@ export const NavBar = () => {
   const { user, ready } = useAuth()
 
   return (
-    <div className="absolute z-100 flex h-20 w-full items-start justify-between px-10 pt-6">
+    // White with "difference" blending: the logo and link invert whatever is
+    // behind them, so they stay readable over light and dark backgrounds alike.
+    // The blend is on this container (the nav's stacking context); set on the
+    // links inside, they would only blend with the nav's own empty background.
+    <div className="absolute z-100 flex h-20 w-full items-start justify-between px-10 pt-6 text-white mix-blend-difference">
       <Link
         to={lang ? homePath(lang) : '/'}
         className="text-lg font-bold tracking-wider"

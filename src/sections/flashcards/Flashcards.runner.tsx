@@ -1,6 +1,6 @@
 import { use, useState } from 'react'
 import {
-  LANGUAGE_CODES,
+  type LanguageCodesType,
   type CardKinds,
   type FlashcardsType,
   type LanguageOptionsType,
@@ -10,6 +10,9 @@ import { Link } from 'react-router'
 import type { LazyDeck } from '@/assets/Flashcards/lazyDeck'
 import { loadProgress, markDeckDone, saveProgress } from './deckProgress'
 import { homePath } from './deckRoutes'
+
+// The order languages appear (and are read aloud) on noun cards
+const NOUN_LANGUAGES: LanguageCodesType[] = ['DE', 'IT', 'CN', 'KR', 'JP']
 
 type FlashcardsRunnerProps = {
   lang: LanguageOptionsType
@@ -39,7 +42,7 @@ export const FlashcardsRunner = (props: FlashcardsRunnerProps) => {
   )
   // Suspends (shows App's loading screen) until this deck's cards have downloaded
   const deck: FlashcardsType<CardKinds> = use(props.deck.load())
-  const selectedLanguage = lang === 'noun' ? [...LANGUAGE_CODES] : [lang]
+  const selectedLanguage = lang === 'noun' ? NOUN_LANGUAGES : [lang]
   // a saved spot past the end (e.g. the deck got shorter) just shows the end screen
   const index = Math.min(currentIndex, deck.cards.length)
 
