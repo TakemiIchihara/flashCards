@@ -15,7 +15,17 @@ import type {
 import { deckPath } from '@/sections/flashcards/deckRoutes'
 import { StaggeredGrid } from '@/components/StaggeredGrid'
 import { Link } from 'react-router'
-import { Fragment, useMemo, useRef, type MouseEvent } from 'react'
+import {
+  Fragment,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+  type MouseEvent,
+} from 'react'
+import {
+  getDoneDecks,
+  subscribeProgress,
+} from '@/sections/flashcards/deckProgress'
 import { useOpenDeck } from '@/layout/DeckTransition/deckTransitionContext'
 import { fallbackGradient, LANGUAGE_LIST_CONFIG } from './languageConfig'
 import { useCollapsingTitle } from './useCollapsingTitle'
@@ -87,8 +97,18 @@ const CardLabel = ({ text }: { text: string }) => (
   </>
 )
 
+// A short line in place of an empty section's cards
+const SectionNote = ({ children }: { children: string }) => (
+  <p
+    data-fade
+    className="px-1.5 py-3 text-base text-white/80 [text-shadow:0_1px_6px_rgba(0,0,0,0.4)]"
+  >
+    {children}
+  </p>
+)
+
 const linkClass = [
-  'flex h-full w-full items-center justify-center rounded-2xl px-3',
+  'relative flex h-full w-full items-center justify-center rounded-2xl px-3',
   'text-center text-xl font-semibold tracking-wider break-words',
   // frosted glass, kept clear so the blobs and grain show through
   'backdrop-blur-sm backdrop-saturate-150',
@@ -116,36 +136,75 @@ export const HomeLayout = ({
   const titleRef = useRef<HTMLHeadingElement>(null)
   const extraRef = useRef<HTMLDivElement>(null)
 
-  // Memoised so the grid gets the same array each render instead of a new one.
+  // Decks finished today (saved on this device and, when signed in, in Firestore).
+  // Empties itself at 0:00 local time.
+  const done = useSyncExternalStore(subscribeProgress, getDoneDecks)
+
+  // "Haven't done" keeps the decks' usual order; "Done" lists them in the order
+  // they were finished, so a newly finished deck joins the end.
+  // Memoised so the grid gets the same arrays each render instead of new ones.
   // A plain click plays the opening animation instead of jumping straight to the
   // deck; the link still works as a link (new tab, copying it, and so on).
-  const items = useMemo(
-    () =>
-      getCategoryLinks(lang).map(({ key, label, to, load }) => ({
-        key,
-        content: (
-          <Link
-            data-card
-            className={linkClass}
-            to={to}
-            onClick={(event) => {
-              if (isModifiedClick(event)) return
-              event.preventDefault()
-              openDeck({ card: event.currentTarget, load, path: to })
-            }}
-          >
-            <CardLabel text={label} />
-          </Link>
+  const sections = useMemo(() => {
+    const links = getCategoryLinks(lang)
+    const toItem = (
+      { key, label, to, load }: CategoryLink,
+      isDone: boolean
+    ) => ({
+      key,
+      content: (
+        <Link
+          data-card
+          className={`${linkClass} ${isDone ? 'opacity-75' : ''}`}
+          to={to}
+          onClick={(event) => {
+            if (isModifiedClick(event)) return
+            event.preventDefault()
+            openDeck({ card: event.currentTarget, load, path: to })
+          }}
+        >
+          <CardLabel text={label} />
+          {isDone && (
+            <>
+              <span className="sr-only"> (done today)</span>
+              <span aria-hidden className="absolute top-2 right-3 text-base">
+                ✓
+              </span>
+            </>
+          )}
+        </Link>
+      ),
+    })
+
+    const notDone = links.filter((link) => !done.includes(link.to))
+    const doneHere = done.flatMap((path) => {
+      const link = links.find((l) => l.to === path)
+      return link ? [link] : []
+    })
+    return [
+      {
+        key: 'todo',
+        title: "Haven't done",
+        items: notDone.map((link) => toItem(link, false)),
+        empty: <SectionNote>All done for today 🎉</SectionNote>,
+      },
+      {
+        key: 'done',
+        title: 'Done',
+        items: doneHere.map((link) => toItem(link, true)),
+        empty: (
+          <SectionNote>Finish a deck and it moves here until 0:00.</SectionNote>
         ),
-      })),
-    [lang, openDeck]
-  )
+      },
+    ]
+  }, [lang, openDeck, done])
 
   const onListScroll = useCollapsingTitle({
     panelRef,
     blockRef,
     titleRef,
     extraRef,
+    layoutKey: done.join('|'),
   })
 
   const getCNCharList = () => {
@@ -183,7 +242,7 @@ export const HomeLayout = ({
 
       <div className="absolute inset-0">
         <StaggeredGrid
-          items={items}
+          sections={sections}
           topInset={TITLE_AREA}
           onScroll={onListScroll}
         />

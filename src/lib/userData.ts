@@ -9,7 +9,11 @@
 //       email: "you@example.com"
 //       createdAt: <timestamp>
 //       lastSeenAt: <timestamp>
-//       progress: { day: "2026-12-04", decks: { "/flashcards/DE/words/nouns": 12 } }
+//       progress: {
+//         day: "2026-12-04",                                  ← the user's local date
+//         decks: { "/flashcards/DE/verb/humanAction": 12 },   ← card to resume at
+//         done: ["/flashcards/all/noun/food"],                ← decks finished that day
+//       }
 //
 // The security rules (firestore.rules) let a signed-in user read and write only their own document.
 import {

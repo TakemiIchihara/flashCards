@@ -42,16 +42,22 @@ type Geometry = {
 // block: the title plus its extra row, positioned over the top of the panel
 // title: the h1, whose bottom edge is where cards start to fade
 // extra: an optional row under the title, faded out as the title shrinks
+// layoutKey: changes whenever cards move around without the panel resizing (a deck
+// moving to Done), so everything is measured again
+//
+// Section headings and notes ([data-fade]) push and fade like cards.
 export const useCollapsingTitle = ({
   panelRef,
   blockRef,
   titleRef,
   extraRef,
+  layoutKey,
 }: {
   panelRef: RefObject<HTMLElement | null>
   blockRef: RefObject<HTMLElement | null>
   titleRef: RefObject<HTMLElement | null>
   extraRef?: RefObject<HTMLElement | null>
+  layoutKey?: string
 }) => {
   const geometry = useRef<Geometry | null>(null)
   const scrollTop = useRef(0)
@@ -126,15 +132,15 @@ export const useCollapsingTitle = ({
 
     const measure = () => {
       const fontSize = parseFloat(getComputedStyle(title).fontSize) || 1
-      const cards = [...panel.querySelectorAll<HTMLElement>('[data-card]')].map(
-        (el) => ({
-          el,
-          top: el.offsetTop,
-          height: el.offsetHeight,
-          mask: el.style.maskImage,
-          hidden: el.style.visibility === 'hidden',
-        })
-      )
+      const cards = [
+        ...panel.querySelectorAll<HTMLElement>('[data-card], [data-fade]'),
+      ].map((el) => ({
+        el,
+        top: el.offsetTop,
+        height: el.offsetHeight,
+        mask: el.style.maskImage,
+        hidden: el.style.visibility === 'hidden',
+      }))
       geometry.current = {
         left: block.offsetLeft,
         top: block.offsetTop,
@@ -152,7 +158,7 @@ export const useCollapsingTitle = ({
     resizeObserver.observe(panel)
     resizeObserver.observe(block)
     return () => resizeObserver.disconnect()
-  }, [panelRef, blockRef, titleRef, apply])
+  }, [panelRef, blockRef, titleRef, apply, layoutKey])
 
   return apply
 }

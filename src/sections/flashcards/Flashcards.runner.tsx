@@ -8,7 +8,7 @@ import {
 import { FlashcardsLayout, type KindAndCard } from './Flashcards.layout'
 import { Link } from 'react-router'
 import type { LazyDeck } from '@/assets/Flashcards/lazyDeck'
-import { clearProgress, loadProgress, saveProgress } from './deckProgress'
+import { loadProgress, markDeckDone, saveProgress } from './deckProgress'
 import { homePath } from './deckRoutes'
 
 type FlashcardsRunnerProps = {
@@ -46,8 +46,8 @@ export const FlashcardsRunner = (props: FlashcardsRunnerProps) => {
   const handleResolve = () => {
     // TODO: update card.masteryLevel based on `change`
     const next = index + 1
-    // finishing the deck forgets its spot, so the next visit starts over
-    if (next >= deck.cards.length) clearProgress(progressKey)
+    // finishing the deck moves it to Done on the home screen and forgets its spot
+    if (next >= deck.cards.length) markDeckDone(progressKey)
     else saveProgress(progressKey, next)
     setCurrentIndex(next)
   }

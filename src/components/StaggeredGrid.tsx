@@ -20,6 +20,14 @@ type GridItem = {
   content: ReactNode
 }
 
+export type GridSection = {
+  key: string
+  title: string
+  items: GridItem[]
+  // shown instead of the cards when the section has none
+  empty?: ReactNode
+}
+
 // Eased scrolling for the list, by wheel and by finger. People who ask for less motion
 // get the browser's own scrolling instead. Returns whether smoothing is on.
 const useSmoothScroll = (
@@ -114,14 +122,17 @@ const useSmoothScroll = (
 // rows 2, 4, 6…, which is exactly a half-card drop. Keeping one grid (instead of two
 // separate columns) keeps the DOM in zigzag order, so tabbing follows it too.
 //
-// topInset: empty space above the first card (any CSS length), which scrolls away
+// The list is split into sections, each with a heading and its own staggered grid.
+// Headings carry data-fade, so the home title can treat them like cards.
+//
+// topInset: empty space above the first section (any CSS length), which scrolls away
 // with the cards. onScroll: called with scrollTop whenever the list moves.
 export const StaggeredGrid = ({
-  items,
+  sections,
   topInset,
   onScroll,
 }: {
-  items: GridItem[]
+  sections: GridSection[]
   topInset?: string
   onScroll?: (scrollTop: number) => void
 }) => {
@@ -144,23 +155,39 @@ export const StaggeredGrid = ({
       className="@container relative h-full overflow-y-auto overscroll-y-contain px-4"
       style={smooth ? { touchAction: 'pan-x' } : undefined}
     >
-      <div
-        ref={contentRef}
-        className="grid grid-cols-2 pb-6"
-        style={{ gridAutoRows: ROW_HEIGHT, paddingTop: topInset }}
-      >
-        {items.map((item, i) => (
-          <div
-            key={item.key}
-            // the gap between cards is padding, so the half-card offset stays exact
-            style={{
-              padding: CELL_PADDING,
-              gridColumn: (i % 2) + 1,
-              gridRow: `${i + 1} / span 2`,
-            }}
-          >
-            {item.content}
-          </div>
+      <div ref={contentRef} className="pb-6" style={{ paddingTop: topInset }}>
+        {sections.map((section, s) => (
+          <section key={section.key}>
+            <h2
+              data-fade
+              // margin, not padding, so the heading's measured top is its text
+              className={`${s > 0 ? 'mt-6' : ''} mb-1 px-1.5 text-sm font-bold tracking-widest text-white/90 uppercase [text-shadow:0_1px_6px_rgba(0,0,0,0.4)]`}
+            >
+              {section.title}
+            </h2>
+            {section.items.length === 0 ? (
+              section.empty
+            ) : (
+              <div
+                className="grid grid-cols-2"
+                style={{ gridAutoRows: ROW_HEIGHT }}
+              >
+                {section.items.map((item, i) => (
+                  <div
+                    key={item.key}
+                    // the gap between cards is padding, so the half-card offset stays exact
+                    style={{
+                      padding: CELL_PADDING,
+                      gridColumn: (i % 2) + 1,
+                      gridRow: `${i + 1} / span 2`,
+                    }}
+                  >
+                    {item.content}
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
         ))}
       </div>
     </div>
