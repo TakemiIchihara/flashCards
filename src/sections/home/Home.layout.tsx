@@ -13,48 +13,26 @@ import type {
   LanguageOptionsType,
 } from '@/assets/Flashcards/Flashcards.type'
 import { deckPath } from '@/sections/flashcards/deckRoutes'
-import { LinkWheel } from '@/components/LinkWheel'
+import { StaggeredGrid } from '@/components/StaggeredGrid'
 import { Link } from 'react-router'
-import { useMemo } from 'react'
+import { Fragment, useMemo, useRef, type MouseEvent } from 'react'
+import { useOpenDeck } from '@/layout/DeckTransition/deckTransitionContext'
+import { fallbackGradient, LANGUAGE_LIST_CONFIG } from './languageConfig'
+import { useCollapsingTitle } from './useCollapsingTitle'
 
-const LANGUAGE_LIST_CONFIG: Record<LanguageOptionsType, LanguageListType> = {
-  DE: {
-    title: 'German',
-    titleColor: '#ffffff',
-    bgColor: ['#000000', '#FF0000', '#FFD700'],
-  },
-  CN: {
-    title: 'Chinese',
-    titleColor: '#FFFFFF',
-    bgColor: ['#DE2910', '#FFDE00'],
-  },
-  IT: {
-    title: 'Italian',
-    titleColor: '#FFFFFF',
-    bgColor: ['#CD002A', '#F4F9FF', '#008C45'],
-  },
-  KR: {
-    title: 'Korean',
-    titleColor: '#FFFFFF',
-    bgColor: ['#CD2E3A', '#0F64CD', '#FFFFFF'],
-  },
-  noun: {
-    title: 'Noun',
-    titleColor: '#FFFFFF',
-    bgColor: ['#FF0000', '#FFDE00', '#008C45', '#0F64CD'],
-  },
+// The title sits over the top of the panel; the first cards start below it
+const TITLE_AREA = '40dvh'
+
+type CategoryLink = {
+  key: string
+  label: string
+  to: string
+  // downloads the deck's cards
+  load: () => Promise<unknown>
 }
-
-type LanguageListType = {
-  title: string
-  titleColor: string
-  bgColor: string[]
-}
-
-type CategoryLink = { key: string; label: string; to: string }
 
 const buildLinks = <T extends string>(
-  registry: Record<T, { name: string }>,
+  registry: Record<T, { name: string; load: () => Promise<unknown> }>,
   lang: LanguageOptionsType,
   kind: CardKinds
 ): CategoryLink[] =>
@@ -62,7 +40,16 @@ const buildLinks = <T extends string>(
     key: category,
     label: registry[category].name,
     to: deckPath(lang, kind, category),
+    load: registry[category].load,
   }))
+
+// A click the browser should handle itself: opening in a new tab or window, etc.
+const isModifiedClick = (event: MouseEvent) =>
+  event.button !== 0 ||
+  event.metaKey ||
+  event.ctrlKey ||
+  event.shiftKey ||
+  event.altKey
 
 const getCategoryLinks = (lang: LanguageOptionsType): CategoryLink[] => {
   if (lang === 'noun') {
@@ -75,37 +62,91 @@ const getCategoryLinks = (lang: LanguageOptionsType): CategoryLink[] => {
   ]
 }
 
+// A card's deck name, one span per letter, so opening the deck can sink the letters
+// one after another. Each word clips its own letters at its bottom edge, so on a
+// name that wraps, every line sinks out of sight on its own line. The clipping box
+// is padded out by the same amount it's pulled back in, so it doesn't cut off the
+// text shadow or the tail of a "g". Screen readers get the name in one piece.
+const CardLabel = ({ text }: { text: string }) => (
+  <>
+    <span className="sr-only">{text}</span>
+    <span aria-hidden>
+      {text.split(' ').map((word, w) => (
+        <Fragment key={w}>
+          {w > 0 && ' '}
+          <span className="-mx-[0.15em] -mb-[0.2em] inline-block overflow-hidden px-[0.15em] pb-[0.2em] align-top whitespace-nowrap">
+            {[...word].map((letter, i) => (
+              <span key={i} data-letter className="inline-block">
+                {letter}
+              </span>
+            ))}
+          </span>
+        </Fragment>
+      ))}
+    </span>
+  </>
+)
+
 const linkClass = [
-  `w-full block tracking-wider font-semibold shadow-inner shadow-2xl break-words py-6 text-center text-2xl`,
-  'rounded-tl-full rounded-bl-full',
-  // frosty effect
-  'backdrop-blur-md backdrop-saturate-150',
+  'flex h-full w-full items-center justify-center rounded-2xl px-3',
+  'text-center text-xl font-semibold tracking-wider break-words',
+  // frosted glass, kept clear so the blobs and grain show through
+  'backdrop-blur-sm backdrop-saturate-150',
   'border border-neutral-200/30',
   'shadow shadow-black/10',
-  'bg-gradient-to-b from-white/30 to-white/10',
-  'text-[#f8f8f8] [text-shadow:0_1px_4px_rgba(0,0,0,0.3)]',
+  'bg-gradient-to-b from-white/15 to-white/5',
+  // a slightly stronger shadow keeps labels readable over bright blobs
+  'text-[#f8f8f8] [text-shadow:0_1px_6px_rgba(0,0,0,0.4)]',
 ].join(' ')
 
-export const HomeLayout = ({ lang }: { lang: LanguageOptionsType }) => {
+export const HomeLayout = ({
+  lang,
+  fallbackVisible,
+}: {
+  lang: LanguageOptionsType
+  // show the plain CSS gradient: until the shared blob background is ready, or for
+  // good if WebGL isn't available
+  fallbackVisible: boolean
+}) => {
   const { title, titleColor, bgColor } = LANGUAGE_LIST_CONFIG[lang]
+  const openDeck = useOpenDeck()
 
-  const gradient = bgColor.length
-    ? `linear-gradient(180deg, ${bgColor.join(', ')})`
-    : undefined
+  const panelRef = useRef<HTMLDivElement>(null)
+  const blockRef = useRef<HTMLDivElement>(null)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const extraRef = useRef<HTMLDivElement>(null)
 
-  // Memoised so LinkWheel gets the same array each render and doesn't rebuild its Draggable
+  // Memoised so the grid gets the same array each render instead of a new one.
+  // A plain click plays the opening animation instead of jumping straight to the
+  // deck; the link still works as a link (new tab, copying it, and so on).
   const items = useMemo(
     () =>
-      getCategoryLinks(lang).map(({ key, label, to }) => ({
+      getCategoryLinks(lang).map(({ key, label, to, load }) => ({
         key,
         content: (
-          <Link className={linkClass} to={to}>
-            {label}
+          <Link
+            data-card
+            className={linkClass}
+            to={to}
+            onClick={(event) => {
+              if (isModifiedClick(event)) return
+              event.preventDefault()
+              openDeck({ card: event.currentTarget, load, path: to })
+            }}
+          >
+            <CardLabel text={label} />
           </Link>
         ),
       })),
-    [lang]
+    [lang, openDeck]
   )
+
+  const onListScroll = useCollapsingTitle({
+    panelRef,
+    blockRef,
+    titleRef,
+    extraRef,
+  })
 
   const getCNCharList = () => {
     const cnCharOptions = buildLinks<CNCharCategories>(
@@ -126,31 +167,55 @@ export const HomeLayout = ({ lang }: { lang: LanguageOptionsType }) => {
   }
 
   return (
-    <div
-      className={`grid h-dvh w-screen grid-rows-[minmax(0,0.6fr)_minmax(0,0.4fr)]`}
-      style={{ background: gradient }}
-    >
-      <div className="h-fit w-full self-center pl-4">
-        <h1
-          className="text-7xl font-black"
-          style={{
-            color: titleColor,
-            textShadow: '0 2px 8px rgba(0,0,0,0.35)',
-          }}
-        >
-          {title}
-        </h1>
+    // The panel itself is see-through, so the shared blob background behind the
+    // carousel shows (isolate keeps the gradient layer's -z-10 inside the panel).
+    // The card list fills the whole panel and starts with an empty TITLE_AREA, so
+    // you can scroll from anywhere; the title floats over that area and is moved
+    // and shrunk by useCollapsingTitle as the cards come up.
+    <div ref={panelRef} className="relative isolate h-dvh w-screen">
+      <div
+        aria-hidden
+        className={`absolute inset-0 -z-10 transition-opacity duration-700 ${
+          fallbackVisible ? 'opacity-100' : 'opacity-0'
+        }`}
+        style={{ background: fallbackGradient(lang) }}
+      />
 
-        {lang === 'CN' && (
-          <div className="flex items-end gap-2">
-            <p className="text-amber-100">More to Learn? </p>
-            {getCNCharList()}
-          </div>
-        )}
+      <div className="absolute inset-0">
+        <StaggeredGrid
+          items={items}
+          topInset={TITLE_AREA}
+          onScroll={onListScroll}
+        />
       </div>
 
-      <div className="w-full self-end pl-6">
-        <LinkWheel items={items} />
+      {/* pointer-events-none so a drag on the title scrolls the cards underneath */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center pl-4"
+        style={{ height: TITLE_AREA }}
+      >
+        <div ref={blockRef} className="origin-top-left will-change-transform">
+          <h1
+            ref={titleRef}
+            className="text-7xl font-black"
+            style={{
+              color: titleColor,
+              textShadow: '0 2px 8px rgba(0,0,0,0.35)',
+            }}
+          >
+            {title}
+          </h1>
+
+          {lang === 'CN' && (
+            <div
+              ref={extraRef}
+              className="pointer-events-auto flex items-end gap-2"
+            >
+              <p className="text-amber-100">More to Learn? </p>
+              {getCNCharList()}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   )

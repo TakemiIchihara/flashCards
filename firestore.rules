@@ -1,0 +1,13 @@
+// Firestore security rules: the server checks these on every read and write.
+// They are what keeps one user from reading or changing another user's data.
+// Paste this into Firebase console → Firestore Database → Rules → Publish.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // users/{userId}: only the signed-in user whose id matches may read or write it
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    // everything else is closed (Firestore denies anything no rule allows)
+  }
+}

@@ -2,9 +2,9 @@ import gsap from 'gsap'
 
 import { useGSAP } from '@gsap/react'
 import { Draggable } from 'gsap/Draggable'
-import { InertiaPlugin } from 'gsap/all'
 import { Flip } from 'gsap/Flip'
+import { Observer } from 'gsap/Observer'
 
-gsap.registerPlugin(useGSAP, Draggable, InertiaPlugin, Flip)
+gsap.registerPlugin(useGSAP, Draggable, Flip, Observer)
 
-export { gsap, useGSAP, Draggable, Flip }
+export { gsap, useGSAP, Draggable, Flip, Observer }

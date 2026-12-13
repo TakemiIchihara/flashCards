@@ -14,10 +14,21 @@ export const lazyDeck = <K extends CardKinds>(
   let promise: Promise<FlashcardsType<K>> | undefined
   return {
     name,
-    load: () =>
-      (promise ??= importer().catch((err) => {
+    load: () => {
+      if (promise) return promise
+      const loading = importer().catch((err) => {
         promise = undefined // let the next visit try again, e.g. after a network blip
         throw err
-      })),
+      })
+      // Once loaded, mark the promise the way React's use() checks for, so a deck
+      // that was loaded ahead (while its home card animates open) renders straight
+      // away instead of suspending for a moment and flashing the loading screen
+      loading.then(
+        (deck) => Object.assign(loading, { status: 'fulfilled', value: deck }),
+        () => {}
+      )
+      promise = loading
+      return loading
+    },
   }
 }

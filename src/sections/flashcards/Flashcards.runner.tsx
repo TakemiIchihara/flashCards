@@ -54,7 +54,8 @@ export const FlashcardsRunner = (props: FlashcardsRunnerProps) => {
 
   if (index >= deck.cards.length)
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center gap-4">
+      // white with a shadow, to read over the deck's gradient background
+      <div className="flex h-full w-full flex-col items-center justify-center gap-4 text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.4)]">
         <h2>No More Cards :)</h2>
         <Link to={homePath(lang)}>Go back to HOME</Link>
       </div>

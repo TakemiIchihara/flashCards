@@ -1,8 +1,9 @@
-import { Draggable, gsap, useGSAP } from '@/lib/gsap'
+import { gsap, Observer, useGSAP } from '@/lib/gsap'
 import { useRef, type ReactNode } from 'react'
 
 const ITEM_HEIGHT = 88
 const VISIBLE_COUNT = 5
+const OVERSHOOT = 40
 
 type WheelItems = {
   key: string
@@ -17,7 +18,9 @@ export const LinkWheel = ({
   items: WheelItems[]
   onSelect?: (key: string) => void
 }) => {
+  const wrapperRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
+  const draggedRef = useRef(false)
   const itemRefs = useRef<(HTMLDivElement | null)[]>([])
   const wheelHeight = ITEM_HEIGHT * VISIBLE_COUNT
   const spacerCount = (VISIBLE_COUNT - 1) / 2
@@ -27,8 +30,9 @@ export const LinkWheel = ({
   onSelectRef.current = onSelect
 
   useGSAP(() => {
+    const wrapper = wrapperRef.current
     const track = trackRef.current
-    if (!track) return
+    if (!wrapper || !track) return
 
     // drag limits for the track: maxY = 0 stops at the first item (it sits in the centre slot),
     // minY stops where the last item is centred
@@ -63,32 +67,78 @@ export const LinkWheel = ({
     }
 
     const snapY = gsap.utils.snap(ITEM_HEIGHT) // this would snap to the nearest value multiplied by the ITEM_HEIGHT
-    const draggable = Draggable.create(track, {
-      type: 'y',
-      bounds: { minY, maxY },
-      inertia: true, // required for the snapping effect
-      snap: { y: snapY },
-      onDrag: wheelEffect, // this needs to run in order for the visual effect of each element to work
-      onThrowUpdate: wheelEffect, // fires every animation frame after released keep animation live during the momentum phase after letting go
-      onThrowComplete: () => {
-        const y = gsap.getProperty(track, 'y') as number
-        const index = Math.round(-y / ITEM_HEIGHT)
-        const key = items[index]?.key
-        if (key) onSelectRef.current?.(key)
+    // lets the user pull a little past the first/last item while dragging, for a rubber-band feel
+    const dragRange = gsap.utils.clamp(minY - OVERSHOOT, maxY + OVERSHOOT)
+    const throwRange = gsap.utils.clamp(minY, maxY)
+
+    const select = () => {
+      const y = gsap.getProperty(track, 'y') as number
+      const index = Math.round(-y / ITEM_HEIGHT)
+      const key = items[index]?.key
+      if (key) onSelectRef.current?.(key)
+    }
+
+    // Observer only reads the gesture and never blocks the browser's own scrolling.
+    // (Draggable with type 'y' treats every touch as vertical and calls preventDefault,
+    // which stopped horizontal swipes from reaching the language carousel.)
+    // lockAxis commits to whichever direction the finger moves first.
+    let startTrackY = 0
+    const observer = Observer.create({
+      target: wrapper,
+      type: 'touch,pointer',
+      lockAxis: true,
+      dragMinimum: 3,
+      onPress: () => {
+        draggedRef.current = false
+        gsap.killTweensOf(track) // catch the wheel if it is still spinning
+        startTrackY = gsap.getProperty(track, 'y') as number
       },
-    })[0]
+      onDrag: (self) => {
+        if (self.axis === 'x') return // horizontal: let the page scroll instead
+        draggedRef.current = true
+        // self.y / self.startY are the pointer's current and starting positions (always set once pressed)
+        const moved = (self.y ?? 0) - (self.startY ?? 0)
+        gsap.set(track, { y: dragRange(startTrackY + moved) })
+        wheelEffect() // this needs to run in order for the visual effect of each element to work
+      },
+      onDragEnd: (self) => {
+        if (self.axis === 'x') return
+        const y = gsap.getProperty(track, 'y') as number
+        // carry on in the direction of the flick, then land exactly on an item
+        const target = snapY(throwRange(y + self.velocityY * 0.25))
+        gsap.to(track, {
+          y: target,
+          duration: 0.5,
+          ease: 'power3.out',
+          onUpdate: wheelEffect, // keep the visual effect live while it settles
+          onComplete: select,
+        })
+      },
+    })
+
+    // a mouse drag that ends over a Link would otherwise open it
+    const blockClickAfterDrag = (e: MouseEvent) => {
+      if (!draggedRef.current) return
+      e.preventDefault()
+      e.stopPropagation()
+      draggedRef.current = false
+    }
+    wrapper.addEventListener('click', blockClickAfterDrag, true)
 
     wheelEffect()
 
     return () => {
-      draggable.kill()
+      observer.kill()
+      wrapper.removeEventListener('click', blockClickAfterDrag, true)
     }
   }, [items, wheelHeight])
 
   return (
     <div
+      ref={wrapperRef}
       className="relative w-full overflow-hidden"
-      style={{ height: wheelHeight }}
+      // horizontal swipes are left to the browser (the language carousel), vertical ones spin the wheel
+      style={{ height: wheelHeight, touchAction: 'pan-x' }}
     >
       <div ref={trackRef} className="relative" style={{ cursor: 'grab' }}>
         {/* using Array.from to select the wanted amount */}
