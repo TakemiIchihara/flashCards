@@ -1,15 +1,17 @@
-// Remembers which card each deck was on, so a refresh or a later visit resumes there,
+// Remembers which card each deck was on, so going back to a deck resumes there,
 // and which decks were finished today (the home screen's "Done" section).
 // Both only last for the current day: anything saved before 0:00 in the user's own
 // time zone is ignored, so every deck is back under "Haven't done" each morning.
 //
-// localStorage is always the fast copy the cards read from, so loading stays instant.
-// While someone is signed in, every change is also copied to their Firestore document
-// (a moment later, so swiping through ten cards makes one write, not ten).
+// Nothing is kept on the device. The copy here lives in memory, so the cards read it
+// instantly; while someone is signed in, every change is also saved to their
+// Firestore document (a moment later, so swiping through ten cards makes one write,
+// not ten), and that is what a reload or another device picks up again.
+// Signed out, the resume spot only lasts until the page is reloaded, and finished
+// decks aren't tracked at all.
 
 import { saveProgressToCloud } from '@/lib/userData'
 
-const STORAGE_KEY = 'flashcards:progress'
 const CLOUD_SAVE_DELAY_MS = 1500
 
 export type StoredProgress = {
@@ -20,6 +22,13 @@ export type StoredProgress = {
 
 type Today = { decks: Record<string, number>; done: string[] }
 
+// Earlier versions kept progress in localStorage; clear any copy left behind
+try {
+  localStorage.removeItem('flashcards:progress')
+} catch {
+  // storage unavailable: nothing to clear
+}
+
 // Local date, not toISOString(), which is UTC and would reset at the wrong hour
 const today = () => {
   const d = new Date()
@@ -27,39 +36,30 @@ const today = () => {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
-// Today's progress from a saved copy (local or cloud); anything from another day counts as empty
+// Today's progress from a saved copy; anything from another day counts as empty
 const todays = (stored: Partial<StoredProgress> | undefined): Today => {
   if (stored?.day !== today()) return { decks: {}, done: [] }
   return {
-    decks: typeof stored.decks === 'object' && stored.decks ? stored.decks : {},
+    decks:
+      typeof stored.decks === 'object' && stored.decks
+        ? { ...stored.decks }
+        : {},
     done: Array.isArray(stored.done)
       ? stored.done.filter((d) => typeof d === 'string')
       : [],
   }
 }
 
-const readToday = (): Today => {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    return todays(raw ? JSON.parse(raw) : undefined)
-  } catch {
-    return { decks: {}, done: [] }
-  }
-}
+let current: StoredProgress = { day: today(), decks: {}, done: [] }
+
+const readToday = (): Today => todays(current)
 const readDecks = () => readToday().decks
 
 const writeToday = ({ decks, done }: Today) => {
-  try {
-    const value: StoredProgress = { day: today(), decks, done }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
-  } catch {
-    // storage unavailable (private mode, quota): progress just isn't saved
-  }
+  current = { day: today(), decks, done }
   notify()
   scheduleCloudSave()
 }
-const writeDecks = (decks: Record<string, number>) =>
-  writeToday({ ...readToday(), decks })
 
 // ---- Listening for changes (the home screen's Done section) ----
 
@@ -119,7 +119,7 @@ const saveToCloudNow = async () => {
   try {
     await saveProgressToCloud(signedInUid, { day: today(), ...readToday() })
   } catch (error) {
-    // offline or similar: the local copy still has it, and the next sign-in/page load uploads it
+    // offline or similar: the copy in memory still has it, and the next change retries
     console.warn('Could not save progress to the cloud', error)
   }
 }
@@ -131,35 +131,28 @@ const scheduleCloudSave = () => {
 }
 
 // Called once someone is signed in and their document has been read.
-// Merges both copies (furthest card wins for each deck, and a deck finished on either
-// counts as done) so nothing done on this device or another one is lost, then
-// uploads the result.
+// Takes over their saved progress, keeping the furthest card for any deck they
+// already opened in this visit before signing in, and uploads the result.
 export const connectProgressToCloud = async (
   uid: string,
   cloud: StoredProgress | undefined
 ) => {
   signedInUid = uid
   const fromCloud = todays(cloud)
-  const local = readToday()
   const decks = { ...fromCloud.decks }
-  for (const [deck, index] of Object.entries(local.decks))
+  for (const [deck, index] of Object.entries(readDecks()))
     decks[deck] = Math.max(index, decks[deck] ?? 0)
-  const done = [...new Set([...fromCloud.done, ...local.done])]
-  writeToday({ decks, done })
+  writeToday({ decks, done: fromCloud.done })
   await saveToCloudNow()
 }
 
-// Called when signing out. Uploads anything still waiting (unless the account is being deleted),
-// then forgets the local copy so the next person on this device starts fresh.
+// Called when signing out. Uploads anything still waiting (unless the account is being
+// deleted), then forgets the copy in memory so the next person starts fresh.
 export const disconnectProgressFromCloud = async ({ save = true } = {}) => {
   if (save) await saveToCloudNow()
   clearTimeout(cloudTimer)
   signedInUid = null
-  try {
-    localStorage.removeItem(STORAGE_KEY)
-  } catch {
-    // storage unavailable: nothing to clear
-  }
+  current = { day: today(), decks: {}, done: [] }
   notify()
 }
 
@@ -171,16 +164,16 @@ export const loadProgress = (deckKey: string): number => {
 }
 
 export const saveProgress = (deckKey: string, index: number) => {
-  writeDecks({ ...readDecks(), [deckKey]: index })
+  writeToday({ ...readToday(), decks: { ...readDecks(), [deckKey]: index } })
 }
 
-// Finishing a deck moves it to the home screen's Done section (until 0:00) and
-// forgets its spot, so the next visit starts over
+// Finishing a deck forgets its spot, so the next visit starts over. Signed in, it
+// also moves to the home screen's Done section until 0:00.
 export const markDeckDone = (deckKey: string) => {
   const { decks, done } = readToday()
   delete decks[deckKey]
   writeToday({
     decks,
-    done: done.includes(deckKey) ? done : [...done, deckKey],
+    done: !signedInUid || done.includes(deckKey) ? done : [...done, deckKey],
   })
 }

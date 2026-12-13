@@ -21,7 +21,9 @@ import {
   useRef,
   useSyncExternalStore,
   type MouseEvent,
+  type ReactNode,
 } from 'react'
+import { useAuth } from '@/auth/useAuth'
 import {
   getDoneDecks,
   subscribeProgress,
@@ -98,7 +100,7 @@ const CardLabel = ({ text }: { text: string }) => (
 )
 
 // A short line in place of an empty section's cards
-const SectionNote = ({ children }: { children: string }) => (
+const SectionNote = ({ children }: { children: ReactNode }) => (
   <p
     data-fade
     className="px-1.5 py-3 text-base text-white/80 [text-shadow:0_1px_6px_rgba(0,0,0,0.4)]"
@@ -136,9 +138,10 @@ export const HomeLayout = ({
   const titleRef = useRef<HTMLHeadingElement>(null)
   const extraRef = useRef<HTMLDivElement>(null)
 
-  // Decks finished today (saved on this device and, when signed in, in Firestore).
-  // Empties itself at 0:00 local time.
+  // Decks finished today, kept in the signed-in user's Firestore document (only
+  // signed-in users have one). Empties itself at 0:00 local time.
   const done = useSyncExternalStore(subscribeProgress, getDoneDecks)
+  const { user, ready: authReady } = useAuth()
 
   // "Haven't done" keeps the decks' usual order; "Done" lists them in the order
   // they were finished, so a newly finished deck joins the end.
@@ -192,12 +195,20 @@ export const HomeLayout = ({
         key: 'done',
         title: 'Done',
         items: doneHere.map((link) => toItem(link, true)),
-        empty: (
+        // nothing until we know whether someone is signed in, so the sign-in
+        // note doesn't flash up for a signed-in user
+        empty: !authReady ? null : user ? (
           <SectionNote>Finish a deck and it moves here until 0:00.</SectionNote>
+        ) : (
+          <SectionNote>
+            <Link to="/account" className="pointer-events-auto underline">
+              Sign in to track what you've done
+            </Link>
+          </SectionNote>
         ),
       },
     ]
-  }, [lang, openDeck, done])
+  }, [lang, openDeck, done, authReady, user])
 
   const onListScroll = useCollapsingTitle({
     panelRef,
