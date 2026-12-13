@@ -8,6 +8,10 @@ const VOICES = {
   JP: { languageCode: 'ja-JP', name: 'ja-JP-Chirp3-HD-Alnilam' },
 } as const
 
+// How fast Google reads: the speak buttons use the slower 'normal' speed, the
+// read-aloud on a card's first flip uses 'fast'. Only these two are accepted.
+const SPEAKING_RATES = { normal: 0.9, fast: 1.15 } as const
+
 // Every text a card can speak, per language (generated from the decks at build time)
 const ALLOWED = new Map(
   Object.entries(TTS_ALLOWLIST).map(([lang, texts]) => [lang, new Set(texts)])
@@ -17,10 +21,14 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as {
     text?: unknown
     lang?: string
+    speed?: string
   }
-  const { text, lang } = body
+  const { text, lang, speed = 'normal' } = body
+  const speakingRate = Object.hasOwn(SPEAKING_RATES, speed)
+    ? SPEAKING_RATES[speed as keyof typeof SPEAKING_RATES]
+    : undefined
   const voice = VOICES[lang as keyof typeof VOICES]
-  if (!voice || typeof text !== 'string') {
+  if (!voice || !speakingRate || typeof text !== 'string') {
     return new Response('Bad request', { status: 400 })
   }
   // Only text that appears on a card, so strangers can't use this as a free TTS service
@@ -35,7 +43,7 @@ export async function POST(req: Request) {
       body: JSON.stringify({
         input: { text },
         voice,
-        audioConfig: { audioEncoding: 'MP3', speakingRate: 0.9 },
+        audioConfig: { audioEncoding: 'MP3', speakingRate },
       }),
     }
   )

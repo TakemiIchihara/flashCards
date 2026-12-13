@@ -2,52 +2,33 @@ import type { LanguageCodesType } from '@/assets/Flashcards/Flashcards.type'
 
 export type Speech = { text: string; lang: LanguageCodesType }
 
-// Auto-read (first flip) is faster than the speak buttons, which keep the
-// slower, easier-to-follow speed (the server already asks Google for 0.9×)
-const AUTO_RATE = 1.25
-// Google's clips can open with ~0.9 s of silence; auto-read skips it, keeping
-// this much of a margin (s) so the first and last sounds aren't clipped
-const TRIM_MARGIN = 0.05
+// 'normal' for the speak buttons (slower, easier to follow); 'fast' for the
+// read-aloud on a card's first flip. /api/tts turns these into Google's speed.
+type Speed = 'normal' | 'fast'
+
+// Read-aloud: silence (s) between one language's voice ending and the next starting
+const GAP = 0.2
 // Quieter than this counts as silence (-45 dB)
 const SILENCE_LEVEL = 10 ** (-45 / 20)
+// Kept either side of the voice (s) so the first and last sounds aren't clipped
+const TRIM_MARGIN = 0.02
 
-// A clip and where its voice starts and stops (s)
-type Clip = { src: string; start: number; end: number }
+// ---------- fetching ----------
 
-// Audio requested this session, keyed by "lang:text", so repeated taps (or a
-// prefetch followed by a tap) don't call Google again
-const audioCache = new Map<string, Promise<Clip>>()
-
-const base64ToBytes = (base64: string) =>
-  Uint8Array.from(atob(base64), (char) => char.charCodeAt(0))
-
-// Finds where the voice starts and stops, so auto-read can skip the silence
-const measureVoice = async (base64: string) => {
-  try {
-    const context = new OfflineAudioContext(1, 1, 24000)
-    const buffer = await context.decodeAudioData(base64ToBytes(base64).buffer)
-    const samples = buffer.getChannelData(0)
-    let first = 0
-    while (first < samples.length && Math.abs(samples[first]) < SILENCE_LEVEL)
-      first++
-    let last = samples.length - 1
-    while (last > first && Math.abs(samples[last]) < SILENCE_LEVEL) last--
-    if (first >= last) return { start: 0, end: Infinity }
-    return {
-      start: Math.max(0, first / buffer.sampleRate - TRIM_MARGIN),
-      end: last / buffer.sampleRate + TRIM_MARGIN,
-    }
-  } catch {
-    return { start: 0, end: Infinity } // can't decode here: play it whole
-  }
-}
+// Audio requested this session (base64 MP3), keyed by "speed:lang:text", so
+// repeated taps (or a prefetch followed by a tap) don't call Google again
+const audioCache = new Map<string, Promise<string>>()
 
 // Asks our own /api/tts function for the audio; the API key stays on the server
-const requestAudio = async (text: string, lang: LanguageCodesType) => {
+const requestAudio = async (
+  text: string,
+  lang: LanguageCodesType,
+  speed: Speed
+) => {
   const response = await fetch('/api/tts', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text, lang }),
+    body: JSON.stringify({ text, lang, speed }),
   })
   if (!response.ok) {
     throw new Error(
@@ -57,48 +38,91 @@ const requestAudio = async (text: string, lang: LanguageCodesType) => {
 
   const { audioContent } = (await response.json()) as { audioContent?: string }
   if (!audioContent) throw new Error('TTS response had no audio')
-
-  return {
-    src: `data:audio/mpeg;base64,${audioContent}`,
-    ...(await measureVoice(audioContent)),
-  }
+  return audioContent
 }
 
-const fetchAudio = (text: string, lang: LanguageCodesType) => {
-  const cacheKey = `${lang}:${text}`
-  let audio = audioCache.get(cacheKey)
-  if (!audio) {
-    audio = requestAudio(text, lang)
+const cached = <T>(
+  cache: Map<string, Promise<T>>,
+  key: string,
+  load: () => Promise<T>
+) => {
+  let value = cache.get(key)
+  if (!value) {
+    value = load()
     // Forget failures so the next try asks again
-    audio.catch(() => audioCache.delete(cacheKey))
-    audioCache.set(cacheKey, audio)
+    value.catch(() => cache.delete(key))
+    cache.set(key, value)
   }
-  return audio
+  return value
 }
 
-// Fetch the audio ahead of time, so speaking it later starts without a wait
-export const prefetchSpeech = ({ text, lang }: Speech) => {
-  fetchAudio(text, lang).catch(() => {})
+const fetchAudio = (text: string, lang: LanguageCodesType, speed: Speed) =>
+  cached(audioCache, `${speed}:${lang}:${text}`, () =>
+    requestAudio(text, lang, speed)
+  )
+
+// ---------- read-aloud (Web Audio) ----------
+// Web Audio can start each clip at an exact moment, so the gap between
+// languages is always GAP. A context resumed during a tap keeps running, so
+// later words aren't blocked on iPhone either.
+
+let context: AudioContext | null = null
+const getContext = () => (context ??= new AudioContext())
+
+// A decoded clip and where its voice starts and stops (s)
+type Voice = { buffer: AudioBuffer; start: number; end: number }
+const voiceCache = new Map<string, Promise<Voice>>()
+
+const base64ToBytes = (base64: string) =>
+  Uint8Array.from(atob(base64), (char) => char.charCodeAt(0))
+
+const decodeVoice = async (base64: string): Promise<Voice> => {
+  const buffer = await getContext().decodeAudioData(
+    base64ToBytes(base64).buffer
+  )
+  const samples = buffer.getChannelData(0)
+  let first = 0
+  while (first < samples.length && Math.abs(samples[first]) < SILENCE_LEVEL)
+    first++
+  let last = samples.length - 1
+  while (last > first && Math.abs(samples[last]) < SILENCE_LEVEL) last--
+  if (first >= last) return { buffer, start: 0, end: buffer.duration }
+  return {
+    buffer,
+    start: Math.max(0, first / buffer.sampleRate - TRIM_MARGIN),
+    end: Math.min(buffer.duration, last / buffer.sampleRate + TRIM_MARGIN),
+  }
 }
+
+const fetchVoice = ({ text, lang }: Speech) =>
+  cached(voiceCache, `${lang}:${text}`, async () =>
+    decodeVoice(await fetchAudio(text, lang, 'fast'))
+  )
+
+// Fetch and decode the read-aloud ahead of time, so it starts without a wait
+export const prefetchSpeech = (item: Speech) => {
+  fetchVoice(item).catch(() => {})
+}
+
+// ---------- speak buttons (<audio>) ----------
 
 // A few samples of silence, played on each tap to unlock the player (see takeTurn)
 const SILENCE =
   'data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA=='
 
-// One player for all speech. Safari (on iPhone especially) only lets audio play
-// right after a tap, so a word read a few seconds later (like the 4th language
-// on a noun card) would be blocked on a fresh <audio>. A player that already
-// started playing during a tap may keep playing new sources afterwards.
+// One player for all button speech. Safari (on iPhone especially) only lets
+// audio play right after a tap; a player that started playing during a tap
+// may keep playing new sources afterwards.
 let player: HTMLAudioElement | null = null
 const getPlayer = () => (player ??= new Audio())
 
-// Ends the word being played right now (resolves its wait in play)
-let finishCurrent: (() => void) | null = null
+// Stops whatever is speaking right now (resolves its wait)
+let stopCurrent: (() => void) | null = null
 // Goes up whenever new speech starts, so older speech knows to stop
 let turn = 0
 
 // Stops whatever is speaking and returns the new speech's turn.
-// Called straight from a tap, so it also unlocks the player for this speech.
+// Called straight from a tap, so it also unlocks audio for this speech.
 const takeTurn = () => {
   if ('audioSession' in navigator) {
     ;(
@@ -106,34 +130,28 @@ const takeTurn = () => {
     ).audioSession.type = 'ambient'
   }
 
-  finishCurrent?.()
-  finishCurrent = null
+  stopCurrent?.()
+  stopCurrent = null
   const audio = getPlayer()
   audio.src = SILENCE
   audio.play().catch(() => {})
+  getContext()
+    .resume()
+    .catch(() => {})
 
   return ++turn
 }
 
-// auto: faster, and with the silence at both ends skipped
-const play = async (
-  text: string,
-  lang: LanguageCodesType,
-  myTurn: number,
-  auto = false
-) => {
-  const clip = await fetchAudio(text, lang)
+const play = async (text: string, lang: LanguageCodesType, myTurn: number) => {
+  const base64 = await fetchAudio(text, lang, 'normal')
   if (myTurn !== turn) return // something else started speaking meanwhile
 
   const audio = getPlayer()
   await new Promise<void>((resolve) => {
-    let watching = 0
     const finish = () => {
-      cancelAnimationFrame(watching)
       audio.removeEventListener('ended', onEnded)
       audio.removeEventListener('error', finish)
-      audio.removeEventListener('loadedmetadata', skipLead)
-      if (finishCurrent === finish) finishCurrent = null
+      if (stopCurrent === finish) stopCurrent = null
       resolve()
     }
     // A late 'ended' from the previous clip can arrive after the source changed;
@@ -141,26 +159,10 @@ const play = async (
     const onEnded = () => {
       if (audio.ended) finish()
     }
-    const skipLead = () => {
-      audio.currentTime = clip.start
-    }
-    // Moves on as soon as the voice stops, instead of playing the silence after it
-    const watchForEnd = () => {
-      if (audio.currentTime >= clip.end) {
-        audio.pause()
-        finish()
-      } else watching = requestAnimationFrame(watchForEnd)
-    }
-    finishCurrent = finish
+    stopCurrent = finish
     audio.addEventListener('ended', onEnded)
     audio.addEventListener('error', finish)
-    audio.src = clip.src
-    // set after src: loading a new source resets the rate to the default
-    audio.defaultPlaybackRate = audio.playbackRate = auto ? AUTO_RATE : 1
-    if (auto) {
-      audio.addEventListener('loadedmetadata', skipLead, { once: true })
-      watching = requestAnimationFrame(watchForEnd)
-    }
+    audio.src = `data:audio/mpeg;base64,${base64}`
     // play() rejects (without firing error) when the browser blocks playback,
     // so finish here too or the speak buttons would stay disabled
     audio.play().catch(finish)
@@ -187,17 +189,42 @@ export const speak = async (
   }
 }
 
-// Auto-read: speaks each item in turn, faster and without the silence between
-// them; stops early if other speech starts
+// Read-aloud: speaks each item in turn, faster, with only GAP of silence
+// between them; stops early if other speech starts
 export const speakInOrder = async (items: Speech[]) => {
   const myTurn = takeTurn()
+  const ctx = getContext()
+  const sources: AudioBufferSourceNode[] = []
+  let stopped = false
+  stopCurrent = () => {
+    stopped = true
+    sources.forEach((source) => source.stop())
+  }
 
-  for (const { text, lang } of items) {
-    if (myTurn !== turn) return
+  // When the next voice may start (context time); 0 = as soon as it's ready
+  let nextStart = 0
+  let lastEnded: Promise<void> = Promise.resolve()
+  for (const item of items) {
+    let voice: Voice
     try {
-      await play(text, lang, myTurn, true)
+      voice = await fetchVoice(item)
     } catch (err) {
       console.error('Failed to fetch speech: ', err)
+      continue
     }
+    if (stopped || myTurn !== turn) return
+
+    const source = ctx.createBufferSource()
+    source.buffer = voice.buffer
+    source.connect(ctx.destination)
+    lastEnded = new Promise((resolve) => (source.onended = () => resolve()))
+    const length = voice.end - voice.start
+    const when = Math.max(nextStart, ctx.currentTime + 0.02)
+    source.start(when, voice.start, length)
+    sources.push(source)
+    nextStart = when + length + GAP
   }
+
+  await lastEnded
+  if (myTurn === turn) stopCurrent = null
 }
