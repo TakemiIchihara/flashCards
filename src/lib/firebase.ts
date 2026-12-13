@@ -11,7 +11,14 @@ import { getFirestore } from 'firebase/firestore/lite'
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  // Sign-in runs through this site's own /__/auth/ pages, which vercel.json forwards
+  // to Firebase. With Firebase's own domain instead, Safari (iPhone especially) keeps
+  // the sign-in window's storage apart from this site's, so Google sign-in finished
+  // but never reached the app. Local development has no forwarding, so it keeps
+  // Firebase's domain (localhost isn't affected).
+  authDomain: import.meta.env.DEV
+    ? import.meta.env.VITE_FIREBASE_AUTH_DOMAIN
+    : window.location.host,
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
