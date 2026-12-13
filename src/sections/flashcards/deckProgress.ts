@@ -111,11 +111,14 @@ export const getDoneDecks = () => {
 // ---- Cloud copy (only while signed in) ----
 
 let signedInUid: string | null = null
+// false when the user's saved progress couldn't be read: uploading then could
+// overwrite progress we never saw, so this visit's progress stays in memory
+let cloudReadable = false
 let cloudTimer: ReturnType<typeof setTimeout> | undefined
 
 const saveToCloudNow = async () => {
   clearTimeout(cloudTimer)
-  if (!signedInUid) return
+  if (!signedInUid || !cloudReadable) return
   try {
     await saveProgressToCloud(signedInUid, { day: today(), ...readToday() })
   } catch (error) {
@@ -125,7 +128,7 @@ const saveToCloudNow = async () => {
 }
 
 const scheduleCloudSave = () => {
-  if (!signedInUid) return
+  if (!signedInUid || !cloudReadable) return
   clearTimeout(cloudTimer)
   cloudTimer = setTimeout(saveToCloudNow, CLOUD_SAVE_DELAY_MS)
 }
@@ -133,12 +136,15 @@ const scheduleCloudSave = () => {
 // Called once someone is signed in and their document has been read.
 // Takes over their saved progress, keeping the furthest card for any deck they
 // already opened in this visit before signing in, and uploads the result.
+// cloud: null when the document couldn't be read; finished decks are then still
+// tracked (Done works for this visit) but nothing is uploaded.
 export const connectProgressToCloud = async (
   uid: string,
-  cloud: StoredProgress | undefined
+  cloud: StoredProgress | undefined | null
 ) => {
   signedInUid = uid
-  const fromCloud = todays(cloud)
+  cloudReadable = cloud !== null
+  const fromCloud = todays(cloud ?? undefined)
   const decks = { ...fromCloud.decks }
   for (const [deck, index] of Object.entries(readDecks()))
     decks[deck] = Math.max(index, decks[deck] ?? 0)
@@ -152,6 +158,7 @@ export const disconnectProgressFromCloud = async ({ save = true } = {}) => {
   if (save) await saveToCloudNow()
   clearTimeout(cloudTimer)
   signedInUid = null
+  cloudReadable = false
   current = { day: today(), decks: {}, done: [] }
   notify()
 }

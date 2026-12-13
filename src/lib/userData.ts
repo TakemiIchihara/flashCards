@@ -22,7 +22,6 @@ import {
   getDoc,
   serverTimestamp,
   setDoc,
-  updateDoc,
   type Timestamp,
 } from 'firebase/firestore/lite'
 import type { User } from 'firebase/auth'
@@ -72,11 +71,13 @@ export async function saveDisplayName(uid: string, displayName: string) {
 }
 
 // UPDATE: replace the whole `progress` field (so decks removed locally are removed here too).
+// mergeFields replaces just that field and keeps the rest, and unlike updateDoc it
+// also works if the document doesn't exist yet.
 export async function saveProgressToCloud(
   uid: string,
   progress: StoredProgress
 ) {
-  await updateDoc(userRef(uid), { progress })
+  await setDoc(userRef(uid), { progress }, { mergeFields: ['progress'] })
 }
 
 // DELETE the user's document (used when they delete their account).

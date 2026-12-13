@@ -3,7 +3,10 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { onAuthStateChanged, type User } from 'firebase/auth'
 import { auth } from '@/lib/firebase'
 import { startUserSession } from '@/lib/userData'
-import { connectProgressToCloud } from '@/sections/flashcards/deckProgress'
+import {
+  connectProgressToCloud,
+  type StoredProgress,
+} from '@/sections/flashcards/deckProgress'
 import { signUpFinished } from './authActions'
 import { AuthContext, type AuthState } from './useAuth'
 
@@ -19,13 +22,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       onAuthStateChanged(auth, async (user: User | null) => {
         if (user) {
           await signUpFinished() // a brand-new email account: let it save the name first
+          let cloud: StoredProgress | undefined | null
           try {
             const userDoc = await startUserSession(user) // read + create/update their document
-            await connectProgressToCloud(user.uid, userDoc?.progress)
+            cloud = userDoc?.progress
           } catch (error) {
-            // Offline or similar: still signed in, progress just stays on this device for now
+            // Offline, or Firestore refused (e.g. its rules aren't published): still
+            // signed in, and progress is tracked for this visit without the cloud copy
             console.warn('Could not load user data', error)
+            cloud = null
           }
+          await connectProgressToCloud(user.uid, cloud)
         }
         setState({ user, ready: true })
       }),
