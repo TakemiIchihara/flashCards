@@ -13,3 +13,12 @@ export const kitchenware = lazyDeck('Kitchenware', () =>
 export const roomEquipment = lazyDeck('Room equipment', () =>
   import('./roomEquipment').then((m) => m.roomEquipment)
 )
+export const food = lazyDeck('Food & drinks', () =>
+  import('./food').then((m) => m.food)
+)
+export const family = lazyDeck('Family & people', () =>
+  import('./family').then((m) => m.family)
+)
+export const places = lazyDeck('Places around town', () =>
+  import('./places').then((m) => m.places)
+)

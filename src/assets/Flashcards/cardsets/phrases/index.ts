@@ -13,3 +13,18 @@ export const courtesy = lazyDeck('Thanks, apologies & wishes', () =>
 export const introductions = lazyDeck('Introductions & communication', () =>
   import('./introduction').then((m) => m.introductions)
 )
+export const reactions = lazyDeck('Reactions & opinions', () =>
+  import('./reactions').then((m) => m.reactions)
+)
+export const feelings = lazyDeck('Feelings & how you are', () =>
+  import('./feelings').then((m) => m.feelings)
+)
+export const plans = lazyDeck('Time & making plans', () =>
+  import('./plans').then((m) => m.plans)
+)
+export const shopping = lazyDeck('Shopping & paying', () =>
+  import('./shopping').then((m) => m.shopping)
+)
+export const eating = lazyDeck('Eating & drinking', () =>
+  import('./eating').then((m) => m.eating)
+)
