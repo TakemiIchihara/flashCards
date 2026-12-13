@@ -7,8 +7,10 @@ import type {
 import { TailLayoutPhrase } from './tailLayout/TailLayout.Phrase'
 import { TailLayoutWord } from './tailLayout/TailLayout.Word'
 import { TailLayoutNoun } from './tailLayout/TailLayout.Noun'
-import { Fragment } from 'react'
+import { Fragment, useEffect, useRef } from 'react'
 import { TailLayoutChar } from './tailLayout/TailLayout.Char'
+import { prefetchSpeech, speakInOrder } from '@/utils/speak'
+import { firstFlipSpeech } from './firstFlipSpeech'
 
 // discriminated union: a 'verb' card always comes with flashcardKind 'verb', and so on
 export type KindAndCard = {
@@ -28,6 +30,26 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
     onResolve,
     flashcardKind,
   })
+
+  // The word in each target language, read once on the first flip
+  const speech = firstFlipSpeech(props, selectedLanguageCode)
+  const speechRef = useRef(speech)
+  speechRef.current = speech
+  const hasSpoken = useRef(false)
+
+  // Fetch the audio while the card waits on top, so it plays as it flips
+  useEffect(() => {
+    if (isFront) speechRef.current.forEach(prefetchSpeech)
+  }, [isFront])
+
+  const handleClick = () => {
+    // The first flip on the top card always turns it to the tail
+    if (isFront && !hasSpoken.current) {
+      hasSpoken.current = true
+      speakInOrder(speechRef.current)
+    }
+    handleFlip()
+  }
 
   const renderTail = () => {
     switch (props.flashcardKind) {
@@ -86,7 +108,7 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
         className="relative h-full w-full"
         style={{ transformStyle: 'preserve-3d' }}
         ref={cardRef}
-        onClick={handleFlip}
+        onClick={handleClick}
       >
         {/* head */}
         <div

@@ -4,8 +4,7 @@ import type {
 } from '@/assets/Flashcards/Flashcards.type'
 import { speak } from '@/utils/speak'
 import { useState } from 'react'
-
-const UNNEEDED_LANGUAGE = 'JP'
+import { NOUN_HIDDEN_LANGUAGE as UNNEEDED_LANGUAGE } from '../firstFlipSpeech'
 const LANG_SYMBOL: Record<
   Exclude<LanguageCodesType, typeof UNNEEDED_LANGUAGE>,
   string
