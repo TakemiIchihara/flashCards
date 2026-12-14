@@ -83,3 +83,12 @@ export const redirectFromOldPath = (pathname: string) => {
     ? `/flashcards/all/noun/${rest}`
     : `/flashcards/${lang}/${rest}`
 }
+
+// Every deck that can be studied in a language, with its kind (the Archive
+// loads these to find the cards it lists)
+export const decksForLang = (lang: LanguageOptionsType) =>
+  (Object.keys(DECKS) as CardKinds[]).flatMap((kind) =>
+    DECKS[kind].langs.includes(lang)
+      ? Object.values(DECKS[kind].registry).map((deck) => ({ kind, deck }))
+      : []
+  )

@@ -14,6 +14,10 @@
 //         decks: { "/flashcards/DE/verb/humanAction": 12 },   ← card to resume at
 //         done: ["/flashcards/all/noun/food"],                ← decks finished that day
 //       }
+//       stats: {                                              ← kept for good, never reset
+//         completed: { "/flashcards/DE/verb/humanAction": 3 }, ← times each deck was finished
+//         mastery: { "DE:verb-drink": 4, "noun:food-water": 5 }, ← level 1–5 per language and card
+//       }
 //
 // The security rules (firestore.rules) let a signed-in user read and write only their own document.
 import {
@@ -27,6 +31,7 @@ import {
 import type { User } from 'firebase/auth'
 import { db } from './firebase'
 import type { StoredProgress } from '@/sections/flashcards/deckProgress'
+import type { StoredStats } from '@/sections/flashcards/deckStats'
 
 export type UserDoc = {
   displayName?: string
@@ -34,6 +39,7 @@ export type UserDoc = {
   createdAt?: Timestamp
   lastSeenAt?: Timestamp
   progress?: StoredProgress
+  stats?: Partial<StoredStats>
 }
 
 // A reference is the document's address. It doesn't read anything by itself.
@@ -78,6 +84,11 @@ export async function saveProgressToCloud(
   progress: StoredProgress
 ) {
   await setDoc(userRef(uid), { progress }, { mergeFields: ['progress'] })
+}
+
+// UPDATE: replace the whole `stats` field, the same way as progress above
+export async function saveStatsToCloud(uid: string, stats: StoredStats) {
+  await setDoc(userRef(uid), { stats }, { mergeFields: ['stats'] })
 }
 
 // DELETE the user's document (used when they delete their account).

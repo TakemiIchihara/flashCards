@@ -12,6 +12,8 @@ import { loadProgress, markDeckDone, saveProgress } from './deckProgress'
 import { homePath } from './deckRoutes'
 import { DeckControls } from './DeckControls'
 import { stopSpeech } from '@/utils/speak'
+import { addCompletion, applyMasteryChange } from './deckStats'
+import type { MLChange } from '@/hooks/useSwipeableCard'
 
 // The order languages appear (and are read aloud) on noun cards
 const NOUN_LANGUAGES: LanguageCodesType[] = ['DE', 'IT', 'CN', 'KR', 'JP']
@@ -48,12 +50,17 @@ export const FlashcardsRunner = (props: FlashcardsRunnerProps) => {
   // a saved spot past the end (e.g. the deck got shorter) just shows the end screen
   const index = Math.min(currentIndex, deck.cards.length)
 
-  const handleResolve = () => {
-    // TODO: update card.masteryLevel based on `change`
+  const handleResolve = (change: MLChange) => {
+    // right raises the card's mastery in this deck's language, down lowers it,
+    // left keeps it (noun decks keep one level for all their languages)
+    applyMasteryChange(lang, deck.cards[index].id, change)
     const next = index + 1
-    // finishing the deck moves it to Done on the home screen and forgets its spot
-    if (next >= deck.cards.length) markDeckDone(progressKey)
-    else saveProgress(progressKey, next)
+    // finishing the deck moves it to Done on the home screen, forgets its spot
+    // and counts one more completion
+    if (next >= deck.cards.length) {
+      markDeckDone(progressKey)
+      addCompletion(progressKey)
+    } else saveProgress(progressKey, next)
     setCurrentIndex(next)
   }
 

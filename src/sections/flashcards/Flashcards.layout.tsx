@@ -1,4 +1,14 @@
-import { useSwipeableCard, type MLChange } from '@/hooks/useSwipeableCard'
+import {
+  KEEP_PHRASES,
+  useSwipeableCard,
+  type MLChange,
+} from '@/hooks/useSwipeableCard'
+
+// A label above the card; starts hidden and centred (see useSwipeableCard)
+// (.swipe-badge in index.css: see-through with a gradient outline)
+const BADGE_CLASS = 'swipe-badge absolute bottom-0 left-1/2 px-5 py-2 opacity-0'
+const outline = (gradient: string) =>
+  ({ '--outline': gradient }) as CSSProperties
 import type {
   LanguageCodesType,
   CardOf,
@@ -7,7 +17,7 @@ import type {
 import { TailLayoutPhrase } from './tailLayout/TailLayout.Phrase'
 import { TailLayoutWord } from './tailLayout/TailLayout.Word'
 import { TailLayoutNoun } from './tailLayout/TailLayout.Noun'
-import { Fragment, useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef, type CSSProperties } from 'react'
 import { TailLayoutChar } from './tailLayout/TailLayout.Char'
 import { prefetchSpeech, speakInOrder } from '@/utils/speak'
 import { exampleSpeech, firstFlipSpeech } from './firstFlipSpeech'
@@ -29,7 +39,7 @@ export type FlashcardsLayoutProps = KindAndCard & {
 export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
   const { isFront, returning, selectedLanguageCode, onResolve, flashcardKind } =
     props
-  const { containerRef, cardRef, tailRef, isFlipped, handleFlip } =
+  const { containerRef, cardRef, tailRef, badgesRef, isFlipped, handleFlip } =
     useSwipeableCard({
       isFront,
       returning,
@@ -136,6 +146,37 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
       style={{ perspective: 1000 }}
       ref={containerRef}
     >
+      {/* what a swipe will do, above the card (moved by useSwipeableCard) */}
+      <div
+        ref={badgesRef}
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-[calc(100%+1.25rem)] text-2xl font-extrabold whitespace-nowrap"
+      >
+        <span
+          data-badge="up"
+          className={BADGE_CLASS}
+          style={outline(
+            'linear-gradient(90deg, #7dd3fc, cornflowerblue, #a78bfa)'
+          )}
+        >
+          Level Up ⤴︎
+        </span>
+        <span
+          data-badge="same"
+          className={BADGE_CLASS}
+          style={outline('linear-gradient(90deg, #f0abfc, #fda4af, #fde68a)')}
+        >
+          {KEEP_PHRASES[0]}
+        </span>
+        <span
+          data-badge="down"
+          className={BADGE_CLASS}
+          style={outline('linear-gradient(90deg, #fde047, #fb923c, #f43f5e)')}
+        >
+          Give it a Better Shot
+        </span>
+      </div>
+
       <div
         className="relative h-full w-full"
         style={{ transformStyle: 'preserve-3d' }}

@@ -18,6 +18,7 @@ import { FirebaseError } from 'firebase/app'
 import { auth } from '@/lib/firebase'
 import { deleteUserDoc, saveDisplayName } from '@/lib/userData'
 import { disconnectProgressFromCloud } from '@/sections/flashcards/deckProgress'
+import { disconnectStatsFromCloud } from '@/sections/flashcards/deckStats'
 
 // Creating an account signs the user in at once, before their name is saved.
 // AuthProvider waits on this so the rest of the app never sees a nameless new user.
@@ -60,6 +61,7 @@ export async function changeDisplayName(name: string) {
 // LOG OUT: upload progress first (the database only accepts writes from a signed-in user)
 export async function logOut() {
   await disconnectProgressFromCloud()
+  await disconnectStatsFromCloud()
   await signOut(auth)
 }
 
@@ -81,6 +83,7 @@ export async function deleteAccount(password?: string) {
   // The document goes before the account: once the account is gone, the rules no longer let us touch it
   await deleteUserDoc(user.uid)
   await disconnectProgressFromCloud({ save: false })
+  await disconnectStatsFromCloud({ save: false })
   await deleteUser(user)
 }
 

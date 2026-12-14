@@ -34,6 +34,11 @@ const LANGS = [
     codes: ['ja-JP'],
     text: 'こんにちは！ようこそ。この声はいかがですか？',
   },
+  {
+    label: 'English',
+    codes: ['en-US', 'en-GB'],
+    text: 'Hello! Welcome. How do you like this voice?',
+  },
 ]
 
 type GoogleVoice = { name: string; ssmlGender?: string }

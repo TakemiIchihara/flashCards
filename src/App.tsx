@@ -22,6 +22,7 @@ import {
 import { DeckTransitionProvider } from './layout/DeckTransition/DeckTransition'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { Account } from './sections/account/Account'
+import { Archive } from './sections/archive/Archive'
 import { useAuth } from './auth/useAuth'
 
 // Developer tool, so only downloaded when someone opens /voice-samples
@@ -107,6 +108,7 @@ function App() {
                       element={<DeckPage />}
                     />
                     <Route path="/account" element={<Account />} />
+                    <Route path="/archive" element={<Archive />} />
                     <Route path="/voice-samples" element={<VoiceSamples />} />
                     <Route path="*" element={<NotFound />} />
                   </Routes>

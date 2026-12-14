@@ -26,12 +26,20 @@ export const NavBar = () => {
         Flashcards
       </Link>
       {ready && (
-        <Link
-          to="/account"
-          className="text-base font-medium underline-offset-4 hover:underline"
-        >
-          {user ? 'Account' : 'Sign in'}
-        </Link>
+        <div className="flex gap-5">
+          <Link
+            to="/archive"
+            className="text-base font-medium underline-offset-4 hover:underline"
+          >
+            Archive
+          </Link>
+          <Link
+            to="/account"
+            className="text-base font-medium underline-offset-4 hover:underline"
+          >
+            {user ? 'Account' : 'Sign in'}
+          </Link>
+        </div>
       )}
     </div>
   )

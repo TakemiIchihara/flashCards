@@ -48,7 +48,7 @@ export const TailLayoutWord = ({
             </small>
           )}
           <h2
-            className="text-2xl leading-[90%] font-extrabold wrap-break-word text-[cornflowerblue]"
+            className="text-4xl leading-[90%] font-extrabold wrap-break-word text-[cornflowerblue]"
             data-flip
           >
             <SpeakableText

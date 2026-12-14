@@ -27,3 +27,32 @@
     --bg: #16171d;
   }
 }
+
+/* Swipe labels above a flashcard: frosted glass with a gradient outline.
+   The outline is a ring drawn by ::before (a gradient masked down to the border
+   area), so the inside stays see-through. Each label sets its own --outline. */
+.swipe-badge {
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.14);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  backdrop-filter: blur(10px) saturate(1.4);
+  color: #fff;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.35);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+}
+.swipe-badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2.5px;
+  background: var(--outline);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}

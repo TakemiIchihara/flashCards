@@ -31,6 +31,7 @@ import { useOpenDeck } from '@/layout/DeckTransition/deckTransitionContext'
 import { fallbackGradient, LANGUAGE_LIST_CONFIG } from './languageConfig'
 import { useCollapsingTitle } from './useCollapsingTitle'
 import { CardLabel } from './CardLabel'
+import { DeckStatsLine } from './DeckStatsLine'
 
 // The title sits over the top of the panel; the first cards start below it
 const TITLE_AREA = '40dvh'
@@ -40,11 +41,14 @@ type CategoryLink = {
   label: string
   to: string
   // downloads the deck's cards
-  load: () => Promise<unknown>
+  load: () => Promise<{ cards: unknown[] }>
 }
 
 const buildLinks = <T extends string>(
-  registry: Record<T, { name: string; load: () => Promise<unknown> }>,
+  registry: Record<
+    T,
+    { name: string; load: () => Promise<{ cards: unknown[] }> }
+  >,
   lang: LanguageOptionsType,
   kind: CardKinds
 ): CategoryLink[] =>
@@ -145,6 +149,7 @@ export const HomeLayout = ({
             openDeck({ card: event.currentTarget, load, path: to })
           }}
         >
+          <DeckStatsLine path={to} load={load} />
           <CardLabel text={label} />
           {isDone && (
             <>

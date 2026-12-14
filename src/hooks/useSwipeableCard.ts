@@ -8,6 +8,24 @@ export type MLChange = 'up' | 'same' | 'down'
 
 const SWIPE_THRESHOLD_X = 120
 const SWIPE_THRESHOLD_Y = 100
+// The labels above the card ([data-badge="up|same|down"]) that say what a swipe
+// will do. As the card is dragged one way, that label slides in from the same
+// side toward the centre and grows, reaching full size where the swipe counts.
+const BADGE_TRAVEL = 0.6 // of the card's width, where a label starts from
+const BADGE_MIN_SCALE = 0.5
+// how softly a label trails the drag (s), and how long its pop at the end lasts
+const BADGE_FOLLOW = 0.25
+const BADGE_POP = 0.9
+
+// One random phrase for a swipe left (stays at the same level)
+export const KEEP_PHRASES = [
+  'Keep Going',
+  'Keep it Up!',
+  'Abs Slaying',
+  'Nice and Steady',
+  'One More Time',
+]
+
 // How far (px) a drag on an example list has to go to move to the next example
 const PAGE_SWIPE = 40
 // After a wheel step, ignore the rest of that wheel/trackpad gesture for this long (ms)
@@ -58,6 +76,7 @@ export const useSwipeableCard = ({
   const containerRef = useRef<HTMLDivElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
   const tailRef = useRef<HTMLDivElement>(null)
+  const badgesRef = useRef<HTMLDivElement>(null)
   const draggableRef = useRef<Draggable | null>(null)
   // always call the latest onResolve, without re-creating the Draggable when it changes
   const onResolveRef = useRef(onResolve)
@@ -72,6 +91,48 @@ export const useSwipeableCard = ({
     // A drag that starts on an example list ([data-scroll]) and goes mostly
     // up/down scrolls the list instead of moving the card; sideways still swipes
     // the card. Decided on the drag's first move.
+    const badge = (name: MLChange) =>
+      badgesRef.current?.querySelector<HTMLElement>(`[data-badge="${name}"]`)
+    const allBadges = () => [badge('up'), badge('same'), badge('down')]
+    gsap.set(allBadges(), { xPercent: -50, opacity: 0 })
+
+    // Places the labels for a drag of (x, y): only the way the card is mostly
+    // going shows, by how close that is to counting as a swipe (0..1)
+    const showBadges = (x: number, y: number) => {
+      const width = containerRef.current?.offsetWidth ?? 300
+      const right = gsap.utils.clamp(0, 1, x / SWIPE_THRESHOLD_X)
+      const left = gsap.utils.clamp(0, 1, -x / SWIPE_THRESHOLD_X)
+      const down = gsap.utils.clamp(0, 1, y / SWIPE_THRESHOLD_Y)
+      const strongest = Math.max(right, left, down)
+      const only = (p: number) => (p === strongest ? p : 0)
+      const place = (
+        el: HTMLElement | null | undefined,
+        p: number,
+        from: { x?: number; y?: number }
+      ) => {
+        if (!el) return
+        gsap.to(el, {
+          duration: BADGE_FOLLOW,
+          ease: 'power2.out',
+          overwrite: true,
+          x: (from.x ?? 0) * (1 - p),
+          y: (from.y ?? 0) * (1 - p),
+          scale: BADGE_MIN_SCALE + (1 - BADGE_MIN_SCALE) * p,
+          opacity: Math.min(1, p * 1.5),
+        })
+      }
+      place(badge('up'), only(right), { x: width * BADGE_TRAVEL })
+      place(badge('same'), only(left), { x: -width * BADGE_TRAVEL })
+      place(badge('down'), only(down), { y: -40 })
+    }
+    const hideBadges = () =>
+      gsap.to(allBadges(), {
+        opacity: 0,
+        scale: BADGE_MIN_SCALE,
+        duration: 0.25,
+        ease: 'power2.out',
+      })
+
     let listDrag: {
       list: HTMLElement
       startTop: number
@@ -86,6 +147,11 @@ export const useSwipeableCard = ({
       // and a plain tap still reads it (Draggable drops the click after a drag)
       dragClickables: true,
       onPress: function (event: PointerEvent) {
+        // a new encouragement for each swipe left
+        const keep = badge('same')
+        if (keep)
+          keep.textContent =
+            KEEP_PHRASES[Math.floor(Math.random() * KEEP_PHRASES.length)]
         const list = (event.target as Element | null)?.closest<HTMLElement>(
           '[data-scroll]'
         )
@@ -112,11 +178,13 @@ export const useSwipeableCard = ({
             listDrag.list.scrollTop =
               listDrag.startTop - (this.pointerY - listDrag.startY)
             gsap.set(card, { x: 0, y: 0, rotate: 0 }) // the card stays put
+            showBadges(0, 0)
             return
           }
         }
         const tilt = gsap.utils.clamp(-10, 10, this.x * 0.05)
         gsap.set(card, { rotate: tilt })
+        showBadges(this.x, this.y)
       },
       onDragEnd: function () {
         const drag = listDrag
@@ -132,6 +200,7 @@ export const useSwipeableCard = ({
         if (this.x > SWIPE_THRESHOLD_X) return resolveSwipe('up', 'right')
         if (this.x < -SWIPE_THRESHOLD_X) return resolveSwipe('same', 'left')
         if (this.y > SWIPE_THRESHOLD_Y) return resolveSwipe('down', 'down')
+        hideBadges()
         gsap.to(card, {
           x: 0,
           y: 0,
@@ -206,6 +275,50 @@ export const useSwipeableCard = ({
         ease: 'power1.out',
         onComplete: () => onResolveRef.current(levelChange),
       })
+      // the label that came in pops away slowly. The card (and the label with
+      // it) is gone once it has flown off, so the pop plays on a copy left on
+      // the page where the label was.
+      const shown = badgesRef.current?.querySelector<HTMLElement>(
+        `[data-badge="${levelChange}"]`
+      )
+      if (shown && +getComputedStyle(shown).opacity > 0) {
+        const box = shown.getBoundingClientRect()
+        const copy = shown.cloneNode(true) as HTMLElement
+        gsap.killTweensOf(shown)
+        gsap.set(shown, { opacity: 0 })
+        Object.assign(copy.style, {
+          position: 'fixed',
+          left: `${box.left}px`,
+          top: `${box.top}px`,
+          bottom: 'auto',
+          margin: '0',
+          zIndex: '200',
+          pointerEvents: 'none',
+          fontSize: getComputedStyle(shown).fontSize,
+          fontWeight: getComputedStyle(shown).fontWeight,
+          whiteSpace: 'nowrap',
+          transform: 'none',
+        })
+        document.body.append(copy)
+        // Started outside this card's animation context (setTimeout): the card
+        // unmounts as soon as it has flown off, and its context would undo the
+        // pop halfway, leaving the copy stuck on screen. The extra timer removes
+        // the copy even if the pop is interrupted some other way.
+        setTimeout(() => {
+          gsap.set(copy, { transformOrigin: '50% 50%', opacity: 1 })
+          gsap
+            .timeline({ onComplete: () => copy.remove() })
+            // holds a moment, then shrinks away as it fades
+            .to(copy, {
+              scale: 0.4,
+              opacity: 0,
+              delay: BADGE_POP * 0.2,
+              duration: BADGE_POP * 0.8,
+              ease: 'power2.in',
+            })
+        })
+        setTimeout(() => copy.remove(), BADGE_POP * 1000 + 500)
+      }
     }
   )
 
@@ -234,5 +347,5 @@ export const useSwipeableCard = ({
     setIsFlipped(!isFlipped)
   })
 
-  return { containerRef, cardRef, tailRef, isFlipped, handleFlip }
+  return { containerRef, cardRef, tailRef, badgesRef, isFlipped, handleFlip }
 }
