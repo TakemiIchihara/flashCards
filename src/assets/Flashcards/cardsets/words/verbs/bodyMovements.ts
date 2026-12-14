@@ -20,11 +20,10 @@ export const bodyMovements: FlashcardsType<'verb'> = {
         examples: {
           DE: [
             {
-              exPhrase: 'Ich gehe jeden Tag zu Fuß zur Schule.',
+              exPhrase: 'Ich gehe jeden Tag zur Schule.',
               translation: 'I walk to school every day.',
               usedNewWords: [
                 { word: 'Ich', meaning: 'I' },
-                { word: 'zu Fuß', meaning: 'on foot' },
                 { word: 'jeden', meaning: 'every' },
                 { word: 'Tag', meaning: 'day' },
                 { word: 'zur', meaning: 'to the' },
@@ -86,10 +85,10 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           ],
           IT: [
             {
-              exPhrase: 'Cammino fino a scuola ogni giorno.',
+              exPhrase: 'Cammino a scuola ogni giorno.',
               translation: 'I walk to school every day.',
               usedNewWords: [
-                { word: 'fino a', meaning: 'as far as / to' },
+                { word: 'a', meaning: 'to' },
                 { word: 'scuola', meaning: 'school' },
                 { word: 'ogni', meaning: 'every' },
                 { word: 'giorno', meaning: 'day' },
@@ -112,11 +111,11 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           ],
           KR: [
             {
-              exPhrase: '저는 매일 학교에 걸어가요.',
-              romanized: 'jeoneun maeil hakgyoe georeogayo.',
+              exPhrase: '나는 매일 학교에 걸어갑니다.',
+              romanized: 'naneun maeil hakgyoe georeogamnida.',
               translation: 'I walk to school every day.',
               usedNewWords: [
-                { word: '저는', meaning: 'I' },
+                { word: '나는', meaning: 'I' },
                 { word: '매일', meaning: 'every day' },
                 { word: '학교에', meaning: 'to school' },
               ],
@@ -178,15 +177,15 @@ export const bodyMovements: FlashcardsType<'verb'> = {
       head: 'Run',
       tail: {
         translation: {
-          DE: 'laufen / rennen',
+          DE: 'laufen',
           CN: '跑',
           IT: 'correre',
-          KR: '뛰다 / 달리다',
+          KR: '뛰다',
           JP: '走る',
         },
         pronunciation: {
           CN: 'pǎo',
-          KR: 'ttwida / dallida',
+          KR: 'ttwida',
           JP: 'hashiru',
         },
         examples: {
@@ -328,12 +327,12 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: 'バスまで走らないと。',
-              romanized: 'Basu made hashiranaito.',
+              exPhrase: 'バスに向かって走らなければなりません。',
+              romanized: 'Basu ni mukatte hashiranakereba narimasen.',
               translation: 'We need to run to the bus.',
               usedNewWords: [
-                { word: 'まで', meaning: 'to / as far as' },
-                { word: 'ないと', meaning: 'have to (casual)' },
+                { word: '向かって', meaning: 'towards' },
+                { word: 'なければなりません', meaning: 'have to / must' },
               ],
             },
           ],
@@ -351,7 +350,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           CN: '跳',
           IT: 'saltare',
           KR: '뛰어오르다',
-          JP: '跳ぶ / 飛ぶ',
+          JP: '跳ぶ',
         },
         pronunciation: {
           CN: 'tiào',
@@ -485,8 +484,8 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           ],
           JP: [
             {
-              exPhrase: '猫がテーブルに飛び乗りました。',
-              romanized: 'Neko ga teeburu ni tobinorimashita.',
+              exPhrase: '猫はテーブルに飛び乗りました。',
+              romanized: 'Neko wa teeburu ni tobinorimashita.',
               translation: 'The cat jumped onto the table.',
               usedNewWords: [{ word: '猫', meaning: 'cat' }],
             },
@@ -520,7 +519,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
       head: 'Sit',
       tail: {
         translation: {
-          DE: 'sitzen / sich setzen',
+          DE: 'sitzen',
           CN: '坐',
           IT: 'sedersi',
           KR: '앉다',
@@ -722,12 +721,9 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           ],
           IT: [
             {
-              exPhrase: 'Sono stato in piedi tutto il giorno.',
-              translation: "I've been standing all day.",
-              usedNewWords: [
-                { word: 'Sono stato', meaning: 'I have been' },
-                { word: 'tutto il giorno', meaning: 'all day' },
-              ],
+              exPhrase: 'Alzati, per favore.',
+              translation: 'Please stand up.',
+              usedNewWords: [],
             },
             {
               exPhrase: 'Lui sta in piedi vicino alla porta.',
@@ -780,8 +776,8 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '近くに', meaning: 'near' }],
             },
             {
-              exPhrase: '彼らは列に並んで立っていました。',
-              romanized: 'Karera wa retsu ni narande tatteimashita.',
+              exPhrase: '彼らは列に並んで立ちました。',
+              romanized: 'Karera wa retsu ni narande tachimashita.',
               translation: 'They stood in line.',
               usedNewWords: [
                 { word: '彼ら', meaning: 'they' },
@@ -801,13 +797,13 @@ export const bodyMovements: FlashcardsType<'verb'> = {
       tail: {
         translation: {
           DE: 'sich bewegen',
-          CN: '动 / 移动',
+          CN: '移动',
           IT: 'muoversi',
           KR: '움직이다',
           JP: '動く',
         },
         pronunciation: {
-          CN: 'dòng / yídòng',
+          CN: 'yídòng',
           KR: 'umjikida',
           JP: 'ugoku',
         },
@@ -827,13 +823,12 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: 'Ich kann meinen Arm nicht bewegen.',
-              translation: "I can't move my arm.",
+              exPhrase: 'Wir ziehen in ein neues Haus.',
+              translation: 'We are moving to a new house.',
               usedNewWords: [
-                { word: 'kann', meaning: 'can' },
-                { word: 'meinen', meaning: 'my' },
-                { word: 'Arm', meaning: 'arm' },
-                { word: 'nicht', meaning: 'not' },
+                { word: 'ein', meaning: 'a' },
+                { word: 'neues', meaning: 'new' },
+                { word: 'Haus', meaning: 'house' },
               ],
             },
           ],
@@ -854,13 +849,14 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '我的胳膊动不了。',
-              romanized: 'Wǒ de gēbo dòng bù liǎo.',
-              translation: "I can't move my arm.",
+              exPhrase: '我们要搬到新房子。',
+              romanized: 'Wǒmen yào bān dào xīn fángzi.',
+              translation: 'We are moving to a new house.',
               usedNewWords: [
-                { word: '我的', meaning: 'my' },
-                { word: '胳膊', meaning: 'arm' },
-                { word: '不了', meaning: 'unable to' },
+                { word: '要', meaning: 'want to / will' },
+                { word: '到', meaning: 'to' },
+                { word: '新', meaning: 'new' },
+                { word: '房子', meaning: 'house' },
               ],
             },
           ],
@@ -879,11 +875,13 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: "L'auto", meaning: 'the car' }],
             },
             {
-              exPhrase: 'Non riesco a muovere il braccio.',
-              translation: "I can't move my arm.",
+              exPhrase: 'Ci trasferiamo in una nuova casa.',
+              translation: 'We are moving to a new house.',
               usedNewWords: [
-                { word: 'Non riesco a', meaning: "I can't / I'm unable to" },
-                { word: 'braccio', meaning: 'arm' },
+                { word: 'in', meaning: 'in' },
+                { word: 'una', meaning: 'a (feminine)' },
+                { word: 'nuova', meaning: 'new' },
+                { word: 'casa', meaning: 'house' },
               ],
             },
           ],
@@ -901,12 +899,12 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '차가', meaning: 'car' }],
             },
             {
-              exPhrase: '팔을 움직일 수 없어요.',
-              romanized: 'pareul umjigil su eopseoyo.',
-              translation: "I can't move my arm.",
+              exPhrase: '우리는 새 집으로 이사해요.',
+              romanized: 'urineun sae jibeuro isahaeyo.',
+              translation: 'We are moving to a new house.',
               usedNewWords: [
-                { word: '팔을', meaning: 'arm (object)' },
-                { word: '수 없어요', meaning: "can't" },
+                { word: '새', meaning: 'new' },
+                { word: '집으로', meaning: 'to the house' },
               ],
             },
           ],
@@ -924,10 +922,13 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '車', meaning: 'car' }],
             },
             {
-              exPhrase: '腕が動きません。',
-              romanized: 'Ude ga ugokimasen.',
-              translation: "I can't move my arm.",
-              usedNewWords: [{ word: '腕', meaning: 'arm' }],
+              exPhrase: '私たちは新しい家に引っ越します。',
+              romanized: 'Watashitachi wa atarashii ie ni hikkoshimasu.',
+              translation: 'We are moving to a new house.',
+              usedNewWords: [
+                { word: '新しい', meaning: 'new' },
+                { word: '家', meaning: 'house' },
+              ],
             },
           ],
         },
@@ -940,7 +941,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
       head: 'Stop',
       tail: {
         translation: {
-          DE: 'anhalten / aufhören',
+          DE: 'anhalten',
           CN: '停',
           IT: 'fermarsi',
           KR: '멈추다',
@@ -954,12 +955,12 @@ export const bodyMovements: FlashcardsType<'verb'> = {
         examples: {
           DE: [
             {
-              exPhrase: 'Halten Sie bitte hier an.',
-              translation: 'Please stop here.',
+              exPhrase: 'Bleib genau da stehen.',
+              translation: 'Stop right there.',
               usedNewWords: [
-                { word: 'Sie', meaning: 'you (formal)' },
-                { word: 'bitte', meaning: 'please' },
-                { word: 'hier', meaning: 'here' },
+                { word: 'Bleib', meaning: 'stay' },
+                { word: 'genau', meaning: 'exactly' },
+                { word: 'da', meaning: 'there' },
               ],
             },
             {
@@ -993,12 +994,13 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '我的手表停了。',
-              romanized: 'Wǒ de shǒubiǎo tíng le.',
-              translation: 'My watch stopped.',
+              exPhrase: '请不要再说话了。',
+              romanized: 'Qǐng bùyào zài shuōhuà le.',
+              translation: 'Please stop talking.',
               usedNewWords: [
-                { word: '我的', meaning: 'my' },
-                { word: '手表', meaning: 'watch' },
+                { word: '不要', meaning: "don't" },
+                { word: '再', meaning: 'again / anymore' },
+                { word: '说话', meaning: 'talk / speak' },
               ],
             },
           ],
@@ -1017,12 +1019,9 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: 'improvvisamente', meaning: 'suddenly' }],
             },
             {
-              exPhrase: 'Il mio orologio si è fermato.',
-              translation: 'My watch stopped.',
-              usedNewWords: [
-                { word: 'mio', meaning: 'my' },
-                { word: 'orologio', meaning: 'watch / clock' },
-              ],
+              exPhrase: 'Per favore, smetti di parlare.',
+              translation: 'Please stop talking.',
+              usedNewWords: [{ word: 'parlare', meaning: 'to talk' }],
             },
           ],
           KR: [
@@ -1039,10 +1038,13 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '갑자기', meaning: 'suddenly' }],
             },
             {
-              exPhrase: '시계가 멈췄어요.',
-              romanized: 'sigyega meomchwosseoyo.',
-              translation: 'My watch stopped.',
-              usedNewWords: [{ word: '시계가', meaning: 'watch / clock (subject)' }],
+              exPhrase: '그만 말하세요.',
+              romanized: 'geuman malhaseyo.',
+              translation: 'Please stop talking.',
+              usedNewWords: [
+                { word: '그만', meaning: 'stop / enough' },
+                { word: '말하세요', meaning: 'speak' },
+              ],
             },
           ],
           JP: [
@@ -1059,10 +1061,10 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '突然', meaning: 'suddenly' }],
             },
             {
-              exPhrase: '時計が止まりました。',
-              romanized: 'Tokei ga tomarimashita.',
-              translation: 'My watch stopped.',
-              usedNewWords: [{ word: '時計', meaning: 'watch / clock' }],
+              exPhrase: '話すのをやめてください。',
+              romanized: 'Hanasu no wo yamete kudasai.',
+              translation: 'Please stop talking.',
+              usedNewWords: [{ word: '話す', meaning: 'to talk / speak' }],
             },
           ],
         },
