@@ -103,6 +103,7 @@ export const FlashcardsRunner = (props: FlashcardsRunnerProps) => {
             isFront={isFront}
             returning={card.id === returningId}
             selectedLanguageCode={selectedLanguage}
+            masteryLang={lang}
             onResolve={isFront ? handleResolve : () => {}}
           />
         )

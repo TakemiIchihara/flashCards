@@ -11,6 +11,7 @@ const outline = (gradient: string) =>
   ({ '--outline': gradient }) as CSSProperties
 import type {
   LanguageCodesType,
+  LanguageOptionsType,
   CardOf,
   CardKinds,
 } from '../../assets/Flashcards/Flashcards.type'
@@ -22,6 +23,7 @@ import { TailLayoutChar } from './tailLayout/TailLayout.Char'
 import { prefetchSpeech, speakInOrder } from '@/utils/speak'
 import { exampleSpeech, firstFlipSpeech } from './firstFlipSpeech'
 import { getAutoRead, useAutoRead } from './autoRead'
+import { MasteryStars } from './MasteryStars'
 
 // discriminated union: a 'verb' card always comes with flashcardKind 'verb', and so on
 export type KindAndCard = {
@@ -33,6 +35,8 @@ export type FlashcardsLayoutProps = KindAndCard & {
   // just brought back by "See Previous Card": it glides back in from the left
   returning?: boolean
   selectedLanguageCode: LanguageCodesType[]
+  // the language the deck is studied in ('noun' for noun decks), for the stars
+  masteryLang: LanguageOptionsType
   onResolve: (change: MLChange) => void
 }
 
@@ -191,6 +195,7 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
             backgroundColor: isFront ? 'white' : 'whitesmoke',
           }}
         >
+          <MasteryStars lang={props.masteryLang} cardId={props.flashcard.id} />
           <h2 className="text-4xl font-normal text-amber-950">
             {props.flashcard.word}
           </h2>
@@ -204,6 +209,7 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
             transform: 'rotateY(180deg)',
           }}
         >
+          <MasteryStars lang={props.masteryLang} cardId={props.flashcard.id} />
           {renderTail()}
           {/* {card.translations.map((el) => (<h2 className="text-amber-950">{card.translations[el]}</h2>))} */}
         </div>
