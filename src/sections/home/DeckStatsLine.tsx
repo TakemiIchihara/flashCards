@@ -17,7 +17,7 @@ const whenIdle = (run: () => void) => {
   return () => clearTimeout(id)
 }
 
-// "4 due · 12 words · ✓ 3" in a home card's top-left corner: how many of its
+// "4 due / 12 words / ✓3", stacked in a home card's top-left corner: how many of its
 // cards are due for review, how many cards the deck has, and how many times it
 // has been finished. The counts need the deck's cards, so they're downloaded once
 // the page is idle (which also makes opening the deck instant).
@@ -51,20 +51,20 @@ export const DeckStatsLine = ({
   const due = ids?.filter((id) => isDue(stats, lang, id)).length ?? null
 
   return (
-    <span className="absolute top-2.5 left-3 text-sm font-medium tracking-normal text-white/85">
+    // stacked: due (or all caught up), word count, then times completed
+    <span className="absolute top-2.5 left-3 flex flex-col items-start text-sm/[1.3] font-medium tracking-normal text-white/85">
       {due !== null && (
         <span className={due > 0 ? 'font-bold text-white' : ''}>
           {due > 0 ? `${due} due` : 'All caught up'}
         </span>
       )}
-      {words !== null && ` · ${words} words`}
-      {words !== null && times > 0 && ' · '}
+      {words !== null && <span>{words} words</span>}
       {times > 0 && (
-        <>
-          <span aria-hidden>✓ </span>
+        <span>
+          <span aria-hidden>✓</span>
           {times}
           <span className="sr-only"> times completed</span>
-        </>
+        </span>
       )}
     </span>
   )

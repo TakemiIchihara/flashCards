@@ -91,7 +91,7 @@ const SectionNote = ({ children }: { children: ReactNode }) => (
 const linkClass = [
   // the name sits in the bottom-right corner, right-aligned
   'relative flex h-full w-full items-end justify-end rounded-2xl p-3',
-  'text-right text-3xl/[1.15] font-semibold tracking-wider',
+  'text-right text-3xl/[1.15] font-light tracking-wider',
   // frosted glass, kept clear so the blobs and grain show through
   'backdrop-blur-sm backdrop-saturate-150',
   'border border-neutral-200/30',
@@ -150,11 +150,11 @@ export const HomeLayout = ({
           }}
         >
           <DeckStatsLine path={to} lang={lang} load={load} />
-          <CardLabel text={label} />
+          <CardLabel text={label.toLowerCase()} />
           {isDone && (
             <>
               <span className="sr-only"> (done today)</span>
-              <span aria-hidden className="absolute top-2 right-3 text-base">
+              <span aria-hidden className="absolute top-2.5 right-3 text-base">
                 ✓
               </span>
             </>
