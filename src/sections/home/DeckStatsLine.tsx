@@ -2,8 +2,10 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import {
   getStats,
   getTimesCompleted,
+  isDue,
   subscribeStats,
 } from '@/sections/flashcards/deckStats'
+import type { LanguageOptionsType } from '@/assets/Flashcards/Flashcards.type'
 
 // When the browser is next idle (Safari has no requestIdleCallback)
 const whenIdle = (run: () => void) => {
@@ -15,22 +17,25 @@ const whenIdle = (run: () => void) => {
   return () => clearTimeout(id)
 }
 
-// "12 words · ✓ 3" in a home card's top-left corner: how many cards the deck has
-// and how many times it has been finished. The word count needs the deck's cards,
-// so they're downloaded once the page is idle (which also makes opening it instant).
+// "4 due · 12 words · ✓ 3" in a home card's top-left corner: how many of its
+// cards are due for review, how many cards the deck has, and how many times it
+// has been finished. The counts need the deck's cards, so they're downloaded once
+// the page is idle (which also makes opening the deck instant).
 export const DeckStatsLine = ({
   path,
+  lang,
   load,
 }: {
   path: string
-  load: () => Promise<{ cards: unknown[] }>
+  lang: LanguageOptionsType
+  load: () => Promise<{ cards: { id: string }[] }>
 }) => {
-  const [words, setWords] = useState<number | null>(null)
+  const [ids, setIds] = useState<string[] | null>(null)
   useEffect(() => {
     let live = true
     const cancel = whenIdle(() => {
       load().then(
-        (deck) => live && setWords(deck.cards.length),
+        (deck) => live && setIds(deck.cards.map((card) => card.id)),
         () => {} // offline: just no count
       )
     })
@@ -42,10 +47,17 @@ export const DeckStatsLine = ({
 
   const stats = useSyncExternalStore(subscribeStats, getStats)
   const times = getTimesCompleted(stats, path)
+  const words = ids?.length ?? null
+  const due = ids?.filter((id) => isDue(stats, lang, id)).length ?? null
 
   return (
     <span className="absolute top-2.5 left-3 text-sm font-medium tracking-normal text-white/85">
-      {words !== null && `${words} words`}
+      {due !== null && (
+        <span className={due > 0 ? 'font-bold text-white' : ''}>
+          {due > 0 ? `${due} due` : 'All caught up'}
+        </span>
+      )}
+      {words !== null && ` · ${words} words`}
       {words !== null && times > 0 && ' · '}
       {times > 0 && (
         <>

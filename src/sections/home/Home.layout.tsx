@@ -41,13 +41,13 @@ type CategoryLink = {
   label: string
   to: string
   // downloads the deck's cards
-  load: () => Promise<{ cards: unknown[] }>
+  load: () => Promise<{ cards: { id: string }[] }>
 }
 
 const buildLinks = <T extends string>(
   registry: Record<
     T,
-    { name: string; load: () => Promise<{ cards: unknown[] }> }
+    { name: string; load: () => Promise<{ cards: { id: string }[] }> }
   >,
   lang: LanguageOptionsType,
   kind: CardKinds
@@ -149,7 +149,7 @@ export const HomeLayout = ({
             openDeck({ card: event.currentTarget, load, path: to })
           }}
         >
-          <DeckStatsLine path={to} load={load} />
+          <DeckStatsLine path={to} lang={lang} load={load} />
           <CardLabel text={label} />
           {isDone && (
             <>

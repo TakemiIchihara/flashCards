@@ -1,14 +1,14 @@
-// Remembers which card each deck was on, so going back to a deck resumes there,
-// and which decks were finished today (the home screen's "Done" section).
-// Both only last for the current day: anything saved before 0:00 in the user's own
+// Remembers which decks were finished today (the home screen's "Done" section).
+// (Which cards to show is up to deckStats' review schedule; the per-deck card
+// spots kept here by earlier versions are no longer read.)
+// It only lasts for the current day: anything saved before 0:00 in the user's own
 // time zone is ignored, so every deck is back under "Haven't done" each morning.
 //
 // Nothing is kept on the device. The copy here lives in memory, so the cards read it
 // instantly; while someone is signed in, every change is also saved to their
 // Firestore document (a moment later, so swiping through ten cards makes one write,
 // not ten), and that is what a reload or another device picks up again.
-// Signed out, the resume spot only lasts until the page is reloaded, and finished
-// decks aren't tracked at all.
+// Signed out, finished decks aren't tracked at all.
 
 import { saveProgressToCloud } from '@/lib/userData'
 
@@ -30,7 +30,7 @@ try {
 }
 
 // Local date, not toISOString(), which is UTC and would reset at the wrong hour
-const today = () => {
+export const today = () => {
   const d = new Date()
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
@@ -165,17 +165,8 @@ export const disconnectProgressFromCloud = async ({ save = true } = {}) => {
 
 // ---- What the deck screen uses ----
 
-export const loadProgress = (deckKey: string): number => {
-  const index = readDecks()[deckKey]
-  return Number.isInteger(index) && index > 0 ? index : 0
-}
-
-export const saveProgress = (deckKey: string, index: number) => {
-  writeToday({ ...readToday(), decks: { ...readDecks(), [deckKey]: index } })
-}
-
-// Finishing a deck forgets its spot, so the next visit starts over. Signed in, it
-// also moves to the home screen's Done section until 0:00.
+// Signed in, a finished deck moves to the home screen's Done section until 0:00
+// (and any old saved spot for it is dropped).
 export const markDeckDone = (deckKey: string) => {
   const { decks, done } = readToday()
   delete decks[deckKey]

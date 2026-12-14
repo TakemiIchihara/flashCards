@@ -18,12 +18,19 @@ import type {
 import { TailLayoutPhrase } from './tailLayout/TailLayout.Phrase'
 import { TailLayoutWord } from './tailLayout/TailLayout.Word'
 import { TailLayoutNoun } from './tailLayout/TailLayout.Noun'
-import { Fragment, useEffect, useRef, type CSSProperties } from 'react'
+import {
+  Fragment,
+  useEffect,
+  useRef,
+  useSyncExternalStore,
+  type CSSProperties,
+} from 'react'
 import { TailLayoutChar } from './tailLayout/TailLayout.Char'
 import { prefetchSpeech, speakInOrder } from '@/utils/speak'
 import { exampleSpeech, firstFlipSpeech } from './firstFlipSpeech'
 import { getAutoRead, useAutoRead } from './autoRead'
 import { MasteryStars } from './MasteryStars'
+import { getStats, reviewedToday, subscribeStats } from './deckStats'
 
 // discriminated union: a 'verb' card always comes with flashcardKind 'verb', and so on
 export type KindAndCard = {
@@ -60,6 +67,15 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
     ...firstFlipSpeech(props, selectedLanguageCode),
     ...examples.slice(0, 1),
   ]
+  // already reviewed today (e.g. back via "See Previous Card"): swipes still move
+  // on, but its level waits for its next review
+  const stats = useSyncExternalStore(subscribeStats, getStats)
+  const levelLocked = reviewedToday(
+    stats,
+    props.masteryLang,
+    props.flashcard.id
+  )
+
   const speechRef = useRef(speech)
   speechRef.current = speech
   const examplesRef = useRef(examples)
@@ -163,7 +179,7 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
             'linear-gradient(90deg, #7dd3fc, cornflowerblue, #a78bfa)'
           )}
         >
-          Level Up ⤴︎
+          {levelLocked ? 'Reviewed Today ✓' : 'Level Up ⤴︎'}
         </span>
         <span
           data-badge="same"
@@ -177,7 +193,7 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
           className={BADGE_CLASS}
           style={outline('linear-gradient(90deg, #fde047, #fb923c, #f43f5e)')}
         >
-          Give it a Better Shot
+          {levelLocked ? 'Again Tomorrow' : 'Give it a Better Shot'}
         </span>
       </div>
 
@@ -209,7 +225,6 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
             transform: 'rotateY(180deg)',
           }}
         >
-          <MasteryStars lang={props.masteryLang} cardId={props.flashcard.id} />
           {renderTail()}
           {/* {card.translations.map((el) => (<h2 className="text-amber-950">{card.translations[el]}</h2>))} */}
         </div>
