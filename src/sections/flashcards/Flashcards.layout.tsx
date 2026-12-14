@@ -11,7 +11,7 @@ import { Fragment, useEffect, useRef } from 'react'
 import { TailLayoutChar } from './tailLayout/TailLayout.Char'
 import { prefetchSpeech, speakInOrder } from '@/utils/speak'
 import { exampleSpeech, firstFlipSpeech } from './firstFlipSpeech'
-import { getAutoRead } from './autoRead'
+import { getAutoRead, useAutoRead } from './autoRead'
 
 // discriminated union: a 'verb' card always comes with flashcardKind 'verb', and so on
 export type KindAndCard = {
@@ -29,12 +29,13 @@ export type FlashcardsLayoutProps = KindAndCard & {
 export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
   const { isFront, returning, selectedLanguageCode, onResolve, flashcardKind } =
     props
-  const { containerRef, cardRef, tailRef, handleFlip } = useSwipeableCard({
-    isFront,
-    returning,
-    onResolve,
-    flashcardKind,
-  })
+  const { containerRef, cardRef, tailRef, isFlipped, handleFlip } =
+    useSwipeableCard({
+      isFront,
+      returning,
+      onResolve,
+      flashcardKind,
+    })
 
   // With auto-read on (the switch above the card): the first flip reads the word
   // in each target language, then the example the back shows first; scrolling to
@@ -57,19 +58,20 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
   }, [isFront])
 
   // Fetch the audio while the card waits on top, so it plays as it flips
+  // (also when auto-read is switched back on)
+  const autoRead = useAutoRead()
   useEffect(() => {
-    if (isFront && getAutoRead()) speechRef.current.forEach(prefetchSpeech)
-  }, [isFront])
+    if (isFront && autoRead) speechRef.current.forEach(prefetchSpeech)
+  }, [isFront, autoRead])
 
   const handleClick = () => {
-    // The first flip on the top card always turns it to the tail
-    if (isFront && !hasSpoken.current) {
+    // Reads on the first flip to the tail with auto-read on. A flip made while
+    // it was off doesn't count, so switching it back on reads on the next flip.
+    if (isFront && !isFlipped && !hasSpoken.current && getAutoRead()) {
       hasSpoken.current = true
-      if (getAutoRead()) {
-        speakInOrder(speechRef.current)
-        // the other examples, ready for when they're scrolled to
-        examplesRef.current.slice(1).forEach(prefetchSpeech)
-      }
+      speakInOrder(speechRef.current)
+      // the other examples, ready for when they're scrolled to
+      examplesRef.current.slice(1).forEach(prefetchSpeech)
     }
     handleFlip()
   }
@@ -142,7 +144,7 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
       >
         {/* head */}
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center rounded-xl"
+          className="absolute inset-0 flex flex-col items-center justify-center rounded-xl px-6 text-center"
           style={{
             backfaceVisibility: 'hidden',
             backgroundColor: isFront ? 'white' : 'whitesmoke',
