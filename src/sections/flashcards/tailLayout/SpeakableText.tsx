@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 // Target-language text that reads itself aloud when tapped.
 // It's a button (so it works with the keyboard too) that looks like plain text:
@@ -10,18 +10,21 @@ export const SpeakableText = ({
   onSpeak,
   busy = false,
   className = '',
+  style,
   children,
 }: {
   text: string | undefined
   onSpeak: (text: string) => void
   busy?: boolean
   className?: string
+  style?: CSSProperties
   children?: ReactNode
 }) => (
   <button
     type="button"
     aria-disabled={busy || !text}
     className={`cursor-pointer [text-align:inherit] wrap-break-word ${className}`}
+    style={style}
     onClick={(event) => {
       event.stopPropagation() // don't flip the card
       if (!busy && text) onSpeak(text)

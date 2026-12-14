@@ -5,6 +5,7 @@ import type {
 import { speak } from '@/utils/speak'
 import { useState } from 'react'
 import { SpeakableText } from './SpeakableText'
+import { NEW_WORD_PILL_CLASS, newWordPillStyle } from './newWordPill'
 
 export const TailLayoutPhrase = ({
   content,
@@ -27,8 +28,8 @@ export const TailLayoutPhrase = ({
     <div
       className={`relative grid h-full w-full grid-rows-[auto_1fr] gap-2 px-5 py-4`}
     >
-      {/* box - the phrase, centred and wrapping to the card's width, with its
-          optional pronunciation and a speak button underneath */}
+      {/* box - the phrase (tap to hear it), centred and wrapping to the card's
+          width, with its optional pronunciation above */}
       <div
         className="row-start-1 flex min-w-0 flex-col items-center justify-center gap-1.5 text-center"
         data-container
@@ -50,23 +51,6 @@ export const TailLayoutPhrase = ({
             />
           </h2>
         </div>
-
-        <button
-          className="flex w-fit shrink-0 cursor-pointer flex-col items-center justify-center rounded-4xl border border-solid border-violet-400"
-          style={{
-            background: !isSpeaking ? 'aliceblue' : 'cornflowerblue',
-            color: !isSpeaking ? 'cornflowerblue' : 'aliceblue',
-          }}
-          disabled={isSpeaking}
-          onClick={(e) => {
-            e.stopPropagation()
-            const text = translation[lang]
-            if (text) say(text)
-          }}
-          data-flip
-        >
-          <span className="inline-block px-3 py-1 text-sm">pronounce 🗣️</span>
-        </button>
       </div>
 
       <div
@@ -79,15 +63,19 @@ export const TailLayoutPhrase = ({
             const meaning = word.meaning.find((m) => m.lang === lang)?.text
             if (!meaning) return null
             return (
-              <li key={word.word} className="text-sm/[110%]">
-                <span className="font-semibold tracking-wide">{word.word}</span>
-                :{' '}
+              <li
+                key={word.word}
+                className={`${NEW_WORD_PILL_CLASS} text-sm/[110%]`}
+                style={newWordPillStyle(lang)}
+              >
+                {/* target word first, then English, like the verb cards */}
                 <SpeakableText
                   text={meaning}
                   onSpeak={say}
                   busy={isSpeaking}
-                  className="tracking-tighter text-[cornflowerblue]"
-                />
+                  className="font-semibold tracking-wide text-[cornflowerblue]"
+                />{' '}
+                <span className="tracking-tighter">{word.word}</span>
               </li>
             )
           })}

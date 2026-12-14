@@ -7,6 +7,7 @@ import { speak } from '@/utils/speak'
 import { useState } from 'react'
 import { SpeakableText } from './SpeakableText'
 import { ExamplePages } from './ExamplePages'
+import { NEW_WORD_PILL_CLASS, newWordPillStyle } from './newWordPill'
 
 export const TailLayoutWord = ({
   content,
@@ -32,7 +33,7 @@ export const TailLayoutWord = ({
       ref={animationRef}
       className={`relative grid h-full w-full grid-rows-[auto_1fr] flex-col gap-2 px-5 py-4`}
     >
-      {/* box - the target words, optional pronunciation, and a speak button */}
+      {/* box - the target word (tap to hear it) and its optional pronunciation */}
       <div
         className="row-start-1 flex h-fit max-w-full min-w-0 items-center justify-center gap-1.5 self-center text-center"
         data-container
@@ -54,23 +55,6 @@ export const TailLayoutWord = ({
             />
           </h2>
         </div>
-
-        <button
-          className="mx-auto flex w-fit shrink-0 cursor-pointer flex-col items-center justify-center rounded-4xl border border-solid border-violet-400"
-          style={{
-            background: !isSpeaking ? 'aliceblue' : 'cornflowerblue',
-            color: !isSpeaking ? 'cornflowerblue' : 'aliceblue',
-          }}
-          disabled={isSpeaking}
-          onClick={(e) => {
-            e.stopPropagation()
-            const text = translation[lang]
-            if (text) say(text)
-          }}
-          data-flip
-        >
-          <span className="inline-block px-3 py-1 text-sm">pronounce 🗣️</span>
-        </button>
       </div>
 
       <ExamplePages
@@ -88,16 +72,20 @@ export const TailLayoutWord = ({
               </div>
 
               <p className="mt-1 pl-0.5 text-base/[110%]">- {ex.translation}</p>
-              <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 pl-2">
+              <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1.5">
                 {ex.usedNewWords.map((word) => (
-                  <li key={word.word} className="text-sm/[110%]">
+                  <li
+                    key={word.word}
+                    className={`${NEW_WORD_PILL_CLASS} text-sm/[110%]`}
+                    style={newWordPillStyle(lang)}
+                  >
                     <SpeakableText
                       text={word.word}
                       onSpeak={say}
                       busy={isSpeaking}
                       className="font-semibold tracking-wide text-[cornflowerblue]"
-                    />
-                    : <span className="tracking-tighter">{word.meaning}</span>
+                    />{' '}
+                    <span className="tracking-tighter">{word.meaning}</span>
                   </li>
                 ))}
               </ul>

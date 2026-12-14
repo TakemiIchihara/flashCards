@@ -1,5 +1,9 @@
 import { gsap, Flip } from '@/lib/gsap'
 
+// The word starts big in the middle of the card, then moves into place
+const START_FONT_SIZE = 48 // px
+const START_SIDE_MARGIN = 20 // px kept clear on each side at the start
+
 export const createTailAnimationWord = (component: HTMLDivElement) => {
   if (!component) return
 
@@ -10,7 +14,14 @@ export const createTailAnimationWord = (component: HTMLDivElement) => {
   // start state
   gsap.set([box, secondary], { autoAlpha: 0 })
   gsap.set(box, { flexDirection: 'column' })
-  gsap.set(title, { fontSize: '3rem' })
+  // The word stays on one line for the whole animation: letting it wrap while
+  // its size and box change made it re-wrap mid-move (and run into the button).
+  // A word too wide for the card at the starting size starts smaller instead.
+  gsap.set(title, { fontSize: START_FONT_SIZE, whiteSpace: 'nowrap' })
+  const room = component.clientWidth - START_SIDE_MARGIN * 2
+  const wordWidth = Math.max(title.scrollWidth, title.offsetWidth)
+  if (wordWidth > room)
+    gsap.set(title, { fontSize: (START_FONT_SIZE * room) / wordWidth })
 
   const x = component.clientWidth / 2 - (box.offsetLeft + box.offsetWidth / 2)
   const y = component.clientHeight / 2 - (box.offsetTop + box.offsetHeight / 2)
@@ -23,8 +34,10 @@ export const createTailAnimationWord = (component: HTMLDivElement) => {
     const targets = [box, ...box.querySelectorAll<HTMLElement>('[data-flip]')]
     const state = Flip.getState(targets, { props: 'fontSize' })
 
+    // the end state is measured with normal wrapping, so a word that really
+    // needs two lines still gets them once it has landed
     gsap.set(box, { clearProps: 'transform,flexDirection' })
-    gsap.set(title, { clearProps: 'fontSize' })
+    gsap.set(title, { clearProps: 'fontSize,whiteSpace' })
 
     Flip.from(state, {
       duration: 1.4,
@@ -34,10 +47,13 @@ export const createTailAnimationWord = (component: HTMLDivElement) => {
       nested: true,
       scale: false,
       onComplete: () => {
+        gsap.set(title, { clearProps: 'whiteSpace' })
         // gsap.set(box, { clearProps: 'position,top,left' })
         gsap.to(secondary, { autoAlpha: 1, duration: 0.6 })
       },
     })
+    // ...but while moving, it stays on one line
+    gsap.set(title, { whiteSpace: 'nowrap' })
   }, '+=0.6')
 
   return tl
