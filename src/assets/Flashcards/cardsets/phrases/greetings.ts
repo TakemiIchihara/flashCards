@@ -33,12 +33,12 @@ export const greetings: FlashcardsType<'phrase'> = {
           DE: 'Guten Morgen',
           CN: '早上好',
           IT: 'Buongiorno',
-          KR: '좋은 아침이에요',
+          KR: '안녕히 주무셨어요?',
           JP: 'おはようございます',
         },
         pronunciation: {
           CN: 'zǎoshang hǎo',
-          KR: 'joeun achimieyo',
+          KR: 'annyeonghi jumusyeosseoyo',
           JP: 'ohayō gozaimasu',
         },
         usedNewWords: [
@@ -47,7 +47,6 @@ export const greetings: FlashcardsType<'phrase'> = {
             meaning: [
               { lang: 'DE', text: 'Morgen' },
               { lang: 'CN', text: '早上', pronunciation: 'zǎoshang' },
-              { lang: 'KR', text: '아침', pronunciation: 'achim' },
             ],
           },
         ],
@@ -62,12 +61,12 @@ export const greetings: FlashcardsType<'phrase'> = {
           DE: 'Guten Abend',
           CN: '晚上好',
           IT: 'Buonasera',
-          KR: '좋은 저녁이에요',
+          KR: '안녕하세요',
           JP: 'こんばんは',
         },
         pronunciation: {
           CN: 'wǎnshang hǎo',
-          KR: 'joeun jeonyeogieyo',
+          KR: 'annyeonghaseyo',
           JP: 'konbanwa',
         },
         usedNewWords: [
@@ -77,7 +76,6 @@ export const greetings: FlashcardsType<'phrase'> = {
               { lang: 'DE', text: 'Abend' },
               { lang: 'CN', text: '晚上', pronunciation: 'wǎnshang' },
               { lang: 'IT', text: 'sera' },
-              { lang: 'KR', text: '저녁', pronunciation: 'jeonyeok' },
               { lang: 'JP', text: '晩', pronunciation: 'ban' },
             ],
           },
@@ -170,13 +168,13 @@ export const greetings: FlashcardsType<'phrase'> = {
       tail: {
         translation: {
           DE: 'Wie geht es Ihnen?',
-          CN: '您好吗?',
+          CN: '最近好吗?',
           IT: 'Come sta?',
           KR: '잘 지내세요?',
           JP: 'お元気ですか?',
         },
         pronunciation: {
-          CN: 'nín hǎo ma',
+          CN: 'zuìjìn hǎo ma',
           KR: 'jal jinaeseyo',
           JP: 'ogenki desu ka',
         },

@@ -124,11 +124,11 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '그는 술을 안 마셔요.',
-              romanized: 'geuneun sureul an masyeoyo.',
-              translation: "He doesn't drink alcohol.",
+              exPhrase: '민수 씨는 술을 안 마셔요.',
+              romanized: 'minsu ssineun sureul an masyeoyo.',
+              translation: "Minsu doesn't drink alcohol.",
               usedNewWords: [
-                { word: '그는', meaning: 'he' },
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '술을', meaning: 'alcohol (object)' },
                 { word: '안', meaning: 'not' },
               ],
@@ -136,8 +136,8 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
           ],
           JP: [
             {
-              exPhrase: '私は毎朝コーヒーを飲みます。',
-              romanized: 'Watashi wa maiasa koohii wo nomimasu.',
+              exPhrase: '毎朝コーヒーを飲みます。',
+              romanized: 'Maiasa koohii wo nomimasu.',
               translation: 'I drink coffee every morning.',
               usedNewWords: [
                 { word: '毎朝', meaning: 'every morning' },
@@ -154,11 +154,11 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '彼はお酒を飲みません。',
-              romanized: 'Kare wa osake wo nomimasen.',
-              translation: "He doesn't drink alcohol.",
+              exPhrase: '健太さんはお酒を飲みません。',
+              romanized: 'Kenta-san wa osake wo nomimasen.',
+              translation: "Kenta doesn't drink alcohol.",
               usedNewWords: [
-                { word: '彼', meaning: 'he' },
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: 'お酒', meaning: 'alcohol' },
               ],
             },
@@ -279,8 +279,8 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
           ],
           JP: [
             {
-              exPhrase: '私は毎晩料理します。',
-              romanized: 'Watashi wa maiban ryouri shimasu.',
+              exPhrase: '毎晩料理します。',
+              romanized: 'Maiban ryouri shimasu.',
               translation: 'I cook every evening.',
               usedNewWords: [{ word: '毎晩', meaning: 'every evening' }],
             },
@@ -564,10 +564,11 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '부엌을', meaning: 'kitchen (object)' }],
             },
             {
-              exPhrase: '그는 벌써 욕실을 청소했어요.',
-              romanized: 'geuneun beolsseo yoksireul cheongsohaesseoyo.',
-              translation: 'He has already cleaned the bathroom.',
+              exPhrase: '민수 씨는 벌써 욕실을 청소했어요.',
+              romanized: 'minsu ssineun beolsseo yoksireul cheongsohaesseoyo.',
+              translation: 'Minsu has already cleaned the bathroom.',
               usedNewWords: [
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '벌써', meaning: 'already' },
                 { word: '욕실을', meaning: 'bathroom (object)' },
               ],
@@ -590,10 +591,11 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '台所', meaning: 'kitchen' }],
             },
             {
-              exPhrase: '彼はもうお風呂を掃除しました。',
-              romanized: 'Kare wa mou ofuro wo souji shimashita.',
-              translation: 'He has already cleaned the bathroom.',
+              exPhrase: '健太さんはもうお風呂を掃除しました。',
+              romanized: 'Kenta-san wa mou ofuro wo souji shimashita.',
+              translation: 'Kenta has already cleaned the bathroom.',
               usedNewWords: [
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: 'もう', meaning: 'already' },
                 { word: 'お風呂', meaning: 'bath' },
               ],
@@ -712,10 +714,11 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '그녀는 하얀 셔츠를 입고 있어요.',
-              romanized: 'geunyeoneun hayan syeocheureul ipgo isseoyo.',
-              translation: 'She is wearing a white shirt.',
+              exPhrase: '지은 씨는 하얀 셔츠를 입고 있어요.',
+              romanized: 'jieun ssineun hayan syeocheureul ipgo isseoyo.',
+              translation: 'Jieun is wearing a white shirt.',
               usedNewWords: [
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '하얀', meaning: 'white' },
                 { word: '셔츠를', meaning: 'shirt (object)' },
               ],
@@ -738,10 +741,11 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '明日', meaning: 'tomorrow' }],
             },
             {
-              exPhrase: '彼女は白いシャツを着ています。',
-              romanized: 'Kanojo wa shiroi shatsu wo kiteimasu.',
-              translation: 'She is wearing a white shirt.',
+              exPhrase: '由美さんは白いシャツを着ています。',
+              romanized: 'Yumi-san wa shiroi shatsu wo kiteimasu.',
+              translation: 'Yumi is wearing a white shirt.',
               usedNewWords: [
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '白い', meaning: 'white' },
                 { word: 'シャツ', meaning: 'shirt' },
               ],

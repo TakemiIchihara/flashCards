@@ -107,10 +107,11 @@ export const communication: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '그가 제 이름을 물어봤어요.',
-              romanized: 'geuga je ireumeul mureobwasseoyo.',
-              translation: 'He asked me my name.',
+              exPhrase: '민수 씨가 제 이름을 물어봤어요.',
+              romanized: 'minsu ssiga je ireumeul mureobwasseoyo.',
+              translation: 'Minsu asked me my name.',
               usedNewWords: [
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '제', meaning: 'my' },
                 { word: '이름을', meaning: 'name (object)' },
               ],
@@ -133,10 +134,13 @@ export const communication: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '先生', meaning: 'teacher' }],
             },
             {
-              exPhrase: '彼は私の名前を聞きました。',
-              romanized: 'Kare wa watashi no namae wo kikimashita.',
-              translation: 'He asked me my name.',
-              usedNewWords: [{ word: '名前', meaning: 'name' }],
+              exPhrase: '健太さんは私の名前を聞きました。',
+              romanized: 'Kenta-san wa watashi no namae wo kikimashita.',
+              translation: 'Kenta asked me my name.',
+              usedNewWords: [
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
+                { word: '名前', meaning: 'name' },
+              ],
             },
           ],
         },
@@ -231,10 +235,13 @@ export const communication: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '질문', meaning: 'question' }],
             },
             {
-              exPhrase: '그는 바로 대답했어요.',
-              romanized: 'geuneun baro daedapaesseoyo.',
-              translation: 'He answered right away.',
-              usedNewWords: [{ word: '바로', meaning: 'right away' }],
+              exPhrase: '민수 씨는 바로 대답했어요.',
+              romanized: 'minsu ssineun baro daedapaesseoyo.',
+              translation: 'Minsu answered right away.',
+              usedNewWords: [
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
+                { word: '바로', meaning: 'right away' },
+              ],
             },
             {
               exPhrase: '어떻게 대답해야 할지 모르겠어요.',
@@ -254,10 +261,13 @@ export const communication: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '質問', meaning: 'question' }],
             },
             {
-              exPhrase: '彼はすぐに答えました。',
-              romanized: 'Kare wa sugu ni kotaemashita.',
-              translation: 'He answered right away.',
-              usedNewWords: [{ word: 'すぐに', meaning: 'right away' }],
+              exPhrase: '健太さんはすぐに答えました。',
+              romanized: 'Kenta-san wa sugu ni kotaemashita.',
+              translation: 'Kenta answered right away.',
+              usedNewWords: [
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
+                { word: 'すぐに', meaning: 'right away' },
+              ],
             },
             {
               exPhrase: '何と答えればいいかわかりません。',
@@ -723,10 +733,11 @@ export const communication: FlashcardsType<'verb'> = {
           ],
           KR: [
             {
-              exPhrase: '그녀는 학교에서 영어를 가르쳐요.',
-              romanized: 'geunyeoneun hakgyoeseo yeongeoreul gareuchyeoyo.',
-              translation: 'She teaches English at a school.',
+              exPhrase: '지은 씨는 학교에서 영어를 가르쳐요.',
+              romanized: 'jieun ssineun hakgyoeseo yeongeoreul gareuchyeoyo.',
+              translation: 'Jieun teaches English at a school.',
               usedNewWords: [
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '학교에서', meaning: 'at school' },
                 { word: '영어를', meaning: 'English (object)' },
               ],
@@ -749,10 +760,11 @@ export const communication: FlashcardsType<'verb'> = {
           ],
           JP: [
             {
-              exPhrase: '彼女は学校で英語を教えています。',
-              romanized: 'Kanojo wa gakkou de eigo wo oshieteimasu.',
-              translation: 'She teaches English at a school.',
+              exPhrase: '由美さんは学校で英語を教えています。',
+              romanized: 'Yumi-san wa gakkou de eigo wo oshieteimasu.',
+              translation: 'Yumi teaches English at a school.',
               usedNewWords: [
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '学校', meaning: 'school' },
                 { word: '英語', meaning: 'English' },
               ],

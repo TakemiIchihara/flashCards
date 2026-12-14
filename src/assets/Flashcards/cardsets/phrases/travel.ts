@@ -164,13 +164,13 @@ export const travel: FlashcardsType<'phrase'> = {
       tail: {
         translation: {
           DE: 'Einen Tisch für zwei, bitte',
-          CN: '请给我们一张两人桌',
+          CN: '两位',
           IT: 'Un tavolo per due, per favore',
           KR: '두 명이에요',
           JP: '二人です',
         },
         pronunciation: {
-          CN: 'qǐng gěi wǒmen yì zhāng liǎng rén zhuō',
+          CN: 'liǎng wèi',
           KR: 'du myeong ieyo',
           JP: 'futari desu',
         },
@@ -179,7 +179,6 @@ export const travel: FlashcardsType<'phrase'> = {
             word: 'table',
             meaning: [
               { lang: 'DE', text: 'Tisch' },
-              { lang: 'CN', text: '桌', pronunciation: 'zhuō' },
               { lang: 'IT', text: 'tavolo' },
             ],
           },

@@ -72,13 +72,13 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '我们现在回家吧。',
-              romanized: 'Wǒmen xiànzài huí jiā ba.',
-              translation: "Let's go home now.",
+              exPhrase: '我们现在去公园吧。',
+              romanized: 'Wǒmen xiànzài qù gōngyuán ba.',
+              translation: "Let's go to the park now.",
               usedNewWords: [
                 { word: '我们', meaning: 'we' },
                 { word: '现在', meaning: 'now' },
-                { word: '回家', meaning: 'go home' },
+                { word: '公园', meaning: 'park' },
                 { word: '吧', meaning: '(suggestion particle)' },
               ],
             },
@@ -126,11 +126,11 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '그녀는 아침에 회사에 가요.',
-              romanized: 'geunyeoneun achime hoesae gayo.',
-              translation: 'She goes to work in the morning.',
+              exPhrase: '지은 씨는 아침에 회사에 가요.',
+              romanized: 'jieun ssineun achime hoesae gayo.',
+              translation: 'Jieun goes to work in the morning.',
               usedNewWords: [
-                { word: '그녀는', meaning: 'she' },
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '아침에', meaning: 'in the morning' },
                 { word: '회사에', meaning: 'to work / company' },
               ],
@@ -147,33 +147,32 @@ export const humanAction: FlashcardsType<'verb'> = {
           ],
           JP: [
             {
-              exPhrase: '私は毎日学校に行きます。',
-              romanized: 'Watashi wa mainichi gakkou ni ikimasu.',
+              exPhrase: '毎日学校に行きます。',
+              romanized: 'Mainichi gakkou ni ikimasu.',
               translation: 'I go to school every day.',
               usedNewWords: [
-                { word: '私', meaning: 'I' },
                 { word: '毎日', meaning: 'every day' },
                 { word: '学校', meaning: 'school' },
                 { word: 'に', meaning: 'to (particle)' },
               ],
             },
             {
-              exPhrase: '彼女は朝、会社に行きます。',
-              romanized: 'Kanojo wa asa, kaisha ni ikimasu.',
-              translation: 'She goes to work in the morning.',
+              exPhrase: '由美さんは朝、会社に行きます。',
+              romanized: 'Yumi-san wa asa, kaisha ni ikimasu.',
+              translation: 'Yumi goes to work in the morning.',
               usedNewWords: [
-                { word: '彼女', meaning: 'she' },
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '朝', meaning: 'morning' },
                 { word: '会社', meaning: 'work / company' },
               ],
             },
             {
-              exPhrase: 'もう家に帰りましょう。',
-              romanized: 'Mou ie ni kaerimashou.',
-              translation: "Let's go home now.",
+              exPhrase: '今から公園に行きましょう。',
+              romanized: 'Ima kara kouen ni ikimashou.',
+              translation: "Let's go to the park now.",
               usedNewWords: [
-                { word: 'もう', meaning: 'now / already' },
-                { word: '家', meaning: 'home' },
+                { word: '今から', meaning: 'from now' },
+                { word: '公園', meaning: 'park' },
               ],
             },
           ],
@@ -308,8 +307,8 @@ export const humanAction: FlashcardsType<'verb'> = {
           ],
           JP: [
             {
-              exPhrase: '私は毎晩八時間寝ます。',
-              romanized: 'Watashi wa maiban hachijikan nemasu.',
+              exPhrase: '毎晩八時間寝ます。',
+              romanized: 'Maiban hachijikan nemasu.',
               translation: 'I sleep for eight hours every night.',
               usedNewWords: [
                 { word: '毎晩', meaning: 'every night' },
@@ -346,14 +345,14 @@ export const humanAction: FlashcardsType<'verb'> = {
       tail: {
         translation: {
           DE: 'bleiben',
-          CN: '留',
+          CN: '待',
           IT: 'rimanere',
-          KR: '머물다',
+          KR: '있다',
           JP: 'いる',
         },
         pronunciation: {
-          CN: 'liú',
-          KR: 'meomulda',
+          CN: 'dāi',
+          KR: 'itda',
           JP: 'iru',
         },
         examples: {
@@ -388,8 +387,8 @@ export const humanAction: FlashcardsType<'verb'> = {
           ],
           CN: [
             {
-              exPhrase: '请留在这里陪我。',
-              romanized: 'Qǐng liú zài zhèlǐ péi wǒ.',
+              exPhrase: '请待在这里陪我。',
+              romanized: 'Qǐng dāi zài zhèlǐ péi wǒ.',
               translation: 'Please stay here with me.',
               usedNewWords: [
                 { word: '请', meaning: 'please' },
@@ -398,30 +397,29 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '我们整天都留在家里。',
-              romanized: 'Wǒmen zhěngtiān dōu liú zài jiālǐ.',
+              exPhrase: '我们一整天都待在家里。',
+              romanized: 'Wǒmen yì zhěngtiān dōu dāi zài jiālǐ.',
               translation: 'We stayed at home all day.',
               usedNewWords: [
-                { word: '整天', meaning: 'all day' },
+                { word: '一整天', meaning: 'all day' },
                 { word: '都', meaning: 'all / both (emphasis)' },
                 { word: '家里', meaning: 'at home' },
               ],
             },
             {
-              exPhrase: '她想再留久一点。',
-              romanized: 'Tā xiǎng zài liú jiǔ yīdiǎn.',
+              exPhrase: '她想再待一会儿。',
+              romanized: 'Tā xiǎng zài dāi yíhuìr.',
               translation: 'She wants to stay a little longer.',
               usedNewWords: [
                 { word: '想', meaning: 'want' },
                 { word: '再', meaning: 'more / again' },
-                { word: '久', meaning: 'a long time' },
-                { word: '一点', meaning: 'a little' },
+                { word: '一会儿', meaning: 'a little while' },
               ],
             },
           ],
           IT: [
             {
-              exPhrase: 'Per favore, resta qui con me.',
+              exPhrase: 'Per favore, rimani qui con me.',
               translation: 'Please stay here with me.',
               usedNewWords: [
                 { word: 'Per favore', meaning: 'please' },
@@ -469,10 +467,11 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '그녀는 조금 더 머물고 싶어해요.',
-              romanized: 'geunyeoneun jogeum deo meomulgo sipeohaeyo.',
-              translation: 'She wants to stay a little longer.',
+              exPhrase: '지은 씨는 조금 더 있고 싶어해요.',
+              romanized: 'jieun ssineun jogeum deo itgo sipeohaeyo.',
+              translation: 'Jieun wants to stay a little longer.',
               usedNewWords: [
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '조금 더', meaning: 'a little more' },
                 { word: '싶어해요', meaning: 'wants to' },
               ],
@@ -499,10 +498,13 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '彼女はもう少しいたいと思っています。',
-              romanized: 'Kanojo wa mou sukoshi itai to omotteimasu.',
-              translation: 'She wants to stay a little longer.',
-              usedNewWords: [{ word: 'もう少し', meaning: 'a little more' }],
+              exPhrase: '由美さんはもう少しいたいと思っています。',
+              romanized: 'Yumi-san wa mou sukoshi itai to omotteimasu.',
+              translation: 'Yumi wants to stay a little longer.',
+              usedNewWords: [
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
+                { word: 'もう少し', meaning: 'a little more' },
+              ],
             },
           ],
         },
@@ -625,11 +627,11 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '그는 매일 친구와 이야기해요.',
-              romanized: 'geuneun maeil chinguwa iyagihaeyo.',
-              translation: 'He talks to his friend every day.',
+              exPhrase: '민수 씨는 매일 친구와 이야기해요.',
+              romanized: 'minsu ssineun maeil chinguwa iyagihaeyo.',
+              translation: 'Minsu talks to his friend every day.',
               usedNewWords: [
-                { word: '그는', meaning: 'he' },
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '친구와', meaning: 'with (his) friend' },
               ],
             },
@@ -654,11 +656,11 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '彼は毎日友達と話します。',
-              romanized: 'Kare wa mainichi tomodachi to hanashimasu.',
-              translation: 'He talks to his friend every day.',
+              exPhrase: '健太さんは毎日友達と話します。',
+              romanized: 'Kenta-san wa mainichi tomodachi to hanashimasu.',
+              translation: 'Kenta talks to his friend every day.',
               usedNewWords: [
-                { word: '彼', meaning: 'he' },
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '友達', meaning: 'friend' },
                 { word: 'と', meaning: 'with (particle)' },
               ],
@@ -701,9 +703,12 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: 'Sie sagte allen Hallo.',
-              translation: 'She said hello to everyone.',
-              usedNewWords: [{ word: 'allen', meaning: 'to everyone / all' }],
+              exPhrase: 'Sie hat gesagt, dass sie müde ist.',
+              translation: 'She said she was tired.',
+              usedNewWords: [
+                { word: 'dass', meaning: 'that' },
+                { word: 'müde', meaning: 'tired' },
+              ],
             },
             {
               exPhrase: 'Ich habe etwas zu sagen.',
@@ -727,13 +732,12 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '她向大家问好。',
-              romanized: 'Tā xiàng dàjiā wèn hǎo.',
-              translation: 'She said hello to everyone.',
+              exPhrase: '她说她很累。',
+              romanized: 'Tā shuō tā hěn lèi.',
+              translation: 'She said she was tired.',
               usedNewWords: [
-                { word: '向', meaning: 'to / towards' },
-                { word: '大家', meaning: 'everyone' },
-                { word: '问好', meaning: 'greet / say hello' },
+                { word: '她', meaning: 'she' },
+                { word: '累', meaning: 'tired' },
               ],
             },
             {
@@ -756,12 +760,12 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: 'Lei ha salutato tutti.',
-              translation: 'She said hello to everyone.',
+              exPhrase: 'Ha detto che era stanca.',
+              translation: 'She said she was tired.',
               usedNewWords: [
-                { word: 'ha', meaning: 'has (auxiliary)' },
-                { word: 'salutato', meaning: 'greeted' },
-                { word: 'tutti', meaning: 'everyone' },
+                { word: 'Ha', meaning: 'has (auxiliary)' },
+                { word: 'che', meaning: 'that' },
+                { word: 'stanca', meaning: 'tired (fem.)' },
               ],
             },
             {
@@ -782,12 +786,13 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '뭐라고', meaning: 'what' }],
             },
             {
-              exPhrase: '그녀는 모두에게 인사했어요.',
-              romanized: 'geunyeoneun moduege insahaesseoyo.',
-              translation: 'She said hello to everyone.',
+              exPhrase: '지은 씨는 피곤하다고 말했어요.',
+              romanized: 'jieun ssineun pigonhadago malhaesseoyo.',
+              translation: 'Jieun said she was tired.',
               usedNewWords: [
-                { word: '모두에게', meaning: 'to everyone' },
-                { word: '인사했어요', meaning: 'greeted (said hello)' },
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
+                { word: '피곤하다', meaning: 'to be tired' },
+                { word: '-다고', meaning: 'that (quoting)' },
               ],
             },
             {
@@ -808,10 +813,14 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '何', meaning: 'what' }],
             },
             {
-              exPhrase: '彼女はみんなに挨拶しました。',
-              romanized: 'Kanojo wa minna ni aisatsu shimashita.',
-              translation: 'She said hello to everyone.',
-              usedNewWords: [{ word: 'みんな', meaning: 'everyone' }],
+              exPhrase: '由美さんは疲れたと言いました。',
+              romanized: 'Yumi-san wa tsukareta to iimashita.',
+              translation: 'Yumi said she was tired.',
+              usedNewWords: [
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
+                { word: '疲れた', meaning: 'tired' },
+                { word: 'と', meaning: 'that (quoting)' },
+              ],
             },
             {
               exPhrase: '言いたいことがあります。',
@@ -835,15 +844,15 @@ export const humanAction: FlashcardsType<'verb'> = {
       tail: {
         translation: {
           DE: 'denken',
-          CN: '觉得',
+          CN: '觉得 / 想',
           IT: 'pensare',
           KR: '생각하다',
-          JP: '思う',
+          JP: '思う / 考える',
         },
         pronunciation: {
-          CN: 'juéde',
+          CN: 'juéde / xiǎng',
           KR: 'saenggakhada',
-          JP: 'omou',
+          JP: 'omou / kangaeru',
         },
         examples: {
           DE: [
@@ -933,22 +942,25 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '무슨 생각을 해요?',
-              romanized: 'museun saenggageul haeyo?',
+              exPhrase: '어떻게 생각해요?',
+              romanized: 'eotteoke saenggakhaeyo?',
               translation: 'What do you think?',
-              usedNewWords: [{ word: '무슨', meaning: 'what (kind of)' }],
+              usedNewWords: [{ word: '어떻게', meaning: 'how' }],
             },
             {
-              exPhrase: '그는 질문에 대해 생각하고 있어요.',
-              romanized: 'geuneun jilmune daehae saenggakhago isseoyo.',
-              translation: 'He is thinking about the question.',
-              usedNewWords: [{ word: '질문', meaning: 'question' }],
+              exPhrase: '민수 씨는 질문에 대해 생각하고 있어요.',
+              romanized: 'minsu ssineun jilmune daehae saenggakhago isseoyo.',
+              translation: 'Minsu is thinking about the question.',
+              usedNewWords: [
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
+                { word: '질문', meaning: 'question' },
+              ],
             },
           ],
           JP: [
             {
-              exPhrase: '私はこれが良い考えだと思います。',
-              romanized: 'Watashi wa kore ga yoi kangae da to omoimasu.',
+              exPhrase: 'これが良い考えだと思います。',
+              romanized: 'Kore ga yoi kangae da to omoimasu.',
               translation: 'I think this is a good idea.',
               usedNewWords: [
                 { word: 'これ', meaning: 'this' },
@@ -958,16 +970,17 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '何を思いますか？',
-              romanized: 'Nani wo omoimasu ka?',
+              exPhrase: 'どう思いますか？',
+              romanized: 'Dou omoimasu ka?',
               translation: 'What do you think?',
-              usedNewWords: [{ word: 'を', meaning: '(object marker)' }],
+              usedNewWords: [{ word: 'どう', meaning: 'how' }],
             },
             {
-              exPhrase: '彼はその質問について考えています。',
-              romanized: 'Kare wa sono shitsumon ni tsuite kangaeteimasu.',
-              translation: 'He is thinking about the question.',
+              exPhrase: '健太さんはその質問について考えています。',
+              romanized: 'Kenta-san wa sono shitsumon ni tsuite kangaeteimasu.',
+              translation: 'Kenta is thinking about the question.',
               usedNewWords: [
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: 'その', meaning: 'that / the' },
                 { word: '質問', meaning: 'question' },
               ],
@@ -1047,9 +1060,13 @@ export const humanAction: FlashcardsType<'verb'> = {
           ],
           IT: [
             {
-              exPhrase: 'Lei ha lasciato casa presto stamattina.',
-              translation: 'She left home early this morning.',
-              usedNewWords: [{ word: 'stamattina', meaning: 'this morning' }],
+              exPhrase: "Ha lasciato l'ufficio presto oggi.",
+              translation: 'She left the office early today.',
+              usedNewWords: [
+                { word: 'ufficio', meaning: 'office' },
+                { word: 'presto', meaning: 'early' },
+                { word: 'oggi', meaning: 'today' },
+              ],
             },
             {
               exPhrase: 'Non lasciarmi.',
@@ -1067,12 +1084,14 @@ export const humanAction: FlashcardsType<'verb'> = {
           ],
           KR: [
             {
-              exPhrase: '그녀는 오늘 아침 일찍 집을 떠났어요.',
-              romanized: 'geunyeoneun oneul achim iljjik jibeul tteonasseoyo.',
-              translation: 'She left home early this morning.',
+              exPhrase: '지은 씨는 오늘 아침 일찍 서울을 떠났어요.',
+              romanized:
+                'jieun ssineun oneul achim iljjik seoureul tteonasseoyo.',
+              translation: 'Jieun left Seoul early this morning.',
               usedNewWords: [
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '오늘 아침', meaning: 'this morning' },
-                { word: '집을', meaning: 'home (object)' },
+                { word: '서울을', meaning: 'Seoul (object)' },
               ],
             },
             {
@@ -1085,39 +1104,40 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
             {
-              exPhrase: '저는 지금 회의를 떠나야 해요.',
-              romanized: 'jeoneun jigeum hoeuireul tteonaya haeyo.',
-              translation: 'I have to leave the meeting now.',
+              exPhrase: '저는 이제 떠나야 해요.',
+              romanized: 'jeoneun ije tteonaya haeyo.',
+              translation: 'I have to leave now.',
               usedNewWords: [
-                { word: '회의를', meaning: 'the meeting (object)' },
-                { word: '해야 해요', meaning: 'have to' },
+                { word: '이제', meaning: 'now' },
+                { word: '-아야 해요', meaning: 'have to' },
               ],
             },
           ],
           JP: [
             {
-              exPhrase: '彼女は今朝早く家を出ました。',
-              romanized: 'Kanojo wa kesa hayaku ie wo demashita.',
-              translation: 'She left home early this morning.',
-              usedNewWords: [{ word: '今朝', meaning: 'this morning' }],
-            },
-            {
-              exPhrase: '私を置いていかないで。',
-              romanized: 'Watashi wo oiteikanaide.',
-              translation: 'Don\u2019t leave me.',
+              exPhrase: '由美さんは今朝早く家を出ました。',
+              romanized: 'Yumi-san wa kesa hayaku ie wo demashita.',
+              translation: 'Yumi left home early this morning.',
               usedNewWords: [
-                {
-                  word: '置いていかないで',
-                  meaning: "don't leave (me) behind",
-                },
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
+                { word: '今朝', meaning: 'this morning' },
               ],
             },
             {
-              exPhrase: '今、会議を出なければなりません。',
-              romanized: 'Ima, kaigi wo denakereba narimasen.',
-              translation: 'I have to leave the meeting now.',
+              exPhrase: '毎朝七時に家を出ます。',
+              romanized: 'Maiasa shichiji ni ie wo demasu.',
+              translation: 'I leave home at seven every morning.',
               usedNewWords: [
-                { word: '会議', meaning: 'meeting' },
+                { word: '毎朝', meaning: 'every morning' },
+                { word: '七時', meaning: 'seven o\u2019clock' },
+              ],
+            },
+            {
+              exPhrase: 'そろそろ出なければなりません。',
+              romanized: 'Sorosoro denakereba narimasen.',
+              translation: 'I have to leave soon.',
+              usedNewWords: [
+                { word: 'そろそろ', meaning: 'soon / about time' },
                 { word: 'なければなりません', meaning: 'have to / must' },
               ],
             },
@@ -1190,19 +1210,19 @@ export const humanAction: FlashcardsType<'verb'> = {
           ],
           IT: [
             {
-              exPhrase: 'Faccio colazione ogni mattina.',
-              translation: 'I eat breakfast every morning.',
+              exPhrase: 'Mangio un cornetto ogni mattina.',
+              translation: 'I eat a croissant every morning.',
               usedNewWords: [
-                { word: 'Faccio', meaning: 'I do / make' },
-                { word: 'colazione', meaning: 'breakfast' },
+                { word: 'cornetto', meaning: 'croissant' },
+                { word: 'ogni mattina', meaning: 'every morning' },
               ],
             },
             {
-              exPhrase: 'Abbiamo cenato insieme ieri sera.',
-              translation: 'We ate dinner together last night.',
+              exPhrase: 'Abbiamo mangiato insieme ieri sera.',
+              translation: 'We ate together last night.',
               usedNewWords: [
                 { word: 'Abbiamo', meaning: 'we have (auxiliary)' },
-                { word: 'cenato', meaning: 'had dinner' },
+                { word: 'insieme', meaning: 'together' },
                 { word: 'ieri sera', meaning: 'last night' },
               ],
             },
@@ -1240,8 +1260,8 @@ export const humanAction: FlashcardsType<'verb'> = {
           ],
           JP: [
             {
-              exPhrase: '私は毎朝朝食を食べます。',
-              romanized: 'Watashi wa maiasa choushoku wo tabemasu.',
+              exPhrase: '毎朝朝食を食べます。',
+              romanized: 'Maiasa choushoku wo tabemasu.',
               translation: 'I eat breakfast every morning.',
               usedNewWords: [
                 { word: '毎朝', meaning: 'every morning' },
@@ -1276,14 +1296,14 @@ export const humanAction: FlashcardsType<'verb'> = {
       head: 'Want',
       tail: {
         translation: {
-          DE: 'wollen',
-          CN: '要',
+          DE: 'wollen / möchten',
+          CN: '想 / 要',
           IT: 'volere',
           KR: '원하다 / 싶다',
           JP: '～たい / 欲しい',
         },
         pronunciation: {
-          CN: 'yào',
+          CN: 'xiǎng / yào',
           KR: 'wonhada / sipda',
           JP: '~tai / hoshii',
         },
@@ -1359,10 +1379,13 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [],
             },
             {
-              exPhrase: '그는 커피 한 잔을 원해요.',
-              romanized: 'geuneun keopi han janeul wonhaeyo.',
-              translation: 'He wants a cup of coffee.',
-              usedNewWords: [{ word: '한 잔을', meaning: 'a cup (of)' }],
+              exPhrase: '민수 씨는 커피 한 잔을 원해요.',
+              romanized: 'minsu ssineun keopi han janeul wonhaeyo.',
+              translation: 'Minsu wants a cup of coffee.',
+              usedNewWords: [
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
+                { word: '한 잔을', meaning: 'a cup (of)' },
+              ],
             },
           ],
           JP: [
@@ -1379,9 +1402,9 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [],
             },
             {
-              exPhrase: '彼はコーヒーを一杯欲しいです。',
-              romanized: 'Kare wa koohii wo ippai hoshii desu.',
-              translation: 'He wants a cup of coffee.',
+              exPhrase: 'コーヒーが一杯欲しいです。',
+              romanized: 'Koohii ga ippai hoshii desu.',
+              translation: 'I want a cup of coffee.',
               usedNewWords: [{ word: '一杯', meaning: 'a cup' }],
             },
           ],
@@ -1395,7 +1418,7 @@ export const humanAction: FlashcardsType<'verb'> = {
       head: 'Like',
       tail: {
         translation: {
-          DE: 'mögen',
+          DE: 'mögen / gern',
           CN: '喜欢',
           IT: 'piacere',
           KR: '좋아하다',
@@ -1500,8 +1523,8 @@ export const humanAction: FlashcardsType<'verb'> = {
           ],
           JP: [
             {
-              exPhrase: '私はこの本が好きです。',
-              romanized: 'Watashi wa kono hon ga suki desu.',
+              exPhrase: 'この本が好きです。',
+              romanized: 'Kono hon ga suki desu.',
               translation: 'I like this book.',
               usedNewWords: [
                 { word: 'この', meaning: 'this' },
@@ -1636,10 +1659,11 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '편지를', meaning: 'letter (object)' }],
             },
             {
-              exPhrase: '그는 종이에 이름을 썼어요.',
-              romanized: 'geuneun jongie ireumeul sseosseoyo.',
-              translation: 'He wrote his name on the paper.',
+              exPhrase: '민수 씨는 종이에 이름을 썼어요.',
+              romanized: 'minsu ssineun jongie ireumeul sseosseoyo.',
+              translation: 'Minsu wrote his name on the paper.',
               usedNewWords: [
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '종이에', meaning: 'on the paper' },
                 { word: '이름을', meaning: 'name (object)' },
               ],
@@ -1653,16 +1677,17 @@ export const humanAction: FlashcardsType<'verb'> = {
           ],
           JP: [
             {
-              exPhrase: '私は友達に手紙を書きます。',
-              romanized: 'Watashi wa tomodachi ni tegami wo kakimasu.',
+              exPhrase: '友達に手紙を書きます。',
+              romanized: 'Tomodachi ni tegami wo kakimasu.',
               translation: 'I write a letter to my friend.',
               usedNewWords: [{ word: '手紙', meaning: 'letter' }],
             },
             {
-              exPhrase: '彼は紙に名前を書きました。',
-              romanized: 'Kare wa kami ni namae wo kakimashita.',
-              translation: 'He wrote his name on the paper.',
+              exPhrase: '健太さんは紙に名前を書きました。',
+              romanized: 'Kenta-san wa kami ni namae wo kakimashita.',
+              translation: 'Kenta wrote his name on the paper.',
               usedNewWords: [
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '紙', meaning: 'paper' },
                 { word: '名前', meaning: 'name' },
               ],
@@ -1685,12 +1710,12 @@ export const humanAction: FlashcardsType<'verb'> = {
       tail: {
         translation: {
           DE: 'lesen',
-          CN: '读',
+          CN: '看 / 读',
           IT: 'leggere',
           KR: '읽다',
           JP: '読む',
         },
-        pronunciation: { CN: 'dú', KR: 'ikda', JP: 'yomu' },
+        pronunciation: { CN: 'kàn / dú', KR: 'ikda', JP: 'yomu' },
         examples: {
           DE: [
             {
@@ -1714,16 +1739,18 @@ export const humanAction: FlashcardsType<'verb'> = {
           ],
           CN: [
             {
-              exPhrase: '我每晚读一本书。',
-              romanized: 'Wǒ měi wǎn dú yī běn shū.',
-              translation: 'I read a book every night.',
+              exPhrase: '我每天晚上都看书。',
+              romanized: 'Wǒ měitiān wǎnshang dōu kàn shū.',
+              translation: 'I read every night.',
               usedNewWords: [
-                { word: '一本', meaning: 'a (book, measure word)' },
+                { word: '晚上', meaning: 'evening / night' },
+                { word: '都', meaning: 'always / all' },
+                { word: '书', meaning: 'book' },
               ],
             },
             {
-              exPhrase: '她在读一封信。',
-              romanized: 'Tā zài dú yī fēng xìn.',
+              exPhrase: '她在看一封信。',
+              romanized: 'Tā zài kàn yì fēng xìn.',
               translation: 'She is reading a letter.',
               usedNewWords: [],
             },
@@ -1759,10 +1786,12 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [],
             },
             {
-              exPhrase: '그녀는 편지를 읽고 있어요.',
-              romanized: 'geunyeoneun pyeonjireul ilkgo isseoyo.',
-              translation: 'She is reading a letter.',
-              usedNewWords: [],
+              exPhrase: '지은 씨는 편지를 읽고 있어요.',
+              romanized: 'jieun ssineun pyeonjireul ilkgo isseoyo.',
+              translation: 'Jieun is reading a letter.',
+              usedNewWords: [
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
+              ],
             },
             {
               exPhrase: '읽는 것을 좋아해요?',
@@ -1773,16 +1802,18 @@ export const humanAction: FlashcardsType<'verb'> = {
           ],
           JP: [
             {
-              exPhrase: '私は毎晩本を読みます。',
-              romanized: 'Watashi wa maiban hon wo yomimasu.',
+              exPhrase: '毎晩本を読みます。',
+              romanized: 'Maiban hon wo yomimasu.',
               translation: 'I read a book every night.',
               usedNewWords: [],
             },
             {
-              exPhrase: '彼女は手紙を読んでいます。',
-              romanized: 'Kanojo wa tegami wo yondeimasu.',
-              translation: 'She is reading a letter.',
-              usedNewWords: [],
+              exPhrase: '由美さんは手紙を読んでいます。',
+              romanized: 'Yumi-san wa tegami wo yondeimasu.',
+              translation: 'Yumi is reading a letter.',
+              usedNewWords: [
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
+              ],
             },
             {
               exPhrase: '読むのが好きですか？',
@@ -1804,12 +1835,12 @@ export const humanAction: FlashcardsType<'verb'> = {
           DE: 'benutzen',
           CN: '用',
           IT: 'usare',
-          KR: '사용하다',
+          KR: '쓰다 / 사용하다',
           JP: '使う',
         },
         pronunciation: {
           CN: 'yòng',
-          KR: 'sayonghada',
+          KR: 'sseuda / sayonghada',
           JP: 'tsukau',
         },
         examples: {
@@ -1890,18 +1921,19 @@ export const humanAction: FlashcardsType<'verb'> = {
           ],
           KR: [
             {
-              exPhrase: '저는 매일 휴대폰을 사용해요.',
-              romanized: 'jeoneun maeil hyudaeponeul sayonghaeyo.',
+              exPhrase: '저는 매일 휴대폰을 써요.',
+              romanized: 'jeoneun maeil hyudaeponeul sseoyo.',
               translation: 'I use my phone every day.',
               usedNewWords: [{ word: '휴대폰을', meaning: 'phone (object)' }],
             },
             {
-              exPhrase: '당신의 펜을 사용해도 될까요?',
-              romanized: 'dangsinui peneul sayonghaedo doelkkayo?',
-              translation: 'Can I use your pen?',
+              exPhrase: '이 펜 좀 써도 될까요?',
+              romanized: 'i pen jom sseodo doelkkayo?',
+              translation: 'Can I use this pen?',
               usedNewWords: [
-                { word: '당신의', meaning: 'your' },
-                { word: '펜을', meaning: 'pen (object)' },
+                { word: '이', meaning: 'this' },
+                { word: '펜', meaning: 'pen' },
+                { word: '좀', meaning: 'a bit (softens a request)' },
               ],
             },
             {
@@ -1913,17 +1945,17 @@ export const humanAction: FlashcardsType<'verb'> = {
           ],
           JP: [
             {
-              exPhrase: '私は毎日携帯電話を使います。',
-              romanized: 'Watashi wa mainichi keitaidenwa wo tsukaimasu.',
+              exPhrase: '毎日携帯電話を使います。',
+              romanized: 'Mainichi keitaidenwa wo tsukaimasu.',
               translation: 'I use my phone every day.',
               usedNewWords: [{ word: '携帯電話', meaning: 'phone' }],
             },
             {
-              exPhrase: 'あなたのペンを使ってもいいですか？',
-              romanized: 'Anata no pen wo tsukattemo ii desu ka?',
-              translation: 'Can I use your pen?',
+              exPhrase: 'このペンを使ってもいいですか？',
+              romanized: 'Kono pen wo tsukattemo ii desu ka?',
+              translation: 'Can I use this pen?',
               usedNewWords: [
-                { word: 'あなたの', meaning: 'your' },
+                { word: 'この', meaning: 'this' },
                 { word: 'てもいいですか', meaning: 'may I ...?' },
               ],
             },
@@ -2049,8 +2081,8 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: 'で', meaning: 'at (particle)' }],
             },
             {
-              exPhrase: '私はバスを一時間待ちました。',
-              romanized: 'Watashi wa basu wo ichijikan machimashita.',
+              exPhrase: 'バスを一時間待ちました。',
+              romanized: 'Basu wo ichijikan machimashita.',
               translation: 'I waited for the bus for an hour.',
               usedNewWords: [{ word: '一時間', meaning: 'an hour' }],
             },
@@ -2116,10 +2148,10 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '晚', meaning: 'late' }],
             },
             {
-              exPhrase: '请现在起床。',
-              romanized: 'Qǐng xiànzài qǐchuáng.',
-              translation: 'Please get up now.',
-              usedNewWords: [],
+              exPhrase: '该起床了！',
+              romanized: 'Gāi qǐchuáng le!',
+              translation: 'Time to get up!',
+              usedNewWords: [{ word: '该…了', meaning: "it's time to …" }],
             },
           ],
           IT: [
@@ -2150,10 +2182,13 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [],
             },
             {
-              exPhrase: '그녀는 오늘 늦게 일어났어요.',
-              romanized: 'geunyeoneun oneul neutge ireonasseoyo.',
-              translation: 'She got up late today.',
-              usedNewWords: [{ word: '늦게', meaning: 'late' }],
+              exPhrase: '지은 씨는 오늘 늦게 일어났어요.',
+              romanized: 'jieun ssineun oneul neutge ireonasseoyo.',
+              translation: 'Jieun got up late today.',
+              usedNewWords: [
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
+                { word: '늦게', meaning: 'late' },
+              ],
             },
             {
               exPhrase: '지금 일어나세요.',
@@ -2164,16 +2199,17 @@ export const humanAction: FlashcardsType<'verb'> = {
           ],
           JP: [
             {
-              exPhrase: '私は毎朝早く起きます。',
-              romanized: 'Watashi wa maiasa hayaku okimasu.',
+              exPhrase: '毎朝早く起きます。',
+              romanized: 'Maiasa hayaku okimasu.',
               translation: 'I get up early every morning.',
               usedNewWords: [],
             },
             {
-              exPhrase: '彼女は今日遅く起きました。',
-              romanized: 'Kanojo wa kyou osoku okimashita.',
-              translation: 'She got up late today.',
+              exPhrase: '由美さんは今日遅く起きました。',
+              romanized: 'Yumi-san wa kyou osoku okimashita.',
+              translation: 'Yumi got up late today.',
               usedNewWords: [
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '今日', meaning: 'today' },
                 { word: '遅く', meaning: 'late' },
               ],
@@ -2267,10 +2303,12 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [],
             },
             {
-              exPhrase: '그녀는 커피를 좀 샀어요.',
-              romanized: 'geunyeoneun keopireul jom sasseoyo.',
-              translation: 'She bought some coffee.',
-              usedNewWords: [],
+              exPhrase: '지은 씨는 커피를 좀 샀어요.',
+              romanized: 'jieun ssineun keopireul jom sasseoyo.',
+              translation: 'Jieun bought some coffee.',
+              usedNewWords: [
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
+              ],
             },
             {
               exPhrase: '빵을 좀 살 수 있어요?',
@@ -2287,10 +2325,12 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [],
             },
             {
-              exPhrase: '彼女はコーヒーを買いました。',
-              romanized: 'Kanojo wa koohii wo kaimashita.',
-              translation: 'She bought some coffee.',
-              usedNewWords: [],
+              exPhrase: '由美さんはコーヒーを買いました。',
+              romanized: 'Yumi-san wa koohii wo kaimashita.',
+              translation: 'Yumi bought some coffee.',
+              usedNewWords: [
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
+              ],
             },
             {
               exPhrase: 'パンを買ってもらえますか？',

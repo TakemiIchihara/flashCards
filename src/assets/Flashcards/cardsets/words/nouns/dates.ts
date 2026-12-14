@@ -845,12 +845,12 @@ export const dates: FlashcardsType<'noun'> = {
       tail: {
         translation: {
           DE: 'Feiertag',
-          CN: '节日',
+          CN: '节假日',
           IT: 'festa',
           KR: '공휴일',
           JP: '祝日',
         },
-        pronunciation: { CN: 'jiérì', KR: 'gonghyuil', JP: 'shukujitsu' },
+        pronunciation: { CN: 'jiéjiàrì', KR: 'gonghyuil', JP: 'shukujitsu' },
         gender: { DE: 'm', IT: 'f' },
         plural: { DE: 'Feiertage', IT: 'feste' },
       },

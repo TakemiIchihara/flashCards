@@ -34,12 +34,12 @@ export const introductions: FlashcardsType<'phrase'> = {
           CN: '您叫什么名字?',
           IT: 'Come si chiama?',
           KR: '이름이 뭐예요?',
-          JP: 'お名前は何ですか?',
+          JP: 'お名前は?',
         },
         pronunciation: {
           CN: 'nín jiào shénme míngzi',
           KR: 'ireumi mwoyeyo',
-          JP: 'onamae wa nan desu ka',
+          JP: 'onamae wa',
         },
         usedNewWords: [
           {
@@ -103,8 +103,8 @@ export const introductions: FlashcardsType<'phrase'> = {
       word: 'Yes',
       masteryLevel: 1,
       tail: {
-        translation: { DE: 'Ja', CN: '是', IT: 'Sì', KR: '네', JP: 'はい' },
-        pronunciation: { CN: 'shì', KR: 'ne', JP: 'hai' },
+        translation: { DE: 'Ja', CN: '对', IT: 'Sì', KR: '네', JP: 'はい' },
+        pronunciation: { CN: 'duì', KR: 'ne', JP: 'hai' },
         usedNewWords: [],
       },
     },
@@ -154,12 +154,12 @@ export const introductions: FlashcardsType<'phrase'> = {
           CN: '我不知道',
           IT: 'Non lo so',
           KR: '모르겠어요',
-          JP: '知りません',
+          JP: 'ちょっとわかりません',
         },
         pronunciation: {
           CN: 'wǒ bù zhīdào',
           KR: 'moreugesseoyo',
-          JP: 'shirimasen',
+          JP: 'chotto wakarimasen',
         },
         usedNewWords: [],
       },

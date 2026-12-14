@@ -619,10 +619,11 @@ export const outAndAbout: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '열쇠를', meaning: 'key (object)' }],
             },
             {
-              exPhrase: '그녀는 새 일자리를 찾고 있어요.',
-              romanized: 'geunyeoneun sae iljarireul chatgo isseoyo.',
-              translation: "She's looking for a new job.",
+              exPhrase: '지은 씨는 새 일자리를 찾고 있어요.',
+              romanized: 'jieun ssineun sae iljarireul chatgo isseoyo.',
+              translation: "Jieun's looking for a new job.",
               usedNewWords: [
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '새', meaning: 'new' },
                 { word: '일자리를', meaning: 'job (object)' },
               ],
@@ -642,10 +643,13 @@ export const outAndAbout: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '鍵', meaning: 'key' }],
             },
             {
-              exPhrase: '彼女は新しい仕事を探しています。',
-              romanized: 'Kanojo wa atarashii shigoto wo sagashiteimasu.',
-              translation: "She's looking for a new job.",
-              usedNewWords: [{ word: '仕事', meaning: 'job / work' }],
+              exPhrase: '由美さんは新しい仕事を探しています。',
+              romanized: 'Yumi-san wa atarashii shigoto wo sagashiteimasu.',
+              translation: "Yumi's looking for a new job.",
+              usedNewWords: [
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
+                { word: '仕事', meaning: 'job / work' },
+              ],
             },
             {
               exPhrase: '何を探していますか？',
@@ -877,10 +881,11 @@ export const outAndAbout: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '은행', meaning: 'bank' }],
             },
             {
-              exPhrase: '그는 금요일에 집에서 일해요.',
-              romanized: 'geuneun geumyoire jibeseo ilhaeyo.',
-              translation: 'He works from home on Fridays.',
+              exPhrase: '민수 씨는 금요일에 집에서 일해요.',
+              romanized: 'minsu ssineun geumyoire jibeseo ilhaeyo.',
+              translation: 'Minsu works from home on Fridays.',
               usedNewWords: [
+                { word: '씨', meaning: 'Mr. / Ms. (polite, after a name)' },
                 { word: '금요일', meaning: 'Friday' },
                 { word: '집에서', meaning: 'at / from home' },
               ],
@@ -897,16 +902,19 @@ export const outAndAbout: FlashcardsType<'verb'> = {
           ],
           JP: [
             {
-              exPhrase: '私は銀行で働いています。',
-              romanized: 'Watashi wa ginkou de hataraiteimasu.',
+              exPhrase: '銀行で働いています。',
+              romanized: 'Ginkou de hataraiteimasu.',
               translation: 'I work at a bank.',
               usedNewWords: [{ word: '銀行', meaning: 'bank' }],
             },
             {
-              exPhrase: '彼は金曜日に家で働きます。',
-              romanized: "Kare wa kin'youbi ni ie de hatarakimasu.",
-              translation: 'He works from home on Fridays.',
-              usedNewWords: [{ word: '金曜日', meaning: 'Friday' }],
+              exPhrase: '健太さんは金曜日に家で働きます。',
+              romanized: "Kenta-san wa kin'youbi ni ie de hatarakimasu.",
+              translation: 'Kenta works from home on Fridays.',
+              usedNewWords: [
+                { word: 'さん', meaning: 'Mr. / Ms. (polite, after a name)' },
+                { word: '金曜日', meaning: 'Friday' },
+              ],
             },
             {
               exPhrase: '働きすぎですよ。',
