@@ -16,7 +16,6 @@ import { deckPath } from '@/sections/flashcards/deckRoutes'
 import { StaggeredGrid } from '@/components/StaggeredGrid'
 import { Link } from 'react-router'
 import {
-  Fragment,
   useMemo,
   useRef,
   useSyncExternalStore,
@@ -31,6 +30,7 @@ import {
 import { useOpenDeck } from '@/layout/DeckTransition/deckTransitionContext'
 import { fallbackGradient, LANGUAGE_LIST_CONFIG } from './languageConfig'
 import { useCollapsingTitle } from './useCollapsingTitle'
+import { CardLabel } from './CardLabel'
 
 // The title sits over the top of the panel; the first cards start below it
 const TITLE_AREA = '40dvh'
@@ -74,31 +74,6 @@ const getCategoryLinks = (lang: LanguageOptionsType): CategoryLink[] => {
   ]
 }
 
-// A card's deck name, one span per letter, so opening the deck can sink the letters
-// one after another. Each word clips its own letters at its bottom edge, so on a
-// name that wraps, every line sinks out of sight on its own line. The clipping box
-// is padded out by the same amount it's pulled back in, so it doesn't cut off the
-// text shadow or the tail of a "g". Screen readers get the name in one piece.
-const CardLabel = ({ text }: { text: string }) => (
-  <>
-    <span className="sr-only">{text}</span>
-    <span aria-hidden>
-      {text.split(' ').map((word, w) => (
-        <Fragment key={w}>
-          {w > 0 && ' '}
-          <span className="-mx-[0.15em] -mb-[0.2em] inline-block overflow-hidden px-[0.15em] pb-[0.2em] align-top whitespace-nowrap">
-            {[...word].map((letter, i) => (
-              <span key={i} data-letter className="inline-block">
-                {letter}
-              </span>
-            ))}
-          </span>
-        </Fragment>
-      ))}
-    </span>
-  </>
-)
-
 // A short line in place of an empty section's cards
 const SectionNote = ({ children }: { children: ReactNode }) => (
   <p
@@ -110,8 +85,9 @@ const SectionNote = ({ children }: { children: ReactNode }) => (
 )
 
 const linkClass = [
-  'relative flex h-full w-full items-center justify-center rounded-2xl px-3',
-  'text-center text-xl font-semibold tracking-wider break-words',
+  // the name sits in the bottom-right corner, right-aligned
+  'relative flex h-full w-full items-end justify-end rounded-2xl p-3',
+  'text-right text-3xl/[1.15] font-semibold tracking-wider',
   // frosted glass, kept clear so the blobs and grain show through
   'backdrop-blur-sm backdrop-saturate-150',
   'border border-neutral-200/30',
@@ -123,9 +99,12 @@ const linkClass = [
 
 export const HomeLayout = ({
   lang,
+  onTitleTop,
   fallbackVisible,
 }: {
   lang: LanguageOptionsType
+  // the title's top edge whenever it moves (Home uses it to push the nav bar up)
+  onTitleTop: (top: number) => void
   // show the plain CSS gradient: until the shared blob background is ready, or for
   // good if WebGL isn't available
   fallbackVisible: boolean
@@ -216,6 +195,7 @@ export const HomeLayout = ({
     titleRef,
     extraRef,
     layoutKey: done.join('|'),
+    onTitleTop,
   })
 
   const getCNCharList = () => {

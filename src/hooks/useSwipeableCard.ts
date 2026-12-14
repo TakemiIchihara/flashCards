@@ -45,10 +45,13 @@ const scrollToPage = (list: HTMLElement, index: number) => {
 
 export const useSwipeableCard = ({
   isFront,
+  returning = false,
   onResolve,
   flashcardKind,
 }: {
   isFront: boolean
+  // brought back by "See Previous Card": glides back in from the left on mount
+  returning?: boolean
   onResolve: (change: MLChange) => void // ML as in Mastery Level
   flashcardKind: CardKinds
 }) => {
@@ -165,6 +168,9 @@ export const useSwipeableCard = ({
     if (!isFront) {
       gsap.set(containerRef.current, { scale: 0.85 })
       draggableRef.current?.disable()
+      // moved back behind another card: wait there front side up, unmoved
+      gsap.set(cardRef.current, { x: 0, y: 0, rotate: 0, rotationY: 0 })
+      setIsFlipped(false)
     } else {
       gsap.to(containerRef.current, {
         scale: 1,
@@ -173,6 +179,19 @@ export const useSwipeableCard = ({
       })
     }
   }, [isFront])
+
+  // the reverse of a swipe to the left
+  useGSAP(() => {
+    if (returning)
+      gsap.from(cardRef.current, {
+        x: -500,
+        rotate: -15,
+        duration: 0.4,
+        ease: 'power2.out',
+      })
+    // only on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const resolveSwipe = contextSafe(
     (levelChange: MLChange, dir: 'right' | 'left' | 'down') => {

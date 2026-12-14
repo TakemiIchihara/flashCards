@@ -3,9 +3,21 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 // A card's examples, one at a time: each fills the list's height. A drag or the
 // wheel glides to the next one (useSwipeableCard handles [data-scroll]). Dots on
 // the right show how many there are and which one is showing.
-export const ExamplePages = ({ pages }: { pages: ReactNode[] }) => {
+// onShow: called with an example's index when scrolling brings it on screen
+export const ExamplePages = ({
+  pages,
+  onShow,
+}: {
+  pages: ReactNode[]
+  onShow?: (index: number) => void
+}) => {
   const listRef = useRef<HTMLDivElement>(null)
   const [current, setCurrent] = useState(0)
+  const currentRef = useRef(0)
+  const onShowRef = useRef(onShow)
+  useEffect(() => {
+    onShowRef.current = onShow
+  }, [onShow])
 
   useEffect(() => {
     const list = listRef.current
@@ -21,6 +33,10 @@ export const ExamplePages = ({ pages }: { pages: ReactNode[] }) => {
           best = i
       })
       setCurrent(best)
+      if (best !== currentRef.current) {
+        currentRef.current = best
+        onShowRef.current?.(best)
+      }
     }
     list.addEventListener('scroll', onScroll, { passive: true })
     return () => list.removeEventListener('scroll', onScroll)

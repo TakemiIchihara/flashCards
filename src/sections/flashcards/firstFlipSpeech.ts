@@ -35,3 +35,24 @@ export const firstFlipSpeech = (
   })()
   return speech.filter((item): item is Speech => Boolean(item.text))
 }
+
+// A card's example sentences (or, on Hanzi cards, example words) in lang, in the
+// order its back shows them, read at the slower speed. Nouns and phrases have none.
+export const exampleSpeech = (
+  card: KindAndCard,
+  lang: LanguageCodesType
+): Speech[] => {
+  const texts = (() => {
+    switch (card.flashcardKind) {
+      case 'verb':
+        return (card.flashcard.tail.examples[lang] ?? []).map(
+          (ex) => ex.exPhrase
+        )
+      case 'char':
+        return card.flashcard.tail.examples.map((ex) => ex.word)
+      default:
+        return []
+    }
+  })()
+  return texts.map((text) => ({ text, lang, speed: 'normal' as const }))
+}

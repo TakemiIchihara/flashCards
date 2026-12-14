@@ -10,6 +10,8 @@ import { Link } from 'react-router'
 import type { LazyDeck } from '@/assets/Flashcards/lazyDeck'
 import { loadProgress, markDeckDone, saveProgress } from './deckProgress'
 import { homePath } from './deckRoutes'
+import { DeckControls } from './DeckControls'
+import { stopSpeech } from '@/utils/speak'
 
 // The order languages appear (and are read aloud) on noun cards
 const NOUN_LANGUAGES: LanguageCodesType[] = ['DE', 'IT', 'CN', 'KR', 'JP']
@@ -55,6 +57,18 @@ export const FlashcardsRunner = (props: FlashcardsRunnerProps) => {
     setCurrentIndex(next)
   }
 
+  // The card that's coming back on top after "See Previous Card", so it can glide
+  // in instead of just appearing
+  const [returningId, setReturningId] = useState<string | null>(null)
+  const handlePrevious = () => {
+    if (index <= 0) return
+    const previous = index - 1
+    stopSpeech()
+    saveProgress(progressKey, previous) // a refresh stays on it
+    setReturningId(deck.cards[previous].id)
+    setCurrentIndex(previous)
+  }
+
   if (index >= deck.cards.length)
     return (
       // white with a shadow, to read over the deck's gradient background
@@ -66,6 +80,7 @@ export const FlashcardsRunner = (props: FlashcardsRunnerProps) => {
 
   return (
     <div className="relative flex h-dvh flex-col items-center justify-start pt-[50dvh]">
+      <DeckControls canGoBack={index > 0} onPrevious={handlePrevious} />
       {getVisible(deck.cards, index).map(({ card, isFront }) => {
         // Every card in a deck matches the deck's kind, but TypeScript can't see that
         // through the loaded deck, so it's stated once here
@@ -79,6 +94,7 @@ export const FlashcardsRunner = (props: FlashcardsRunnerProps) => {
             key={card.id}
             {...kindAndCard}
             isFront={isFront}
+            returning={card.id === returningId}
             selectedLanguageCode={selectedLanguage}
             onResolve={isFront ? handleResolve : () => {}}
           />

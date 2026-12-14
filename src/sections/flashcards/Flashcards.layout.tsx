@@ -10,7 +10,8 @@ import { TailLayoutNoun } from './tailLayout/TailLayout.Noun'
 import { Fragment, useEffect, useRef } from 'react'
 import { TailLayoutChar } from './tailLayout/TailLayout.Char'
 import { prefetchSpeech, speakInOrder } from '@/utils/speak'
-import { firstFlipSpeech } from './firstFlipSpeech'
+import { exampleSpeech, firstFlipSpeech } from './firstFlipSpeech'
+import { getAutoRead } from './autoRead'
 
 // discriminated union: a 'verb' card always comes with flashcardKind 'verb', and so on
 export type KindAndCard = {
@@ -19,36 +20,63 @@ export type KindAndCard = {
 
 export type FlashcardsLayoutProps = KindAndCard & {
   isFront: boolean
+  // just brought back by "See Previous Card": it glides back in from the left
+  returning?: boolean
   selectedLanguageCode: LanguageCodesType[]
   onResolve: (change: MLChange) => void
 }
 
 export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
-  const { isFront, selectedLanguageCode, onResolve, flashcardKind } = props
+  const { isFront, returning, selectedLanguageCode, onResolve, flashcardKind } =
+    props
   const { containerRef, cardRef, tailRef, handleFlip } = useSwipeableCard({
     isFront,
+    returning,
     onResolve,
     flashcardKind,
   })
 
-  // The word in each target language, read once on the first flip
-  const speech = firstFlipSpeech(props, selectedLanguageCode)
+  // With auto-read on (the switch above the card): the first flip reads the word
+  // in each target language, then the example the back shows first; scrolling to
+  // another example reads that one. Examples are read in the first language shown
+  // (verb and Hanzi cards only have one).
+  const examples = exampleSpeech(props, selectedLanguageCode[0])
+  const speech = [
+    ...firstFlipSpeech(props, selectedLanguageCode),
+    ...examples.slice(0, 1),
+  ]
   const speechRef = useRef(speech)
   speechRef.current = speech
+  const examplesRef = useRef(examples)
+  examplesRef.current = examples
   const hasSpoken = useRef(false)
+  // moved back behind another card ("See Previous Card"): it's shown front side up
+  // again, so its next first flip reads again too
+  useEffect(() => {
+    if (!isFront) hasSpoken.current = false
+  }, [isFront])
 
   // Fetch the audio while the card waits on top, so it plays as it flips
   useEffect(() => {
-    if (isFront) speechRef.current.forEach(prefetchSpeech)
+    if (isFront && getAutoRead()) speechRef.current.forEach(prefetchSpeech)
   }, [isFront])
 
   const handleClick = () => {
     // The first flip on the top card always turns it to the tail
     if (isFront && !hasSpoken.current) {
       hasSpoken.current = true
-      speakInOrder(speechRef.current)
+      if (getAutoRead()) {
+        speakInOrder(speechRef.current)
+        // the other examples, ready for when they're scrolled to
+        examplesRef.current.slice(1).forEach(prefetchSpeech)
+      }
     }
     handleFlip()
+  }
+
+  const readExample = (lang: LanguageCodesType) => (index: number) => {
+    const example = exampleSpeech(props, lang)[index]
+    if (isFront && example && getAutoRead()) speakInOrder([example])
   }
 
   const renderTail = () => {
@@ -69,6 +97,7 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
                 content={props.flashcard.tail}
                 animationRef={tailRef}
                 lang={code}
+                onExampleShown={readExample(code)}
               />
             ))}
           </Fragment>
@@ -79,6 +108,7 @@ export const FlashcardsLayout = (props: FlashcardsLayoutProps) => {
             content={props.flashcard.tail}
             animationRef={tailRef}
             lang={selectedLanguageCode}
+            onExampleShown={readExample(selectedLanguageCode[0])}
           />
         )
       case 'phrase':

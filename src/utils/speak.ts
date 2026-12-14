@@ -1,10 +1,12 @@
 import type { LanguageCodesType } from '@/assets/Flashcards/Flashcards.type'
 
-export type Speech = { text: string; lang: LanguageCodesType }
+// 'normal' for the speak buttons and example sentences (slower, easier to
+// follow); 'fast' for the words read on a card's first flip. /api/tts turns these
+// into Google's speed.
+export type Speed = 'normal' | 'fast'
 
-// 'normal' for the speak buttons (slower, easier to follow); 'fast' for the
-// read-aloud on a card's first flip. /api/tts turns these into Google's speed.
-type Speed = 'normal' | 'fast'
+// speed: 'fast' unless given
+export type Speech = { text: string; lang: LanguageCodesType; speed?: Speed }
 
 // Read-aloud: silence (s) between one language's voice ending and the next starting
 const GAP = 0.2
@@ -94,9 +96,9 @@ const decodeVoice = async (base64: string): Promise<Voice> => {
   }
 }
 
-const fetchVoice = ({ text, lang }: Speech) =>
-  cached(voiceCache, `${lang}:${text}`, async () =>
-    decodeVoice(await fetchAudio(text, lang, 'fast'))
+const fetchVoice = ({ text, lang, speed = 'fast' }: Speech) =>
+  cached(voiceCache, `${speed}:${lang}:${text}`, async () =>
+    decodeVoice(await fetchAudio(text, lang, speed))
   )
 
 // Fetch and decode the read-aloud ahead of time, so it starts without a wait
@@ -167,6 +169,13 @@ const play = async (text: string, lang: LanguageCodesType, myTurn: number) => {
     // so finish here too or the speak buttons would stay disabled
     audio.play().catch(finish)
   })
+}
+
+// Stops whatever is being read or spoken, without starting anything new
+export const stopSpeech = () => {
+  stopCurrent?.()
+  stopCurrent = null
+  turn++
 }
 
 export const speak = async (

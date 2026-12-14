@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router'
 import { homePath, langFromDeckPath } from '@/sections/flashcards/deckRoutes'
 import { useAuth } from '@/auth/useAuth'
+import { registerNav } from './navVisibility'
 
 export const NavBar = () => {
   const { pathname } = useLocation()
@@ -13,17 +14,21 @@ export const NavBar = () => {
     // behind them, so they stay readable over light and dark backgrounds alike.
     // The blend is on this container (the nav's stacking context); set on the
     // links inside, they would only blend with the nav's own empty background.
-    <div className="absolute z-100 flex h-20 w-full items-start justify-between px-10 pt-6 text-white mix-blend-difference">
+    <div
+      className="absolute z-100 flex h-20 w-full items-start justify-between pt-6 pr-6 pl-4 text-white mix-blend-difference will-change-transform"
+      // the home screen's title pushes it up as you scroll (see navVisibility.ts)
+      ref={registerNav}
+    >
       <Link
         to={lang ? homePath(lang) : '/'}
-        className="text-lg font-bold tracking-wider"
+        className="text-xl font-extrabold tracking-wider"
       >
         Flashcards
       </Link>
       {ready && (
         <Link
           to="/account"
-          className="text-sm underline-offset-4 hover:underline"
+          className="text-base font-medium underline-offset-4 hover:underline"
         >
           {user ? 'Account' : 'Sign in'}
         </Link>

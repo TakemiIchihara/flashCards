@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { useSearchParams } from 'react-router'
 import { LANGUAGE_OPTIONS } from '@/assets/Flashcards/Flashcards.type'
 import { parseHomeLang } from '@/sections/flashcards/deckRoutes'
 import { useBackground } from '@/layout/Background/backgroundContext'
 import { HomeLayout } from './Home.layout'
+import { pushNav } from '@/layout/NavBar/navVisibility'
+import { DOCK_TOP } from './useCollapsingTitle'
 
 export const Home = () => {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -40,6 +42,34 @@ export const Home = () => {
 
   useEffect(() => () => clearTimeout(scrollTimer.current), [])
 
+  // The title on screen pushes the nav bar up as the cards push the title (see
+  // navVisibility.ts). Each panel reports where its title is; only the panel on
+  // screen moves the nav, and it's looked up fresh on every report, so a list still
+  // easing after a sideways swipe can't leave the nav in the wrong place.
+  const activeLang = lang ?? LANGUAGE_OPTIONS[0] // without ?lang, the first panel
+  const activeLangRef = useRef(activeLang)
+  const titleTops = useRef<Partial<Record<string, number>>>({})
+  useEffect(() => {
+    activeLangRef.current = activeLang
+    // swiped onto another panel: ease the nav to where that panel's title has it
+    pushNav(titleTops.current[activeLang] ?? null, DOCK_TOP, true)
+  }, [activeLang])
+  const titleTopHandlers = useMemo(
+    () =>
+      Object.fromEntries(
+        LANGUAGE_OPTIONS.map((panelLang) => [
+          panelLang,
+          (top: number) => {
+            titleTops.current[panelLang] = top
+            if (panelLang === activeLangRef.current) pushNav(top, DOCK_TOP)
+          },
+        ])
+      ),
+    []
+  )
+  // leaving home (a deck, the account page) brings the nav back
+  useEffect(() => () => pushNav(null, DOCK_TOP), [])
+
   // Open on the language in the URL (?lang=DE), e.g. when coming back from a deck.
   // Runs before paint, so the first panel never flashes on screen.
   useLayoutEffect(() => {
@@ -70,12 +100,16 @@ export const Home = () => {
       }}
       className="flex h-dvh w-screen snap-x snap-mandatory overflow-x-scroll"
     >
-      {LANGUAGE_OPTIONS.map((lang) => (
+      {LANGUAGE_OPTIONS.map((panelLang) => (
         <section
-          key={lang}
+          key={panelLang}
           className="h-fit w-screen shrink-0 snap-end overflow-hidden"
         >
-          <HomeLayout lang={lang} fallbackVisible={!blobsReady} />
+          <HomeLayout
+            lang={panelLang}
+            onTitleTop={titleTopHandlers[panelLang]}
+            fallbackVisible={!blobsReady}
+          />
         </section>
       ))}
     </div>

@@ -120,6 +120,16 @@ export const DeckTransitionProvider = ({
       const copy = card.cloneNode(true) as HTMLElement
       copy.removeAttribute('href') // just a picture of the card, not a link
       copy.removeAttribute('style') // drop the scroll fade, if it had any
+      // a scrolling name (CardLabel's marquee) holds still where it is in the
+      // copy, instead of jumping back to its start (the copy isn't animated)
+      const tracks = card.querySelectorAll<HTMLElement>('[data-marquee]')
+      copy
+        .querySelectorAll<HTMLElement>('[data-marquee]')
+        .forEach((track, i) => {
+          track.style.transform = tracks[i]
+            ? getComputedStyle(tracks[i]).transform
+            : ''
+        })
       const copyLetters = copy.querySelectorAll('[data-letter]')
       overlay.replaceChildren(copy)
       gsap.set(overlay, {

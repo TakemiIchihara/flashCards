@@ -13,10 +13,13 @@ export const TailLayoutWord = ({
   content,
   animationRef,
   lang,
+  onExampleShown,
 }: {
   content: VerbTail
   animationRef: React.Ref<HTMLDivElement>
   lang: LanguageCodesType
+  // an example scrolled onto the screen (by index)
+  onExampleShown?: (index: number) => void
 }) => {
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false)
   const { pronunciation, translation, examples } = content
@@ -58,6 +61,7 @@ export const TailLayoutWord = ({
       </div>
 
       <ExamplePages
+        onShow={onExampleShown}
         pages={
           examples[lang]?.map((ex: WordExample, i) => (
             <div key={i} className="text-black">

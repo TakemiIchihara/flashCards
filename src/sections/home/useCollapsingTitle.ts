@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, type RefObject } from 'react'
 
-// Where the title ends up once it's been pushed away: small, under the "Flashcards"
-// logo in the nav bar (which sits 40px from the left, its text ending ~52px down)
+// Where the title ends up once it's been pushed away: small, in the top-left corner
+// where the "Flashcards" logo sits (40px in, 24px down). On its way there it pushes
+// the nav bar up and out of view (see navVisibility.ts), so it takes the logo's place.
 const DOCK_LEFT = 40
-const DOCK_TOP = 56
+export const DOCK_TOP = 24
 const DOCK_FONT_SIZE = 24 // px
 // Cards dissolve over this distance (px) as they approach the docked title
 const FADE_DISTANCE = 96
@@ -52,16 +53,23 @@ export const useCollapsingTitle = ({
   titleRef,
   extraRef,
   layoutKey,
+  onTitleTop,
 }: {
   panelRef: RefObject<HTMLElement | null>
   blockRef: RefObject<HTMLElement | null>
   titleRef: RefObject<HTMLElement | null>
   extraRef?: RefObject<HTMLElement | null>
   layoutKey?: string
+  // called with the title's top edge (px from the panel's top) whenever it moves
+  onTitleTop?: (top: number) => void
 }) => {
   const geometry = useRef<Geometry | null>(null)
   const scrollTop = useRef(0)
   const applied = useRef<number | null>(null)
+  const onTitleTopRef = useRef(onTitleTop)
+  useEffect(() => {
+    onTitleTopRef.current = onTitleTop
+  }, [onTitleTop])
 
   const apply = useCallback(
     (nextScrollTop: number) => {
@@ -83,6 +91,7 @@ export const useCollapsingTitle = ({
       const top = lerp(g.top, DOCK_TOP, pushed)
       const left = lerp(g.left, DOCK_LEFT, pushed)
       block.style.transform = `translate3d(${left - g.left}px, ${top - g.top}px, 0) scale(${scale})`
+      onTitleTopRef.current?.(top)
 
       // the extra row is too small to use once shrunk, so it fades out by halfway
       const extra = extraRef?.current

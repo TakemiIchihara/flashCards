@@ -11,12 +11,15 @@ type TailLayoutCharProps = {
   content: CharTail
   animationRef: React.Ref<HTMLDivElement>
   lang: LanguageCodesType[]
+  // an example scrolled onto the screen (by index)
+  onExampleShown?: (index: number) => void
 }
 
 export const TailLayoutChar = ({
   content,
   animationRef,
   lang,
+  onExampleShown,
 }: TailLayoutCharProps) => {
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false)
 
@@ -52,6 +55,7 @@ export const TailLayoutChar = ({
         ))}
       </div>
       <ExamplePages
+        onShow={onExampleShown}
         pages={
           examples.map((ex, i) => (
             <div key={i} className="text-black">
