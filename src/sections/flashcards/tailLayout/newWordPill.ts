@@ -11,7 +11,7 @@ const flagGradient = (lang: LanguageCodesType) => {
 // A fully rounded outline in the language's flag colours, drawn as a gradient
 // border around a white fill.
 export const NEW_WORD_PILL_CLASS =
-  'inline-block rounded-full border-2 border-transparent px-2 py-px'
+  'inline-flex items-baseline gap-1 rounded-full border-2 border-transparent px-2 py-px'
 
 export const newWordPillStyle = (lang: LanguageCodesType): CSSProperties => ({
   background: `linear-gradient(#fff, #fff) padding-box, ${flagGradient(lang)} border-box`,

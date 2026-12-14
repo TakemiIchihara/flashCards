@@ -65,7 +65,7 @@ export const FlashcardsRunner = (props: FlashcardsRunnerProps) => {
     )
 
   return (
-    <div className="relative flex h-dvh flex-col items-center justify-end pb-10 md:justify-center">
+    <div className="relative flex h-dvh flex-col items-center justify-center">
       {getVisible(deck.cards, index).map(({ card, isFront }) => {
         // Every card in a deck matches the deck's kind, but TypeScript can't see that
         // through the loaded deck, so it's stated once here

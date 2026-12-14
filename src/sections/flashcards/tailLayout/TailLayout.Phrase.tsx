@@ -25,13 +25,12 @@ export const TailLayoutPhrase = ({
 
   const { pronunciation, translation, usedNewWords } = content
   return (
-    <div
-      className={`relative grid h-full w-full grid-rows-[auto_1fr] gap-2 px-5 py-4`}
-    >
+    <div className="relative flex h-full w-full flex-col justify-center gap-2 px-5 py-4">
+      {/* the phrase and its word list sit together in the middle of the card */}
       {/* box - the phrase (tap to hear it), centred and wrapping to the card's
           width, with its optional pronunciation above */}
       <div
-        className="row-start-1 flex min-w-0 flex-col items-center justify-center gap-1.5 text-center"
+        className="flex min-w-0 flex-col items-center justify-center gap-1.5 text-center"
         data-container
       >
         <div className="flex max-w-full flex-col gap-0.5" data-flip>
@@ -53,11 +52,8 @@ export const TailLayoutPhrase = ({
         </div>
       </div>
 
-      <div
-        className="row-start-2 flex min-h-0 flex-col overflow-y-auto"
-        data-container
-      >
-        <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-neutral-700">
+      <div className="flex min-h-0 flex-col overflow-y-auto" data-container>
+        <ul className="flex flex-wrap justify-start gap-x-0.5 gap-y-1">
           {usedNewWords.map((word) => {
             // Skip words that have no meaning in this language (e.g. "morning" in Italian)
             const meaning = word.meaning.find((m) => m.lang === lang)?.text
@@ -74,8 +70,10 @@ export const TailLayoutPhrase = ({
                   onSpeak={say}
                   busy={isSpeaking}
                   className="font-semibold tracking-wide text-[cornflowerblue]"
-                />{' '}
-                <span className="tracking-tighter">{word.word}</span>
+                />
+                <span className="tracking-tighter text-neutral-700">
+                  {word.word}
+                </span>
               </li>
             )
           })}

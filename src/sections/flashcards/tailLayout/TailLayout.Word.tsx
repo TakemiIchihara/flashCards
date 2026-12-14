@@ -72,7 +72,7 @@ export const TailLayoutWord = ({
               </div>
 
               <p className="mt-1 pl-0.5 text-base/[110%]">- {ex.translation}</p>
-              <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1.5">
+              <ul className="mt-1.5 flex flex-wrap justify-start gap-x-0.5 gap-y-1">
                 {ex.usedNewWords.map((word) => (
                   <li
                     key={word.word}
@@ -84,8 +84,10 @@ export const TailLayoutWord = ({
                       onSpeak={say}
                       busy={isSpeaking}
                       className="font-semibold tracking-wide text-[cornflowerblue]"
-                    />{' '}
-                    <span className="tracking-tighter">{word.meaning}</span>
+                    />
+                    <span className="tracking-tighter text-neutral-700">
+                      {word.meaning}
+                    </span>
                   </li>
                 ))}
               </ul>
