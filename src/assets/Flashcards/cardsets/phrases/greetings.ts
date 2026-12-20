@@ -15,6 +15,7 @@ export const greetings: FlashcardsType<'phrase'> = {
           IT: 'Salve',
           KR: '안녕하세요',
           JP: 'こんにちは',
+          ES: 'Hola',
         },
         pronunciation: {
           CN: 'nǐ hǎo',
@@ -35,6 +36,7 @@ export const greetings: FlashcardsType<'phrase'> = {
           IT: 'Buongiorno',
           KR: '안녕히 주무셨어요?',
           JP: 'おはようございます',
+          ES: 'Buenos días',
         },
         pronunciation: {
           CN: 'zǎoshang hǎo',
@@ -63,6 +65,7 @@ export const greetings: FlashcardsType<'phrase'> = {
           IT: 'Buonasera',
           KR: '안녕하세요',
           JP: 'こんばんは',
+          ES: 'Buenas tardes',
         },
         pronunciation: {
           CN: 'wǎnshang hǎo',
@@ -77,6 +80,7 @@ export const greetings: FlashcardsType<'phrase'> = {
               { lang: 'CN', text: '晚上', pronunciation: 'wǎnshang' },
               { lang: 'IT', text: 'sera' },
               { lang: 'JP', text: '晩', pronunciation: 'ban' },
+              { lang: 'ES', text: 'tarde' },
             ],
           },
         ],
@@ -93,6 +97,7 @@ export const greetings: FlashcardsType<'phrase'> = {
           IT: 'Buonanotte',
           KR: '안녕히 주무세요',
           JP: 'おやすみなさい',
+          ES: 'Buenas noches',
         },
         pronunciation: {
           CN: 'wǎn ān',
@@ -105,6 +110,7 @@ export const greetings: FlashcardsType<'phrase'> = {
             meaning: [
               { lang: 'DE', text: 'Nacht' },
               { lang: 'IT', text: 'notte' },
+              { lang: 'ES', text: 'noche' },
             ],
           },
         ],
@@ -121,6 +127,7 @@ export const greetings: FlashcardsType<'phrase'> = {
           IT: 'Arrivederci',
           KR: '안녕히 가세요',
           JP: 'さようなら',
+          ES: 'Adiós',
         },
         pronunciation: {
           CN: 'zàijiàn',
@@ -141,6 +148,7 @@ export const greetings: FlashcardsType<'phrase'> = {
           IT: 'A domani',
           KR: '내일 봐요',
           JP: 'また明日',
+          ES: 'Hasta mañana',
         },
         pronunciation: {
           CN: 'míngtiān jiàn',
@@ -156,6 +164,7 @@ export const greetings: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'domani' },
               { lang: 'KR', text: '내일', pronunciation: 'naeil' },
               { lang: 'JP', text: '明日', pronunciation: 'ashita' },
+              { lang: 'ES', text: 'mañana' },
             ],
           },
         ],
@@ -172,6 +181,7 @@ export const greetings: FlashcardsType<'phrase'> = {
           IT: 'Come sta?',
           KR: '잘 지내세요?',
           JP: 'お元気ですか?',
+          ES: '¿Cómo está?',
         },
         pronunciation: {
           CN: 'zuìjìn hǎo ma',
@@ -192,6 +202,7 @@ export const greetings: FlashcardsType<'phrase'> = {
           IT: 'Sto bene, grazie',
           KR: '잘 지내요, 감사합니다',
           JP: '元気です、ありがとう',
+          ES: 'Estoy bien, gracias',
         },
         pronunciation: {
           CN: 'wǒ hěn hǎo, xièxie',
@@ -207,6 +218,7 @@ export const greetings: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'bene' },
               { lang: 'KR', text: '잘', pronunciation: 'jal' },
               { lang: 'JP', text: '元気', pronunciation: 'genki' },
+              { lang: 'ES', text: 'bien' },
             ],
           },
         ],
@@ -223,6 +235,7 @@ export const greetings: FlashcardsType<'phrase'> = {
           IT: 'Benvenuto',
           KR: '환영합니다',
           JP: 'ようこそ',
+          ES: 'Bienvenido',
         },
         pronunciation: {
           CN: 'huānyíng',
@@ -243,6 +256,7 @@ export const greetings: FlashcardsType<'phrase'> = {
           IT: 'Quanto tempo',
           KR: '오랜만이에요',
           JP: 'お久しぶりです',
+          ES: '¡Cuánto tiempo!',
         },
         pronunciation: {
           CN: 'hǎojiǔ bú jiàn',
@@ -250,7 +264,13 @@ export const greetings: FlashcardsType<'phrase'> = {
           JP: 'ohisashiburi desu',
         },
         usedNewWords: [
-          { word: 'time', meaning: [{ lang: 'IT', text: 'tempo' }] },
+          {
+            word: 'time',
+            meaning: [
+              { lang: 'IT', text: 'tempo' },
+              { lang: 'ES', text: 'tiempo' },
+            ],
+          },
         ],
       },
     },

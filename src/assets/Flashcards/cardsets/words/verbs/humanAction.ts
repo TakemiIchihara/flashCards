@@ -15,6 +15,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           IT: 'andare',
           KR: '가다',
           JP: '行く',
+          ES: 'ir',
         },
         pronunciation: { CN: 'qù', KR: 'gada', JP: 'iku' },
         examples: {
@@ -176,6 +177,32 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Voy a la escuela todos los días.',
+              translation: 'I go to school every day.',
+              usedNewWords: [
+                { word: 'escuela', meaning: 'school' },
+                { word: 'todos los días', meaning: 'every day' },
+              ],
+            },
+            {
+              exPhrase: 'Ella va al trabajo por la mañana.',
+              translation: 'She goes to work in the morning.',
+              usedNewWords: [
+                { word: 'trabajo', meaning: 'work' },
+                { word: 'por la mañana', meaning: 'in the morning' },
+              ],
+            },
+            {
+              exPhrase: 'Vamos a casa ya.',
+              translation: "Let's go home now.",
+              usedNewWords: [
+                { word: 'casa', meaning: 'home / house' },
+                { word: 'ya', meaning: 'now / already' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -191,6 +218,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           IT: 'dormire',
           KR: '자다',
           JP: '寝る',
+          ES: 'dormir',
         },
         pronunciation: { CN: 'shuìjiào', KR: 'jada', JP: 'neru' },
         examples: {
@@ -334,6 +362,33 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Duermo ocho horas cada noche.',
+              translation: 'I sleep for eight hours every night.',
+              usedNewWords: [
+                { word: 'ocho', meaning: 'eight' },
+                { word: 'horas', meaning: 'hours' },
+                { word: 'cada noche', meaning: 'every night' },
+              ],
+            },
+            {
+              exPhrase: 'El bebé está durmiendo ahora.',
+              translation: 'The baby is sleeping now.',
+              usedNewWords: [
+                { word: 'bebé', meaning: 'baby' },
+                { word: 'ahora', meaning: 'now' },
+              ],
+            },
+            {
+              exPhrase: 'Vete a dormir temprano esta noche.',
+              translation: 'Go to sleep early tonight.',
+              usedNewWords: [
+                { word: 'temprano', meaning: 'early' },
+                { word: 'esta noche', meaning: 'tonight' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -349,6 +404,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           IT: 'rimanere',
           KR: '있다',
           JP: 'いる',
+          ES: 'quedarse',
         },
         pronunciation: {
           CN: 'dāi',
@@ -507,6 +563,32 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Por favor, quédate aquí conmigo.',
+              translation: 'Please stay here with me.',
+              usedNewWords: [
+                { word: 'aquí', meaning: 'here' },
+                { word: 'conmigo', meaning: 'with me' },
+              ],
+            },
+            {
+              exPhrase: 'Nos quedamos en casa todo el día.',
+              translation: 'We stayed at home all day.',
+              usedNewWords: [
+                { word: 'en casa', meaning: 'at home' },
+                { word: 'todo el día', meaning: 'all day' },
+              ],
+            },
+            {
+              exPhrase: 'Ella quiere quedarse un poco más.',
+              translation: 'She wants to stay a little longer.',
+              usedNewWords: [
+                { word: 'querer', meaning: 'to want' },
+                { word: 'un poco más', meaning: 'a little longer' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -522,6 +604,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           IT: 'parlare',
           KR: '이야기하다',
           JP: '話す',
+          ES: 'hablar',
         },
         pronunciation: {
           CN: 'liáotiān',
@@ -675,6 +758,26 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¿Podemos hablar un minuto?',
+              translation: 'Can we talk for a minute?',
+              usedNewWords: [
+                { word: 'podemos', meaning: 'can we' },
+                { word: 'minuto', meaning: 'minute' },
+              ],
+            },
+            {
+              exPhrase: 'Él habla con su amigo todos los días.',
+              translation: 'He talks to his friend every day.',
+              usedNewWords: [{ word: 'amigo', meaning: 'friend' }],
+            },
+            {
+              exPhrase: 'Hablemos del plan.',
+              translation: "Let's talk about the plan.",
+              usedNewWords: [{ word: 'plan', meaning: 'plan' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -690,6 +793,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           IT: 'dire',
           KR: '말하다',
           JP: '言う',
+          ES: 'decir',
         },
         pronunciation: { CN: 'shuō', KR: 'malhada', JP: 'iu' },
         examples: {
@@ -833,6 +937,23 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¿Qué has dicho?',
+              translation: 'What did you say?',
+              usedNewWords: [{ word: 'qué', meaning: 'what' }],
+            },
+            {
+              exPhrase: 'Dijo que estaba cansada.',
+              translation: 'She said she was tired.',
+              usedNewWords: [{ word: 'cansada', meaning: 'tired' }],
+            },
+            {
+              exPhrase: 'Tengo algo que decir.',
+              translation: 'I have something to say.',
+              usedNewWords: [{ word: 'algo', meaning: 'something' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -848,6 +969,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           IT: 'pensare',
           KR: '생각하다',
           JP: '思う / 考える',
+          ES: 'pensar',
         },
         pronunciation: {
           CN: 'juéde / xiǎng',
@@ -986,6 +1108,23 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Pienso que es una buena idea.',
+              translation: 'I think this is a good idea.',
+              usedNewWords: [{ word: 'buena idea', meaning: 'good idea' }],
+            },
+            {
+              exPhrase: '¿Qué piensas?',
+              translation: 'What do you think?',
+              usedNewWords: [{ word: 'qué', meaning: 'what' }],
+            },
+            {
+              exPhrase: 'Él está pensando en la pregunta.',
+              translation: 'He is thinking about the question.',
+              usedNewWords: [{ word: 'pregunta', meaning: 'question' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -1001,6 +1140,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           IT: 'lasciare',
           KR: '떠나다',
           JP: '出る',
+          ES: 'irse',
         },
         pronunciation: {
           CN: 'líkāi',
@@ -1142,6 +1282,29 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Hoy se fue de la oficina temprano.',
+              translation: 'She left the office early today.',
+              usedNewWords: [
+                { word: 'oficina', meaning: 'office' },
+                { word: 'temprano', meaning: 'early' },
+              ],
+            },
+            {
+              exPhrase: '¡No te vayas!',
+              translation: "Don't leave!",
+              usedNewWords: [],
+            },
+            {
+              exPhrase: 'Tengo que irme de la reunión ahora.',
+              translation: 'I have to leave the meeting now.',
+              usedNewWords: [
+                { word: 'tener que', meaning: 'to have to' },
+                { word: 'reunión', meaning: 'meeting' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -1157,6 +1320,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           IT: 'mangiare',
           KR: '먹다',
           JP: '食べる',
+          ES: 'comer',
         },
         pronunciation: { CN: 'chī', KR: 'meokda', JP: 'taberu' },
         examples: {
@@ -1286,6 +1450,29 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '何か', meaning: 'something' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Como un cruasán todas las mañanas.',
+              translation: 'I eat a croissant every morning.',
+              usedNewWords: [
+                { word: 'cruasán', meaning: 'croissant' },
+                { word: 'todas las mañanas', meaning: 'every morning' },
+              ],
+            },
+            {
+              exPhrase: 'Anoche comimos juntos.',
+              translation: 'We ate together last night.',
+              usedNewWords: [
+                { word: 'anoche', meaning: 'last night' },
+                { word: 'juntos', meaning: 'together' },
+              ],
+            },
+            {
+              exPhrase: 'Vamos a comer algo.',
+              translation: "Let's eat something.",
+              usedNewWords: [{ word: 'algo', meaning: 'something' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -1301,6 +1488,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           IT: 'volere',
           KR: '원하다 / 싶다',
           JP: '～たい / 欲しい',
+          ES: 'querer',
         },
         pronunciation: {
           CN: 'xiǎng / yào',
@@ -1408,6 +1596,29 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '一杯', meaning: 'a cup' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Quiero ir a casa.',
+              translation: 'I want to go home.',
+              usedNewWords: [
+                { word: 'ir', meaning: 'to go' },
+                { word: 'casa', meaning: 'home' },
+              ],
+            },
+            {
+              exPhrase: '¿Qué quieres comer?',
+              translation: 'What do you want to eat?',
+              usedNewWords: [{ word: 'comer', meaning: 'to eat' }],
+            },
+            {
+              exPhrase: 'Él quiere una taza de café.',
+              translation: 'He wants a cup of coffee.',
+              usedNewWords: [
+                { word: 'taza', meaning: 'cup' },
+                { word: 'café', meaning: 'coffee' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -1423,6 +1634,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           IT: 'piacere',
           KR: '좋아하다',
           JP: '好き',
+          ES: 'gustar',
         },
         pronunciation: {
           CN: 'xǐhuan',
@@ -1546,6 +1758,26 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Me gusta este libro.',
+              translation: 'I like this book.',
+              usedNewWords: [{ word: 'libro', meaning: 'book' }],
+            },
+            {
+              exPhrase: '¿Te gusta el café?',
+              translation: 'Do you like coffee?',
+              usedNewWords: [{ word: 'café', meaning: 'coffee' }],
+            },
+            {
+              exPhrase: 'Nos gusta charlar juntos.',
+              translation: 'We like to talk together.',
+              usedNewWords: [
+                { word: 'charlar', meaning: 'to chat' },
+                { word: 'juntos', meaning: 'together' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -1561,6 +1793,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           IT: 'scrivere',
           KR: '쓰다',
           JP: '書く',
+          ES: 'escribir',
         },
         pronunciation: { CN: 'xiě', KR: 'sseuda', JP: 'kaku' },
         examples: {
@@ -1699,6 +1932,29 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '答え', meaning: 'answer' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Le escribo una carta a mi amigo.',
+              translation: 'I write a letter to my friend.',
+              usedNewWords: [
+                { word: 'carta', meaning: 'letter' },
+                { word: 'amigo', meaning: 'friend' },
+              ],
+            },
+            {
+              exPhrase: 'Escribió su nombre en el papel.',
+              translation: 'He wrote his name on the paper.',
+              usedNewWords: [
+                { word: 'nombre', meaning: 'name' },
+                { word: 'papel', meaning: 'paper' },
+              ],
+            },
+            {
+              exPhrase: 'Por favor, escribe tu respuesta aquí.',
+              translation: 'Please write your answer here.',
+              usedNewWords: [{ word: 'respuesta', meaning: 'answer' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -1714,6 +1970,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           IT: 'leggere',
           KR: '읽다',
           JP: '読む',
+          ES: 'leer',
         },
         pronunciation: { CN: 'kàn / dú', KR: 'ikda', JP: 'yomu' },
         examples: {
@@ -1822,6 +2079,26 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Leo un libro cada noche.',
+              translation: 'I read a book every night.',
+              usedNewWords: [
+                { word: 'libro', meaning: 'book' },
+                { word: 'cada noche', meaning: 'every night' },
+              ],
+            },
+            {
+              exPhrase: 'Ella está leyendo una carta.',
+              translation: 'She is reading a letter.',
+              usedNewWords: [{ word: 'carta', meaning: 'letter' }],
+            },
+            {
+              exPhrase: '¿Te gusta leer?',
+              translation: 'Do you like to read?',
+              usedNewWords: [{ word: 'gustar', meaning: 'to like' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -1837,6 +2114,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           IT: 'usare',
           KR: '쓰다 / 사용하다',
           JP: '使う',
+          ES: 'usar',
         },
         pronunciation: {
           CN: 'yòng',
@@ -1966,6 +2244,29 @@ export const humanAction: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '部屋', meaning: 'room' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Uso el móvil todos los días.',
+              translation: 'I use my phone every day.',
+              usedNewWords: [{ word: 'móvil', meaning: 'mobile phone' }],
+            },
+            {
+              exPhrase: '¿Puedo usar tu bolígrafo?',
+              translation: 'Can I use your pen?',
+              usedNewWords: [
+                { word: 'puedo', meaning: 'can I' },
+                { word: 'bolígrafo', meaning: 'pen' },
+              ],
+            },
+            {
+              exPhrase: 'Usamos esta sala para las reuniones.',
+              translation: 'We use this room for meetings.',
+              usedNewWords: [
+                { word: 'sala', meaning: 'room' },
+                { word: 'reuniones', meaning: 'meetings' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -1981,6 +2282,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           IT: 'aspettare',
           KR: '기다리다',
           JP: '待つ',
+          ES: 'esperar',
         },
         pronunciation: {
           CN: 'děng',
@@ -2095,6 +2397,29 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Por favor, espera aquí.',
+              translation: 'Please wait here.',
+              usedNewWords: [{ word: 'aquí', meaning: 'here' }],
+            },
+            {
+              exPhrase: 'Esperé el autobús una hora.',
+              translation: 'I waited for the bus for an hour.',
+              usedNewWords: [
+                { word: 'autobús', meaning: 'bus' },
+                { word: 'una hora', meaning: 'an hour' },
+              ],
+            },
+            {
+              exPhrase: '¿Puedes esperar un minuto?',
+              translation: 'Can you wait a minute?',
+              usedNewWords: [
+                { word: 'puedes', meaning: 'can you' },
+                { word: 'minuto', meaning: 'minute' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -2110,6 +2435,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           IT: 'alzarsi',
           KR: '일어나다',
           JP: '起きる',
+          ES: 'levantarse',
         },
         pronunciation: {
           CN: 'qǐchuáng',
@@ -2223,6 +2549,26 @@ export const humanAction: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Me levanto temprano todas las mañanas.',
+              translation: 'I get up early every morning.',
+              usedNewWords: [{ word: 'temprano', meaning: 'early' }],
+            },
+            {
+              exPhrase: 'Hoy ella se levantó tarde.',
+              translation: 'She got up late today.',
+              usedNewWords: [
+                { word: 'hoy', meaning: 'today' },
+                { word: 'tarde', meaning: 'late' },
+              ],
+            },
+            {
+              exPhrase: 'Levántate ya, por favor.',
+              translation: 'Please get up now.',
+              usedNewWords: [{ word: 'ya', meaning: 'now / already' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -2238,6 +2584,7 @@ export const humanAction: FlashcardsType<'verb'> = {
           IT: 'comprare',
           KR: '사다',
           JP: '買う',
+          ES: 'comprar',
         },
         pronunciation: { CN: 'mǎi', KR: 'sada', JP: 'kau' },
         examples: {
@@ -2337,6 +2684,26 @@ export const humanAction: FlashcardsType<'verb'> = {
               romanized: 'Pan wo katte moraemasu ka?',
               translation: 'Can you buy some bread?',
               usedNewWords: [{ word: 'パン', meaning: 'bread' }],
+            },
+          ],
+          ES: [
+            {
+              exPhrase: 'Quiero comprar un libro nuevo.',
+              translation: 'I want to buy a new book.',
+              usedNewWords: [
+                { word: 'libro', meaning: 'book' },
+                { word: 'nuevo', meaning: 'new' },
+              ],
+            },
+            {
+              exPhrase: 'Ella compró café.',
+              translation: 'She bought some coffee.',
+              usedNewWords: [{ word: 'café', meaning: 'coffee' }],
+            },
+            {
+              exPhrase: '¿Puedes comprar pan?',
+              translation: 'Can you buy some bread?',
+              usedNewWords: [{ word: 'pan', meaning: 'bread' }],
             },
           ],
         },

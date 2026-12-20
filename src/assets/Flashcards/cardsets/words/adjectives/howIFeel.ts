@@ -15,6 +15,7 @@ export const howIFeel: FlashcardsType<'verb'> = {
           IT: 'stanco',
           KR: '피곤하다',
           JP: '疲れた',
+          ES: 'cansado',
         },
         pronunciation: { CN: 'lèi', KR: 'pigonhada', JP: 'tsukareta' },
         examples: {
@@ -137,6 +138,31 @@ export const howIFeel: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Estoy muerto de cansancio.',
+              translation: "I'm dead tired.",
+              usedNewWords: [
+                { word: 'muerto', meaning: 'dead' },
+                { word: 'cansancio', meaning: 'tiredness' },
+              ],
+            },
+            {
+              exPhrase: '¿Estás cansado? Tienes cara de cansado.',
+              translation: 'Are you tired? You look tired.',
+              usedNewWords: [
+                { word: 'tener cara de', meaning: 'to look (+ adjective)' },
+              ],
+            },
+            {
+              exPhrase: 'Estoy demasiado cansado para cocinar.',
+              translation: "I'm too tired to cook.",
+              usedNewWords: [
+                { word: 'demasiado', meaning: 'too' },
+                { word: 'cocinar', meaning: 'to cook' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -152,6 +178,7 @@ export const howIFeel: FlashcardsType<'verb'> = {
           IT: 'avere fame',
           KR: '배고프다',
           JP: 'お腹が空いた',
+          ES: 'tener hambre',
         },
         pronunciation: { CN: 'è', KR: 'baegopeuda', JP: 'onaka ga suita' },
         examples: {
@@ -261,6 +288,26 @@ export const howIFeel: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: 'まだ', meaning: 'yet, still' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Tengo hambre, ¿comemos algo?',
+              translation: "I'm hungry, shall we eat something?",
+              usedNewWords: [
+                { word: 'comer', meaning: 'to eat' },
+                { word: 'algo', meaning: 'something' },
+              ],
+            },
+            {
+              exPhrase: '¿Tienes hambre?',
+              translation: 'Are you hungry?',
+              usedNewWords: [],
+            },
+            {
+              exPhrase: 'Todavía no tengo hambre.',
+              translation: "I'm not hungry yet.",
+              usedNewWords: [{ word: 'todavía', meaning: 'yet / still' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -276,6 +323,7 @@ export const howIFeel: FlashcardsType<'verb'> = {
           IT: 'pieno',
           KR: '배부르다',
           JP: 'お腹いっぱい',
+          ES: 'lleno',
         },
         pronunciation: { CN: 'bǎo', KR: 'baebureuda', JP: 'onaka ippai' },
         examples: {
@@ -396,6 +444,26 @@ export const howIFeel: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: 'もう', meaning: 'already' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'No, gracias, estoy lleno.',
+              translation: "No thanks, I'm full.",
+              usedNewWords: [{ word: 'gracias', meaning: 'thank you' }],
+            },
+            {
+              exPhrase: 'He comido demasiado, no puedo más.',
+              translation: "I ate too much, I can't eat another bite.",
+              usedNewWords: [
+                { word: 'demasiado', meaning: 'too much' },
+                { word: 'no puedo más', meaning: "I can't (take) any more" },
+              ],
+            },
+            {
+              exPhrase: '¿Ya estás lleno?',
+              translation: 'Are you full already?',
+              usedNewWords: [{ word: 'ya', meaning: 'already' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -411,6 +479,7 @@ export const howIFeel: FlashcardsType<'verb'> = {
           IT: 'impegnato',
           KR: '바쁘다',
           JP: '忙しい',
+          ES: 'ocupado',
         },
         pronunciation: { CN: 'máng', KR: 'bappeuda', JP: 'isogashii' },
         examples: {
@@ -542,6 +611,29 @@ export const howIFeel: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '最近', meaning: 'lately' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Ahora estoy ocupado, te llamo luego.',
+              translation: "I'm busy right now, I'll call you back later.",
+              usedNewWords: [
+                { word: 'ahora', meaning: 'now' },
+                { word: 'luego', meaning: 'later' },
+              ],
+            },
+            {
+              exPhrase: 'Esta semana tengo mucho que hacer.',
+              translation: "I've got a lot to do this week.",
+              usedNewWords: [
+                { word: 'semana', meaning: 'week' },
+                { word: 'mucho que hacer', meaning: 'a lot to do' },
+              ],
+            },
+            {
+              exPhrase: '¿Estás ocupado estos días?',
+              translation: 'Have you been busy these days?',
+              usedNewWords: [{ word: 'estos días', meaning: 'these days' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -557,6 +649,7 @@ export const howIFeel: FlashcardsType<'verb'> = {
           IT: 'malato',
           KR: '아프다',
           JP: '具合が悪い',
+          ES: 'enfermo',
         },
         pronunciation: { CN: 'bù shūfu', KR: 'apeuda', JP: 'guai ga warui' },
         examples: {
@@ -680,6 +773,31 @@ export const howIFeel: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'No me encuentro bien.',
+              translation: "I don't feel well.",
+              usedNewWords: [
+                { word: 'encontrarse', meaning: 'to feel (well / unwell)' },
+              ],
+            },
+            {
+              exPhrase: 'Estoy enfermo, hoy me quedo en casa.',
+              translation: "I'm sick, I'm staying home today.",
+              usedNewWords: [
+                { word: 'quedarse', meaning: 'to stay' },
+                { word: 'en casa', meaning: 'at home' },
+              ],
+            },
+            {
+              exPhrase: 'Me duele la cabeza.',
+              translation: 'I have a headache.',
+              usedNewWords: [
+                { word: 'doler', meaning: 'to hurt' },
+                { word: 'cabeza', meaning: 'head' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -695,6 +813,7 @@ export const howIFeel: FlashcardsType<'verb'> = {
           IT: 'contento',
           KR: '기쁘다',
           JP: '嬉しい',
+          ES: 'contento',
         },
         pronunciation: { CN: 'kāixīn', KR: 'gippeuda', JP: 'ureshii' },
         examples: {
@@ -813,6 +932,26 @@ export const howIFeel: FlashcardsType<'verb'> = {
               romanized: 'Sasotte kurete arigatou. Ureshii!',
               translation: "Thanks for inviting me. I'm so happy!",
               usedNewWords: [{ word: '誘う', meaning: 'invite' }],
+            },
+          ],
+          ES: [
+            {
+              exPhrase: '¡Qué contento estoy de verte!',
+              translation: "I'm so happy to see you!",
+              usedNewWords: [{ word: 'verte', meaning: 'to see you' }],
+            },
+            {
+              exPhrase: 'Me alegro de que estés aquí.',
+              translation: "I'm glad you're here.",
+              usedNewWords: [{ word: 'alegrarse', meaning: 'to be glad' }],
+            },
+            {
+              exPhrase: '¡Qué bien! Estoy muy feliz.',
+              translation: "That's great! I'm really happy.",
+              usedNewWords: [
+                { word: '¡Qué bien!', meaning: "That's great!" },
+                { word: 'feliz', meaning: 'happy' },
+              ],
             },
           ],
         },

@@ -15,6 +15,7 @@ export const outAndAbout: FlashcardsType<'verb'> = {
           IT: 'venire',
           KR: '오다',
           JP: '来る',
+          ES: 'venir',
         },
         pronunciation: { CN: 'lái', KR: 'oda', JP: 'kuru' },
         examples: {
@@ -127,6 +128,26 @@ export const outAndAbout: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '来られる', meaning: 'can come' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Ven aquí, por favor.',
+              translation: 'Please come here.',
+              usedNewWords: [{ word: 'aquí', meaning: 'here' }],
+            },
+            {
+              exPhrase: '¿Cuándo vienes a mi casa?',
+              translation: 'When are you coming to my place?',
+              usedNewWords: [
+                { word: 'cuándo', meaning: 'when' },
+                { word: 'mi casa', meaning: 'my place' },
+              ],
+            },
+            {
+              exPhrase: '¿Puedes venir mañana?',
+              translation: 'Can you come tomorrow?',
+              usedNewWords: [{ word: 'mañana', meaning: 'tomorrow' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -142,6 +163,7 @@ export const outAndAbout: FlashcardsType<'verb'> = {
           IT: 'tornare',
           KR: '돌아오다',
           JP: '帰る',
+          ES: 'volver',
         },
         pronunciation: { CN: 'huílai', KR: 'doraoda', JP: 'kaeru' },
         examples: {
@@ -259,6 +281,26 @@ export const outAndAbout: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¿A qué hora vuelves?',
+              translation: 'What time are you coming back?',
+              usedNewWords: [{ word: 'a qué hora', meaning: 'what time' }],
+            },
+            {
+              exPhrase: 'Volví ayer del viaje.',
+              translation: 'I came back from my trip yesterday.',
+              usedNewWords: [
+                { word: 'ayer', meaning: 'yesterday' },
+                { word: 'viaje', meaning: 'trip' },
+              ],
+            },
+            {
+              exPhrase: 'Vuelvo enseguida.',
+              translation: "I'll be right back.",
+              usedNewWords: [{ word: 'enseguida', meaning: 'right away' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -274,6 +316,7 @@ export const outAndAbout: FlashcardsType<'verb'> = {
           IT: 'arrivare',
           KR: '도착하다',
           JP: '着く',
+          ES: 'llegar',
         },
         pronunciation: { CN: 'dào', KR: 'dochakada', JP: 'tsuku' },
         examples: {
@@ -404,6 +447,26 @@ export const outAndAbout: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'El tren llega a las ocho.',
+              translation: 'The train arrives at eight.',
+              usedNewWords: [
+                { word: 'tren', meaning: 'train' },
+                { word: 'a las ocho', meaning: 'at eight' },
+              ],
+            },
+            {
+              exPhrase: 'Llámame cuando llegues.',
+              translation: 'Call me when you arrive.',
+              usedNewWords: [{ word: 'cuando', meaning: 'when' }],
+            },
+            {
+              exPhrase: 'Llegamos tarde.',
+              translation: 'We arrived late.',
+              usedNewWords: [{ word: 'tarde', meaning: 'late' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -419,6 +482,7 @@ export const outAndAbout: FlashcardsType<'verb'> = {
           IT: 'vedere',
           KR: '보다',
           JP: '見る',
+          ES: 'ver',
         },
         pronunciation: { CN: 'kànjiàn', KR: 'boda', JP: 'miru' },
         examples: {
@@ -539,6 +603,26 @@ export const outAndAbout: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '駅', meaning: 'station' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¿Has visto la película?',
+              translation: 'Did you see the movie?',
+              usedNewWords: [{ word: 'película', meaning: 'movie' }],
+            },
+            {
+              exPhrase: 'Desde aquí veo el mar.',
+              translation: 'I can see the sea from here.',
+              usedNewWords: [
+                { word: 'desde aquí', meaning: 'from here' },
+                { word: 'mar', meaning: 'sea' },
+              ],
+            },
+            {
+              exPhrase: 'La vi en la estación.',
+              translation: 'I saw her at the station.',
+              usedNewWords: [{ word: 'estación', meaning: 'station' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -554,6 +638,7 @@ export const outAndAbout: FlashcardsType<'verb'> = {
           IT: 'cercare',
           KR: '찾다',
           JP: '探す',
+          ES: 'buscar',
         },
         pronunciation: { CN: 'zhǎo', KR: 'chatda', JP: 'sagasu' },
         examples: {
@@ -658,6 +743,26 @@ export const outAndAbout: FlashcardsType<'verb'> = {
               usedNewWords: [],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Estoy buscando mis llaves.',
+              translation: "I'm looking for my keys.",
+              usedNewWords: [{ word: 'llaves', meaning: 'keys' }],
+            },
+            {
+              exPhrase: 'Ella busca un trabajo nuevo.',
+              translation: "She's looking for a new job.",
+              usedNewWords: [
+                { word: 'trabajo', meaning: 'job' },
+                { word: 'nuevo', meaning: 'new' },
+              ],
+            },
+            {
+              exPhrase: '¿Qué busca?',
+              translation: 'What are you looking for?',
+              usedNewWords: [{ word: 'qué', meaning: 'what' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -673,6 +778,7 @@ export const outAndAbout: FlashcardsType<'verb'> = {
           IT: 'pagare',
           KR: '내다',
           JP: '払う',
+          ES: 'pagar',
         },
         pronunciation: { CN: 'fùqián', KR: 'naeda', JP: 'harau' },
         examples: {
@@ -795,6 +901,26 @@ export const outAndAbout: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: 'レジ', meaning: 'register / checkout' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¿Quién paga hoy?',
+              translation: "Who's paying today?",
+              usedNewWords: [
+                { word: 'quién', meaning: 'who' },
+                { word: 'hoy', meaning: 'today' },
+              ],
+            },
+            {
+              exPhrase: 'Ya he pagado.',
+              translation: "I've already paid.",
+              usedNewWords: [{ word: 'ya', meaning: 'already' }],
+            },
+            {
+              exPhrase: 'Se paga en la caja.',
+              translation: 'You pay at the register.',
+              usedNewWords: [{ word: 'caja', meaning: 'register / checkout' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -810,6 +936,7 @@ export const outAndAbout: FlashcardsType<'verb'> = {
           IT: 'lavorare',
           KR: '일하다',
           JP: '働く',
+          ES: 'trabajar',
         },
         pronunciation: { CN: 'gōngzuò', KR: 'ilhada', JP: 'hataraku' },
         examples: {
@@ -923,6 +1050,26 @@ export const outAndAbout: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '〜すぎ', meaning: 'too much' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Trabajo en un banco.',
+              translation: 'I work at a bank.',
+              usedNewWords: [{ word: 'banco', meaning: 'bank' }],
+            },
+            {
+              exPhrase: 'Los viernes trabaja desde casa.',
+              translation: 'He works from home on Fridays.',
+              usedNewWords: [
+                { word: 'viernes', meaning: 'Friday(s)' },
+                { word: 'desde casa', meaning: 'from home' },
+              ],
+            },
+            {
+              exPhrase: 'Trabajas demasiado.',
+              translation: 'You work too much.',
+              usedNewWords: [{ word: 'demasiado', meaning: 'too much' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -938,6 +1085,7 @@ export const outAndAbout: FlashcardsType<'verb'> = {
           IT: 'giocare',
           KR: '놀다',
           JP: '遊ぶ',
+          ES: 'jugar',
         },
         pronunciation: { CN: 'wán', KR: 'nolda', JP: 'asobu' },
         examples: {
@@ -1067,6 +1215,30 @@ export const outAndAbout: FlashcardsType<'verb'> = {
                 { word: '息子', meaning: 'son' },
                 { word: '放課後', meaning: 'after school' },
                 { word: '友達', meaning: 'friend' },
+              ],
+            },
+          ],
+          ES: [
+            {
+              exPhrase: 'Los niños juegan en el parque.',
+              translation: 'The children are playing in the park.',
+              usedNewWords: [
+                { word: 'niños', meaning: 'children' },
+                { word: 'parque', meaning: 'park' },
+              ],
+            },
+            {
+              exPhrase: 'Vamos a jugar fuera.',
+              translation: "Let's play outside.",
+              usedNewWords: [{ word: 'fuera', meaning: 'outside' }],
+            },
+            {
+              exPhrase: 'Mi hijo juega con sus amigos después del colegio.',
+              translation: 'My son plays with his friends after school.',
+              usedNewWords: [
+                { word: 'hijo', meaning: 'son' },
+                { word: 'amigos', meaning: 'friends' },
+                { word: 'después del colegio', meaning: 'after school' },
               ],
             },
           ],

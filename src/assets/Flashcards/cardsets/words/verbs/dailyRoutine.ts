@@ -15,6 +15,7 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
           IT: 'bere',
           KR: '마시다',
           JP: '飲む',
+          ES: 'beber',
         },
         pronunciation: { CN: 'hē', KR: 'masida', JP: 'nomu' },
         examples: {
@@ -163,6 +164,29 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Bebo café todas las mañanas.',
+              translation: 'I drink coffee every morning.',
+              usedNewWords: [
+                { word: 'café', meaning: 'coffee' },
+                { word: 'todas las mañanas', meaning: 'every morning' },
+              ],
+            },
+            {
+              exPhrase: 'Bebe un poco de agua, por favor.',
+              translation: 'Please drink some water.',
+              usedNewWords: [
+                { word: 'un poco de', meaning: 'a little / some' },
+                { word: 'agua', meaning: 'water' },
+              ],
+            },
+            {
+              exPhrase: 'Él no bebe alcohol.',
+              translation: "He doesn't drink alcohol.",
+              usedNewWords: [{ word: 'alcohol', meaning: 'alcohol' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -178,6 +202,7 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
           IT: 'cucinare',
           KR: '요리하다',
           JP: '料理する',
+          ES: 'cocinar',
         },
         pronunciation: { CN: 'zuòfàn', KR: 'yorihada', JP: 'ryōri suru' },
         examples: {
@@ -301,6 +326,28 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '一緒に', meaning: 'together' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Cocino todas las noches.',
+              translation: 'I cook every evening.',
+              usedNewWords: [
+                { word: 'todas las noches', meaning: 'every evening / night' },
+              ],
+            },
+            {
+              exPhrase: 'Mi madre cocina muy bien.',
+              translation: 'My mother cooks very well.',
+              usedNewWords: [
+                { word: 'madre', meaning: 'mother' },
+                { word: 'muy bien', meaning: 'very well' },
+              ],
+            },
+            {
+              exPhrase: '¿Cocinamos juntos?',
+              translation: 'Shall we cook together?',
+              usedNewWords: [{ word: 'juntos', meaning: 'together' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -316,6 +363,7 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
           IT: 'lavare',
           KR: '씻다',
           JP: '洗う',
+          ES: 'lavar',
         },
         pronunciation: { CN: 'xǐ', KR: 'ssitda', JP: 'arau' },
         examples: {
@@ -457,6 +505,30 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '野菜', meaning: 'vegetables' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Lávate las manos antes de comer.',
+              translation: 'Wash your hands before eating.',
+              usedNewWords: [
+                { word: 'manos', meaning: 'hands' },
+                { word: 'antes de', meaning: 'before' },
+              ],
+            },
+            {
+              exPhrase: 'Lavo los platos después de cenar.',
+              translation: 'I wash the dishes after dinner.',
+              usedNewWords: [
+                { word: 'platos', meaning: 'dishes' },
+                { word: 'después de', meaning: 'after' },
+                { word: 'cenar', meaning: 'to have dinner' },
+              ],
+            },
+            {
+              exPhrase: 'Lava las verduras, por favor.',
+              translation: 'Please wash the vegetables.',
+              usedNewWords: [{ word: 'verduras', meaning: 'vegetables' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -472,6 +544,7 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
           IT: 'pulire',
           KR: '청소하다',
           JP: '掃除する',
+          ES: 'limpiar',
         },
         pronunciation: { CN: 'dǎsǎo', KR: 'cheongsohada', JP: 'sōji suru' },
         examples: {
@@ -601,6 +674,32 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Los sábados limpio mi habitación.',
+              translation: 'I clean my room on Saturdays.',
+              usedNewWords: [
+                { word: 'sábados', meaning: 'Saturdays' },
+                { word: 'habitación', meaning: 'room' },
+              ],
+            },
+            {
+              exPhrase: 'Limpiemos la cocina juntos.',
+              translation: "Let's clean the kitchen together.",
+              usedNewWords: [
+                { word: 'cocina', meaning: 'kitchen' },
+                { word: 'juntos', meaning: 'together' },
+              ],
+            },
+            {
+              exPhrase: 'Él ya ha limpiado el baño.',
+              translation: 'He has already cleaned the bathroom.',
+              usedNewWords: [
+                { word: 'ya', meaning: 'already' },
+                { word: 'baño', meaning: 'bathroom' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -616,6 +715,7 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
           IT: 'indossare',
           KR: '입다',
           JP: '着る',
+          ES: 'llevar',
         },
         pronunciation: { CN: 'chuān', KR: 'ipda', JP: 'kiru' },
         examples: {
@@ -751,6 +851,30 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Hace frío, ponte un abrigo.',
+              translation: "It's cold, so put on a coat.",
+              usedNewWords: [
+                { word: 'hace frío', meaning: "it's cold" },
+                { word: 'ponerse', meaning: 'to put on' },
+                { word: 'abrigo', meaning: 'coat' },
+              ],
+            },
+            {
+              exPhrase: '¿Qué vas a llevar mañana?',
+              translation: 'What will you wear tomorrow?',
+              usedNewWords: [{ word: 'mañana', meaning: 'tomorrow' }],
+            },
+            {
+              exPhrase: 'Ella lleva una camisa blanca.',
+              translation: 'She is wearing a white shirt.',
+              usedNewWords: [
+                { word: 'camisa', meaning: 'shirt' },
+                { word: 'blanca', meaning: 'white' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -766,6 +890,7 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
           IT: 'riposare',
           KR: '쉬다',
           JP: '休む',
+          ES: 'descansar',
         },
         pronunciation: { CN: 'xiūxi', KR: 'swida', JP: 'yasumu' },
         examples: {
@@ -891,6 +1016,29 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '十分', meaning: 'ten minutes' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Descansa un poco.',
+              translation: 'Rest a little.',
+              usedNewWords: [{ word: 'un poco', meaning: 'a little' }],
+            },
+            {
+              exPhrase: 'Los fines de semana descanso en casa.',
+              translation: 'I rest at home on weekends.',
+              usedNewWords: [
+                { word: 'fines de semana', meaning: 'weekends' },
+                { word: 'en casa', meaning: 'at home' },
+              ],
+            },
+            {
+              exPhrase: 'Descansemos diez minutos.',
+              translation: "Let's rest for ten minutes.",
+              usedNewWords: [
+                { word: 'diez', meaning: 'ten' },
+                { word: 'minutos', meaning: 'minutes' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -906,6 +1054,7 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
           IT: 'aprire',
           KR: '열다',
           JP: '開ける',
+          ES: 'abrir',
         },
         pronunciation: { CN: 'dǎkāi', KR: 'yeolda', JP: 'akeru' },
         examples: {
@@ -1028,6 +1177,26 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: 'ドア', meaning: 'door' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¿Puedes abrir la ventana?',
+              translation: 'Could you open the window?',
+              usedNewWords: [{ word: 'ventana', meaning: 'window' }],
+            },
+            {
+              exPhrase: 'La tienda abre a las nueve.',
+              translation: 'The shop opens at nine.',
+              usedNewWords: [
+                { word: 'tienda', meaning: 'shop' },
+                { word: 'a las nueve', meaning: 'at nine' },
+              ],
+            },
+            {
+              exPhrase: 'No abras la puerta.',
+              translation: "Don't open the door.",
+              usedNewWords: [{ word: 'puerta', meaning: 'door' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -1043,6 +1212,7 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
           IT: 'chiudere',
           KR: '닫다',
           JP: '閉める',
+          ES: 'cerrar',
         },
         pronunciation: { CN: 'guān', KR: 'datda', JP: 'shimeru' },
         examples: {
@@ -1154,6 +1324,26 @@ export const dailyRoutine: FlashcardsType<'verb'> = {
               romanized: 'Mado wo shimemashita ka?',
               translation: 'Did you close the window?',
               usedNewWords: [],
+            },
+          ],
+          ES: [
+            {
+              exPhrase: 'Cierra la puerta, por favor.',
+              translation: 'Please close the door.',
+              usedNewWords: [{ word: 'puerta', meaning: 'door' }],
+            },
+            {
+              exPhrase: 'El banco cierra a las cuatro.',
+              translation: 'The bank closes at four.',
+              usedNewWords: [
+                { word: 'banco', meaning: 'bank' },
+                { word: 'a las cuatro', meaning: 'at four' },
+              ],
+            },
+            {
+              exPhrase: '¿Has cerrado la ventana?',
+              translation: 'Did you close the window?',
+              usedNewWords: [{ word: 'ventana', meaning: 'window' }],
             },
           ],
         },

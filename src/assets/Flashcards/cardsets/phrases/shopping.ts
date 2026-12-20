@@ -15,6 +15,7 @@ export const shopping: FlashcardsType<'phrase'> = {
           IT: 'Avete …?',
           KR: '…있어요?',
           JP: '…はありますか?',
+          ES: '¿Tienen …?',
         },
         pronunciation: {
           CN: 'yǒu … ma',
@@ -30,6 +31,7 @@ export const shopping: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'avere' },
               { lang: 'KR', text: '있다', pronunciation: 'itda' },
               { lang: 'JP', text: 'ある', pronunciation: 'aru' },
+              { lang: 'ES', text: 'tener' },
             ],
           },
         ],
@@ -46,6 +48,7 @@ export const shopping: FlashcardsType<'phrase'> = {
           IT: 'Sto solo guardando',
           KR: '그냥 구경하는 거예요',
           JP: '見ているだけです',
+          ES: 'Solo estoy mirando',
         },
         pronunciation: {
           CN: 'wǒ zhǐshì kànkan',
@@ -61,6 +64,7 @@ export const shopping: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'guardare' },
               { lang: 'KR', text: '구경하다', pronunciation: 'gugyeonghada' },
               { lang: 'JP', text: '見る', pronunciation: 'miru' },
+              { lang: 'ES', text: 'mirar' },
             ],
           },
         ],
@@ -77,6 +81,7 @@ export const shopping: FlashcardsType<'phrase'> = {
           IT: 'Posso provarlo?',
           KR: '입어 봐도 돼요?',
           JP: '試着してもいいですか?',
+          ES: '¿Puedo probármelo?',
         },
         pronunciation: {
           CN: 'kěyǐ shìchuān ma',
@@ -91,6 +96,7 @@ export const shopping: FlashcardsType<'phrase'> = {
               { lang: 'CN', text: '试穿', pronunciation: 'shìchuān' },
               { lang: 'IT', text: 'provare' },
               { lang: 'JP', text: '試着', pronunciation: 'shichaku' },
+              { lang: 'ES', text: 'probarse' },
             ],
           },
           {
@@ -111,6 +117,7 @@ export const shopping: FlashcardsType<'phrase'> = {
           IT: "C'è una taglia più grande?",
           KR: '더 큰 사이즈 있어요?',
           JP: 'もっと大きいサイズはありますか?',
+          ES: '¿Hay una talla más grande?',
         },
         pronunciation: {
           CN: 'yǒu dà yìdiǎn de ma',
@@ -126,6 +133,7 @@ export const shopping: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'grande' },
               { lang: 'KR', text: '크다', pronunciation: 'keuda' },
               { lang: 'JP', text: '大きい', pronunciation: 'ōkii' },
+              { lang: 'ES', text: 'grande' },
             ],
           },
           {
@@ -135,6 +143,7 @@ export const shopping: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'taglia' },
               { lang: 'KR', text: '사이즈', pronunciation: 'saijeu' },
               { lang: 'JP', text: 'サイズ', pronunciation: 'saizu' },
+              { lang: 'ES', text: 'talla' },
             ],
           },
         ],
@@ -151,6 +160,7 @@ export const shopping: FlashcardsType<'phrase'> = {
           IT: "C'è in un altro colore?",
           KR: '다른 색 있어요?',
           JP: '他の色はありますか?',
+          ES: '¿Lo tienen en otro color?',
         },
         pronunciation: {
           CN: 'yǒu bié de yánsè ma',
@@ -166,6 +176,7 @@ export const shopping: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'colore' },
               { lang: 'KR', text: '색', pronunciation: 'saek' },
               { lang: 'JP', text: '色', pronunciation: 'iro' },
+              { lang: 'ES', text: 'color' },
             ],
           },
           {
@@ -176,6 +187,7 @@ export const shopping: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'altro' },
               { lang: 'KR', text: '다른', pronunciation: 'dareun' },
               { lang: 'JP', text: '他の', pronunciation: 'hoka no' },
+              { lang: 'ES', text: 'otro' },
             ],
           },
         ],
@@ -192,6 +204,7 @@ export const shopping: FlashcardsType<'phrase'> = {
           IT: 'È troppo caro',
           KR: '너무 비싸요',
           JP: '高すぎます',
+          ES: 'Es demasiado caro',
         },
         pronunciation: {
           CN: 'tài guì le',
@@ -207,6 +220,7 @@ export const shopping: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'caro' },
               { lang: 'KR', text: '비싸다', pronunciation: 'bissada' },
               { lang: 'JP', text: '高い', pronunciation: 'takai' },
+              { lang: 'ES', text: 'caro' },
             ],
           },
           {
@@ -217,6 +231,7 @@ export const shopping: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'troppo' },
               { lang: 'KR', text: '너무', pronunciation: 'neomu' },
               { lang: 'JP', text: '〜すぎる', pronunciation: 'sugiru' },
+              { lang: 'ES', text: 'demasiado' },
             ],
           },
         ],
@@ -233,6 +248,7 @@ export const shopping: FlashcardsType<'phrase'> = {
           IT: 'Può farmi uno sconto?',
           KR: '좀 깎아 주세요',
           JP: '少し安くなりますか?',
+          ES: '¿Me puede hacer un descuento?',
         },
         pronunciation: {
           CN: 'néng piányi yìdiǎn ma',
@@ -253,6 +269,7 @@ export const shopping: FlashcardsType<'phrase'> = {
             meaning: [
               { lang: 'IT', text: 'sconto' },
               { lang: 'KR', text: '깎다', pronunciation: 'kkakda' },
+              { lang: 'ES', text: 'descuento' },
             ],
           },
         ],
@@ -269,6 +286,7 @@ export const shopping: FlashcardsType<'phrase'> = {
           IT: 'Lo prendo',
           KR: '이걸로 할게요',
           JP: 'これにします',
+          ES: 'Me lo llevo',
         },
         pronunciation: {
           CN: 'wǒ yào zhège',
@@ -282,6 +300,7 @@ export const shopping: FlashcardsType<'phrase'> = {
               { lang: 'DE', text: 'nehmen' },
               { lang: 'CN', text: '要', pronunciation: 'yào' },
               { lang: 'IT', text: 'prendere' },
+              { lang: 'ES', text: 'llevarse' },
             ],
           },
         ],
@@ -298,6 +317,7 @@ export const shopping: FlashcardsType<'phrase'> = {
           IT: 'Posso pagare con la carta?',
           KR: '카드 돼요?',
           JP: 'カードで払えますか?',
+          ES: '¿Puedo pagar con tarjeta?',
         },
         pronunciation: {
           CN: 'kěyǐ shuākǎ ma',
@@ -313,6 +333,7 @@ export const shopping: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'carta' },
               { lang: 'KR', text: '카드', pronunciation: 'kadeu' },
               { lang: 'JP', text: 'カード', pronunciation: 'kādo' },
+              { lang: 'ES', text: 'tarjeta' },
             ],
           },
           {
@@ -321,6 +342,7 @@ export const shopping: FlashcardsType<'phrase'> = {
               { lang: 'DE', text: 'zahlen' },
               { lang: 'IT', text: 'pagare' },
               { lang: 'JP', text: '払う', pronunciation: 'harau' },
+              { lang: 'ES', text: 'pagar' },
             ],
           },
         ],
@@ -337,6 +359,7 @@ export const shopping: FlashcardsType<'phrase'> = {
           IT: 'Pago in contanti',
           KR: '현금으로 할게요',
           JP: '現金で払います',
+          ES: 'Pago en efectivo',
         },
         pronunciation: {
           CN: 'wǒ fù xiànjīn',
@@ -352,6 +375,7 @@ export const shopping: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'contanti' },
               { lang: 'KR', text: '현금', pronunciation: 'hyeongeum' },
               { lang: 'JP', text: '現金', pronunciation: 'genkin' },
+              { lang: 'ES', text: 'efectivo' },
             ],
           },
         ],
@@ -368,6 +392,7 @@ export const shopping: FlashcardsType<'phrase'> = {
           IT: 'Un sacchetto, per favore',
           KR: '봉투 주세요',
           JP: '袋をください',
+          ES: 'Una bolsa, por favor',
         },
         pronunciation: {
           CN: 'qǐng gěi wǒ yí ge dàizi',
@@ -383,6 +408,7 @@ export const shopping: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'sacchetto' },
               { lang: 'KR', text: '봉투', pronunciation: 'bongtu' },
               { lang: 'JP', text: '袋', pronunciation: 'fukuro' },
+              { lang: 'ES', text: 'bolsa' },
             ],
           },
         ],
@@ -399,6 +425,7 @@ export const shopping: FlashcardsType<'phrase'> = {
           IT: 'Posso avere lo scontrino?',
           KR: '영수증 주세요',
           JP: 'レシートをください',
+          ES: '¿Me puede dar el recibo?',
         },
         pronunciation: {
           CN: 'kěyǐ gěi wǒ xiǎopiào ma',
@@ -414,6 +441,7 @@ export const shopping: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'scontrino' },
               { lang: 'KR', text: '영수증', pronunciation: 'yeongsujeung' },
               { lang: 'JP', text: 'レシート', pronunciation: 'reshīto' },
+              { lang: 'ES', text: 'recibo' },
             ],
           },
         ],

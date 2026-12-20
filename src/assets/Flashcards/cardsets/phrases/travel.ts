@@ -15,6 +15,7 @@ export const travel: FlashcardsType<'phrase'> = {
           IT: "Dov'è il bagno?",
           KR: '화장실이 어디예요?',
           JP: 'トイレはどこですか?',
+          ES: '¿Dónde está el baño?',
         },
         pronunciation: {
           CN: 'xǐshǒujiān zài nǎlǐ',
@@ -30,6 +31,7 @@ export const travel: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'dove' },
               { lang: 'KR', text: '어디', pronunciation: 'eodi' },
               { lang: 'JP', text: 'どこ', pronunciation: 'doko' },
+              { lang: 'ES', text: 'dónde' },
             ],
           },
           {
@@ -40,6 +42,7 @@ export const travel: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'bagno' },
               { lang: 'KR', text: '화장실', pronunciation: 'hwajangsil' },
               { lang: 'JP', text: 'トイレ', pronunciation: 'toire' },
+              { lang: 'ES', text: 'baño' },
             ],
           },
         ],
@@ -56,6 +59,7 @@ export const travel: FlashcardsType<'phrase'> = {
           IT: "Dov'è la stazione?",
           KR: '역이 어디예요?',
           JP: '駅はどこですか?',
+          ES: '¿Dónde está la estación?',
         },
         pronunciation: {
           CN: 'chēzhàn zài nǎlǐ',
@@ -71,6 +75,7 @@ export const travel: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'stazione' },
               { lang: 'KR', text: '역', pronunciation: 'yeok' },
               { lang: 'JP', text: '駅', pronunciation: 'eki' },
+              { lang: 'ES', text: 'estación' },
             ],
           },
         ],
@@ -87,6 +92,7 @@ export const travel: FlashcardsType<'phrase'> = {
           IT: 'Mi sono perso/a',
           KR: '길을 잃었어요',
           JP: '道に迷いました',
+          ES: 'Me he perdido',
         },
         pronunciation: {
           CN: 'wǒ mílù le',
@@ -107,6 +113,7 @@ export const travel: FlashcardsType<'phrase'> = {
           IT: 'Può aiutarmi?',
           KR: '도와주실 수 있어요?',
           JP: '手伝っていただけますか?',
+          ES: '¿Puede ayudarme?',
         },
         pronunciation: {
           CN: 'nín néng bāng wǒ ma',
@@ -122,6 +129,7 @@ export const travel: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'aiutare' },
               { lang: 'KR', text: '도와', pronunciation: 'dowa' },
               { lang: 'JP', text: '手伝う', pronunciation: 'tetsudau' },
+              { lang: 'ES', text: 'ayudar' },
             ],
           },
         ],
@@ -138,6 +146,7 @@ export const travel: FlashcardsType<'phrase'> = {
           IT: 'Quanto costa?',
           KR: '이거 얼마예요?',
           JP: 'これはいくらですか?',
+          ES: '¿Cuánto cuesta?',
         },
         pronunciation: {
           CN: 'zhège duōshao qián',
@@ -168,6 +177,7 @@ export const travel: FlashcardsType<'phrase'> = {
           IT: 'Un tavolo per due, per favore',
           KR: '두 명이에요',
           JP: '二人です',
+          ES: 'Una mesa para dos, por favor',
         },
         pronunciation: {
           CN: 'liǎng wèi',
@@ -180,6 +190,7 @@ export const travel: FlashcardsType<'phrase'> = {
             meaning: [
               { lang: 'DE', text: 'Tisch' },
               { lang: 'IT', text: 'tavolo' },
+              { lang: 'ES', text: 'mesa' },
             ],
           },
         ],
@@ -196,6 +207,7 @@ export const travel: FlashcardsType<'phrase'> = {
           IT: "Vorrei un bicchiere d'acqua",
           KR: '물 한 잔 주세요',
           JP: '水を一杯ください',
+          ES: 'Quisiera un vaso de agua',
         },
         pronunciation: {
           CN: 'wǒ xiǎng yào yì bēi shuǐ',
@@ -211,6 +223,7 @@ export const travel: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'bicchiere' },
               { lang: 'KR', text: '잔', pronunciation: 'jan' },
               { lang: 'JP', text: '杯', pronunciation: 'hai' },
+              { lang: 'ES', text: 'vaso' },
             ],
           },
           {
@@ -221,6 +234,7 @@ export const travel: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'acqua' },
               { lang: 'KR', text: '물', pronunciation: 'mul' },
               { lang: 'JP', text: '水', pronunciation: 'mizu' },
+              { lang: 'ES', text: 'agua' },
             ],
           },
         ],
@@ -237,6 +251,7 @@ export const travel: FlashcardsType<'phrase'> = {
           IT: 'Vorrei un caffè',
           KR: '커피 한 잔 주세요',
           JP: 'コーヒーをください',
+          ES: 'Quisiera un café',
         },
         pronunciation: {
           CN: 'wǒ xiǎng yào yì bēi kāfēi',
@@ -252,6 +267,7 @@ export const travel: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'caffè' },
               { lang: 'KR', text: '커피', pronunciation: 'keopi' },
               { lang: 'JP', text: 'コーヒー', pronunciation: 'kōhī' },
+              { lang: 'ES', text: 'café' },
             ],
           },
         ],
@@ -268,6 +284,7 @@ export const travel: FlashcardsType<'phrase'> = {
           IT: 'Il conto, per favore',
           KR: '계산해 주세요',
           JP: 'お会計お願いします',
+          ES: 'La cuenta, por favor',
         },
         pronunciation: {
           CN: 'qǐng jiézhàng',
@@ -281,6 +298,7 @@ export const travel: FlashcardsType<'phrase'> = {
               { lang: 'DE', text: 'Rechnung' },
               { lang: 'IT', text: 'conto' },
               { lang: 'JP', text: '会計', pronunciation: 'kaikei' },
+              { lang: 'ES', text: 'cuenta' },
             ],
           },
         ],

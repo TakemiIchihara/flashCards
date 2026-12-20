@@ -15,6 +15,7 @@ export const plans: FlashcardsType<'phrase'> = {
           IT: 'Che ore sono?',
           KR: '지금 몇 시예요?',
           JP: '今何時ですか?',
+          ES: '¿Qué hora es?',
         },
         pronunciation: {
           CN: 'xiànzài jǐ diǎn',
@@ -37,6 +38,7 @@ export const plans: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'ora' },
               { lang: 'KR', text: '시', pronunciation: 'si' },
               { lang: 'JP', text: '時', pronunciation: 'ji' },
+              { lang: 'ES', text: 'hora' },
             ],
           },
         ],
@@ -53,6 +55,7 @@ export const plans: FlashcardsType<'phrase'> = {
           IT: 'Che giorno è oggi?',
           KR: '오늘 무슨 요일이에요?',
           JP: '今日は何曜日ですか?',
+          ES: '¿Qué día es hoy?',
         },
         pronunciation: {
           CN: 'jīntiān xīngqī jǐ',
@@ -68,6 +71,7 @@ export const plans: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'oggi' },
               { lang: 'KR', text: '오늘', pronunciation: 'oneul' },
               { lang: 'JP', text: '今日', pronunciation: 'kyō' },
+              { lang: 'ES', text: 'hoy' },
             ],
           },
           {
@@ -92,6 +96,7 @@ export const plans: FlashcardsType<'phrase'> = {
           IT: 'È libero/a domani?',
           KR: '내일 시간 있어요?',
           JP: '明日、空いていますか?',
+          ES: '¿Está libre mañana?',
         },
         pronunciation: {
           CN: 'nín míngtiān yǒu kòng ma',
@@ -107,6 +112,7 @@ export const plans: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'libero' },
               { lang: 'KR', text: '시간', pronunciation: 'sigan' },
               { lang: 'JP', text: '空いている', pronunciation: 'aite iru' },
+              { lang: 'ES', text: 'libre' },
             ],
           },
         ],
@@ -123,6 +129,7 @@ export const plans: FlashcardsType<'phrase'> = {
           IT: 'Cosa fa nel fine settimana?',
           KR: '주말에 뭐 해요?',
           JP: '週末は何をしますか?',
+          ES: '¿Qué hace este fin de semana?',
         },
         pronunciation: {
           CN: 'nín zhōumò zuò shénme',
@@ -138,6 +145,7 @@ export const plans: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'fine settimana' },
               { lang: 'KR', text: '주말', pronunciation: 'jumal' },
               { lang: 'JP', text: '週末', pronunciation: 'shūmatsu' },
+              { lang: 'ES', text: 'fin de semana' },
             ],
           },
         ],
@@ -154,6 +162,7 @@ export const plans: FlashcardsType<'phrase'> = {
           IT: 'Quando Le va bene?',
           KR: '언제가 좋아요?',
           JP: 'いつがいいですか?',
+          ES: '¿Cuándo le viene bien?',
         },
         pronunciation: {
           CN: 'nín shénme shíhou fāngbiàn',
@@ -169,6 +178,7 @@ export const plans: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'quando' },
               { lang: 'KR', text: '언제', pronunciation: 'eonje' },
               { lang: 'JP', text: 'いつ', pronunciation: 'itsu' },
+              { lang: 'ES', text: 'cuándo' },
             ],
           },
         ],
@@ -185,6 +195,7 @@ export const plans: FlashcardsType<'phrase'> = {
           IT: 'Ci vediamo alle …',
           KR: '…시에 만나요',
           JP: '…時に会いましょう',
+          ES: 'Quedamos a las …',
         },
         pronunciation: {
           CN: 'wǒmen … diǎn jiàn ba',
@@ -200,6 +211,7 @@ export const plans: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'vedersi' },
               { lang: 'KR', text: '만나다', pronunciation: 'mannada' },
               { lang: 'JP', text: '会う', pronunciation: 'au' },
+              { lang: 'ES', text: 'quedar' },
             ],
           },
         ],
@@ -216,6 +228,7 @@ export const plans: FlashcardsType<'phrase'> = {
           IT: 'Dove ci vediamo?',
           KR: '어디서 만날까요?',
           JP: 'どこで会いましょうか?',
+          ES: '¿Dónde quedamos?',
         },
         pronunciation: {
           CN: 'wǒmen zài nǎr jiàn',
@@ -236,6 +249,7 @@ export const plans: FlashcardsType<'phrase'> = {
           IT: 'Andiamo insieme!',
           KR: '같이 가요!',
           JP: '一緒に行きましょう!',
+          ES: '¡Vamos juntos!',
         },
         pronunciation: {
           CN: 'wǒmen yìqǐ qù ba',
@@ -251,6 +265,7 @@ export const plans: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'insieme' },
               { lang: 'KR', text: '같이', pronunciation: 'gachi' },
               { lang: 'JP', text: '一緒に', pronunciation: 'issho ni' },
+              { lang: 'ES', text: 'juntos' },
             ],
           },
         ],
@@ -267,6 +282,7 @@ export const plans: FlashcardsType<'phrase'> = {
           IT: 'Un momento, per favore',
           KR: '잠깐만요',
           JP: 'ちょっと待ってください',
+          ES: 'Un momento, por favor',
         },
         pronunciation: {
           CN: 'qǐng děng yíxià',
@@ -287,6 +303,7 @@ export const plans: FlashcardsType<'phrase'> = {
               { lang: 'DE', text: 'Moment' },
               { lang: 'IT', text: 'momento' },
               { lang: 'KR', text: '잠깐', pronunciation: 'jamkkan' },
+              { lang: 'ES', text: 'momento' },
             ],
           },
         ],
@@ -303,6 +320,7 @@ export const plans: FlashcardsType<'phrase'> = {
           IT: 'Sono in ritardo',
           KR: '조금 늦을 것 같아요',
           JP: '少し遅れます',
+          ES: 'Llego un poco tarde',
         },
         pronunciation: {
           CN: 'wǒ huì wǎn yìdiǎn dào',
@@ -318,6 +336,7 @@ export const plans: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'in ritardo' },
               { lang: 'KR', text: '늦다', pronunciation: 'neutda' },
               { lang: 'JP', text: '遅れる', pronunciation: 'okureru' },
+              { lang: 'ES', text: 'tarde' },
             ],
           },
           {
@@ -327,6 +346,7 @@ export const plans: FlashcardsType<'phrase'> = {
               { lang: 'CN', text: '一点', pronunciation: 'yìdiǎn' },
               { lang: 'KR', text: '조금', pronunciation: 'jogeum' },
               { lang: 'JP', text: '少し', pronunciation: 'sukoshi' },
+              { lang: 'ES', text: 'un poco' },
             ],
           },
         ],
@@ -343,6 +363,7 @@ export const plans: FlashcardsType<'phrase'> = {
           IT: 'Oggi non posso',
           KR: '오늘은 안 돼요',
           JP: '今日はちょっと…',
+          ES: 'Hoy no puedo',
         },
         pronunciation: {
           CN: 'wǒ jīntiān bù xíng',
@@ -363,6 +384,7 @@ export const plans: FlashcardsType<'phrase'> = {
           IT: 'Ci vediamo allora',
           KR: '그때 봐요',
           JP: 'じゃあ、また',
+          ES: 'Nos vemos entonces',
         },
         pronunciation: {
           CN: 'dào shíhou jiàn',
@@ -377,6 +399,7 @@ export const plans: FlashcardsType<'phrase'> = {
               { lang: 'CN', text: '到时候', pronunciation: 'dào shíhou' },
               { lang: 'IT', text: 'allora' },
               { lang: 'KR', text: '그때', pronunciation: 'geuttae' },
+              { lang: 'ES', text: 'entonces' },
             ],
           },
         ],

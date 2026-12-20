@@ -15,6 +15,7 @@ export const introductions: FlashcardsType<'phrase'> = {
           IT: 'Piacere',
           KR: '만나서 반갑습니다',
           JP: 'はじめまして',
+          ES: 'Mucho gusto',
         },
         pronunciation: {
           CN: 'hěn gāoxìng rènshi nín',
@@ -35,6 +36,7 @@ export const introductions: FlashcardsType<'phrase'> = {
           IT: 'Come si chiama?',
           KR: '이름이 뭐예요?',
           JP: 'お名前は?',
+          ES: '¿Cómo se llama?',
         },
         pronunciation: {
           CN: 'nín jiào shénme míngzi',
@@ -64,6 +66,7 @@ export const introductions: FlashcardsType<'phrase'> = {
           IT: 'Mi chiamo …',
           KR: '제 이름은 …이에요',
           JP: '私は…です',
+          ES: 'Me llamo …',
         },
         pronunciation: {
           CN: 'wǒ jiào …',
@@ -89,6 +92,7 @@ export const introductions: FlashcardsType<'phrase'> = {
           IT: 'Vengo da …',
           KR: '저는 …에서 왔어요',
           JP: '…から来ました',
+          ES: 'Soy de …',
         },
         pronunciation: {
           CN: 'wǒ láizì …',
@@ -103,7 +107,14 @@ export const introductions: FlashcardsType<'phrase'> = {
       word: 'Yes',
       masteryLevel: 1,
       tail: {
-        translation: { DE: 'Ja', CN: '对', IT: 'Sì', KR: '네', JP: 'はい' },
+        translation: {
+          DE: 'Ja',
+          CN: '对',
+          IT: 'Sì',
+          KR: '네',
+          JP: 'はい',
+          ES: 'Sí',
+        },
         pronunciation: { CN: 'duì', KR: 'ne', JP: 'hai' },
         usedNewWords: [],
       },
@@ -119,6 +130,7 @@ export const introductions: FlashcardsType<'phrase'> = {
           IT: 'No',
           KR: '아니요',
           JP: 'いいえ',
+          ES: 'No',
         },
         pronunciation: { CN: 'bú shì', KR: 'aniyo', JP: 'iie' },
         usedNewWords: [],
@@ -135,6 +147,7 @@ export const introductions: FlashcardsType<'phrase'> = {
           IT: 'Non capisco',
           KR: '이해 못 해요',
           JP: 'わかりません',
+          ES: 'No entiendo',
         },
         pronunciation: {
           CN: 'wǒ bù míngbai',
@@ -155,6 +168,7 @@ export const introductions: FlashcardsType<'phrase'> = {
           IT: 'Non lo so',
           KR: '모르겠어요',
           JP: 'ちょっとわかりません',
+          ES: 'No lo sé',
         },
         pronunciation: {
           CN: 'wǒ bù zhīdào',
@@ -175,6 +189,7 @@ export const introductions: FlashcardsType<'phrase'> = {
           IT: 'Parla inglese?',
           KR: '영어 할 수 있어요?',
           JP: '英語を話せますか?',
+          ES: '¿Habla inglés?',
         },
         pronunciation: {
           CN: 'nín huì shuō Yīngyǔ ma',
@@ -190,6 +205,7 @@ export const introductions: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'inglese' },
               { lang: 'KR', text: '영어', pronunciation: 'yeongeo' },
               { lang: 'JP', text: '英語', pronunciation: 'eigo' },
+              { lang: 'ES', text: 'inglés' },
             ],
           },
         ],
@@ -206,6 +222,7 @@ export const introductions: FlashcardsType<'phrase'> = {
           IT: 'Può parlare più lentamente?',
           KR: '천천히 말해 주세요',
           JP: 'ゆっくり話してください',
+          ES: '¿Puede hablar más despacio?',
         },
         pronunciation: {
           CN: 'qǐng shuō màn yìdiǎn',
@@ -221,6 +238,7 @@ export const introductions: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'lentamente' },
               { lang: 'KR', text: '천천히', pronunciation: 'cheoncheonhi' },
               { lang: 'JP', text: 'ゆっくり', pronunciation: 'yukkuri' },
+              { lang: 'ES', text: 'despacio' },
             ],
           },
         ],
@@ -237,6 +255,7 @@ export const introductions: FlashcardsType<'phrase'> = {
           IT: 'Può ripetere, per favore?',
           KR: '다시 말해 주세요',
           JP: 'もう一度お願いします',
+          ES: '¿Puede repetirlo, por favor?',
         },
         pronunciation: {
           CN: 'qǐng zài shuō yí biàn',

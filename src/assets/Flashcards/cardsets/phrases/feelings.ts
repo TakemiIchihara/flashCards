@@ -15,6 +15,7 @@ export const feelings: FlashcardsType<'phrase'> = {
           IT: 'Sono stanco/a',
           KR: '피곤해요',
           JP: '疲れました',
+          ES: 'Estoy cansado/a',
         },
         pronunciation: {
           CN: 'wǒ hěn lèi',
@@ -30,6 +31,7 @@ export const feelings: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'stanco' },
               { lang: 'KR', text: '피곤', pronunciation: 'pigon' },
               { lang: 'JP', text: '疲れる', pronunciation: 'tsukareru' },
+              { lang: 'ES', text: 'cansado' },
             ],
           },
         ],
@@ -46,6 +48,7 @@ export const feelings: FlashcardsType<'phrase'> = {
           IT: 'Ho fame',
           KR: '배고파요',
           JP: 'お腹がすきました',
+          ES: 'Tengo hambre',
         },
         pronunciation: {
           CN: 'wǒ è le',
@@ -59,6 +62,7 @@ export const feelings: FlashcardsType<'phrase'> = {
               { lang: 'DE', text: 'Hunger' },
               { lang: 'CN', text: '饿', pronunciation: 'è' },
               { lang: 'IT', text: 'fame' },
+              { lang: 'ES', text: 'hambre' },
             ],
           },
           {
@@ -82,6 +86,7 @@ export const feelings: FlashcardsType<'phrase'> = {
           IT: 'Ho sete',
           KR: '목말라요',
           JP: '喉が渇きました',
+          ES: 'Tengo sed',
         },
         pronunciation: {
           CN: 'wǒ kě le',
@@ -95,6 +100,7 @@ export const feelings: FlashcardsType<'phrase'> = {
               { lang: 'DE', text: 'Durst' },
               { lang: 'CN', text: '渴', pronunciation: 'kě' },
               { lang: 'IT', text: 'sete' },
+              { lang: 'ES', text: 'sed' },
             ],
           },
           {
@@ -118,6 +124,7 @@ export const feelings: FlashcardsType<'phrase'> = {
           IT: 'Sono felice',
           KR: '기뻐요',
           JP: '嬉しいです',
+          ES: 'Estoy feliz',
         },
         pronunciation: {
           CN: 'wǒ hěn kāixīn',
@@ -133,6 +140,7 @@ export const feelings: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'felice' },
               { lang: 'KR', text: '기쁘다', pronunciation: 'gippeuda' },
               { lang: 'JP', text: '嬉しい', pronunciation: 'ureshii' },
+              { lang: 'ES', text: 'feliz' },
             ],
           },
         ],
@@ -149,6 +157,7 @@ export const feelings: FlashcardsType<'phrase'> = {
           IT: 'Sono impegnato/a',
           KR: '바빠요',
           JP: '忙しいです',
+          ES: 'Estoy ocupado/a',
         },
         pronunciation: {
           CN: 'wǒ hěn máng',
@@ -164,6 +173,7 @@ export const feelings: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'impegnato' },
               { lang: 'KR', text: '바쁘다', pronunciation: 'bappeuda' },
               { lang: 'JP', text: '忙しい', pronunciation: 'isogashii' },
+              { lang: 'ES', text: 'ocupado' },
             ],
           },
         ],
@@ -180,6 +190,7 @@ export const feelings: FlashcardsType<'phrase'> = {
           IT: 'Ho freddo',
           KR: '추워요',
           JP: '寒いです',
+          ES: 'Tengo frío',
         },
         pronunciation: {
           CN: 'wǒ hěn lěng',
@@ -195,6 +206,7 @@ export const feelings: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'freddo' },
               { lang: 'KR', text: '춥다', pronunciation: 'chupda' },
               { lang: 'JP', text: '寒い', pronunciation: 'samui' },
+              { lang: 'ES', text: 'frío' },
             ],
           },
         ],
@@ -211,6 +223,7 @@ export const feelings: FlashcardsType<'phrase'> = {
           IT: 'Ho caldo',
           KR: '더워요',
           JP: '暑いです',
+          ES: 'Tengo calor',
         },
         pronunciation: {
           CN: 'wǒ hěn rè',
@@ -226,6 +239,7 @@ export const feelings: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'caldo' },
               { lang: 'KR', text: '덥다', pronunciation: 'deopda' },
               { lang: 'JP', text: '暑い', pronunciation: 'atsui' },
+              { lang: 'ES', text: 'calor' },
             ],
           },
         ],
@@ -242,6 +256,7 @@ export const feelings: FlashcardsType<'phrase'> = {
           IT: 'Mi annoio',
           KR: '심심해요',
           JP: '退屈です',
+          ES: 'Estoy aburrido/a',
         },
         pronunciation: {
           CN: 'hǎo wúliáo',
@@ -257,6 +272,7 @@ export const feelings: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'annoiarsi' },
               { lang: 'KR', text: '심심하다', pronunciation: 'simsimhada' },
               { lang: 'JP', text: '退屈', pronunciation: 'taikutsu' },
+              { lang: 'ES', text: 'aburrido' },
             ],
           },
         ],
@@ -273,6 +289,7 @@ export const feelings: FlashcardsType<'phrase'> = {
           IT: 'Sono preoccupato/a',
           KR: '걱정돼요',
           JP: '心配です',
+          ES: 'Estoy preocupado/a',
         },
         pronunciation: {
           CN: 'wǒ hěn dānxīn',
@@ -288,6 +305,7 @@ export const feelings: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'preoccupato' },
               { lang: 'KR', text: '걱정', pronunciation: 'geokjeong' },
               { lang: 'JP', text: '心配', pronunciation: 'shinpai' },
+              { lang: 'ES', text: 'preocupado' },
             ],
           },
         ],
@@ -304,6 +322,7 @@ export const feelings: FlashcardsType<'phrase'> = {
           IT: 'Non mi sento bene',
           KR: '몸이 안 좋아요',
           JP: '気分が悪いです',
+          ES: 'No me encuentro bien',
         },
         pronunciation: {
           CN: 'wǒ bù shūfu',
@@ -337,6 +356,7 @@ export const feelings: FlashcardsType<'phrase'> = {
           IT: 'Ho mal di testa',
           KR: '머리가 아파요',
           JP: '頭が痛いです',
+          ES: 'Me duele la cabeza',
         },
         pronunciation: {
           CN: 'wǒ tóuténg',
@@ -352,6 +372,7 @@ export const feelings: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'testa' },
               { lang: 'KR', text: '머리', pronunciation: 'meori' },
               { lang: 'JP', text: '頭', pronunciation: 'atama' },
+              { lang: 'ES', text: 'cabeza' },
             ],
           },
           {
@@ -362,6 +383,7 @@ export const feelings: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'mal' },
               { lang: 'KR', text: '아프다', pronunciation: 'apeuda' },
               { lang: 'JP', text: '痛い', pronunciation: 'itai' },
+              { lang: 'ES', text: 'doler' },
             ],
           },
         ],
@@ -378,6 +400,7 @@ export const feelings: FlashcardsType<'phrase'> = {
           IT: "Non vedo l'ora",
           KR: '기대돼요',
           JP: '楽しみです',
+          ES: 'Tengo muchas ganas',
         },
         pronunciation: {
           CN: 'wǒ hěn qīdài',
@@ -392,6 +415,7 @@ export const feelings: FlashcardsType<'phrase'> = {
               { lang: 'CN', text: '期待', pronunciation: 'qīdài' },
               { lang: 'KR', text: '기대', pronunciation: 'gidae' },
               { lang: 'JP', text: '楽しみ', pronunciation: 'tanoshimi' },
+              { lang: 'ES', text: 'tener ganas' },
             ],
           },
         ],

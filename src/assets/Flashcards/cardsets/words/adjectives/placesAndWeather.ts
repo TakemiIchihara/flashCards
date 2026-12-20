@@ -15,6 +15,7 @@ export const placesAndWeather: FlashcardsType<'verb'> = {
           IT: 'vicino',
           KR: '가깝다',
           JP: '近い',
+          ES: 'cerca',
         },
         pronunciation: { CN: 'jìn', KR: 'gakkapda', JP: 'chikai' },
         examples: {
@@ -139,6 +140,29 @@ export const placesAndWeather: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: 'から', meaning: 'from' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'La estación está muy cerca.',
+              translation: 'The station is really close.',
+              usedNewWords: [{ word: 'estación', meaning: 'station' }],
+            },
+            {
+              exPhrase: '¿Hay un supermercado cerca de aquí?',
+              translation: 'Is there a supermarket near here?',
+              usedNewWords: [
+                { word: 'hay', meaning: 'there is' },
+                { word: 'supermercado', meaning: 'supermarket' },
+              ],
+            },
+            {
+              exPhrase: 'Vivo cerca del trabajo.',
+              translation: 'I live close to work.',
+              usedNewWords: [
+                { word: 'vivir', meaning: 'to live' },
+                { word: 'trabajo', meaning: 'work' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -154,6 +178,7 @@ export const placesAndWeather: FlashcardsType<'verb'> = {
           IT: 'lontano',
           KR: '멀다',
           JP: '遠い',
+          ES: 'lejos',
         },
         pronunciation: { CN: 'yuǎn', KR: 'meolda', JP: 'tooi' },
         examples: {
@@ -270,6 +295,26 @@ export const placesAndWeather: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '〜には', meaning: 'for (doing)' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¿Está lejos de aquí?',
+              translation: 'Is it far from here?',
+              usedNewWords: [{ word: 'de aquí', meaning: 'from here' }],
+            },
+            {
+              exPhrase: 'Está demasiado lejos para ir a pie. Vamos en taxi.',
+              translation: "It's too far to walk. Let's take a taxi.",
+              usedNewWords: [
+                { word: 'a pie', meaning: 'on foot' },
+                { word: 'en taxi', meaning: 'by taxi' },
+              ],
+            },
+            {
+              exPhrase: '¿Está muy lejos el aeropuerto?',
+              translation: 'Is the airport very far?',
+              usedNewWords: [{ word: 'aeropuerto', meaning: 'airport' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -285,6 +330,7 @@ export const placesAndWeather: FlashcardsType<'verb'> = {
           IT: 'affollato',
           KR: '붐비다',
           JP: '混んでいる',
+          ES: 'lleno de gente',
         },
         pronunciation: { CN: 'jǐ', KR: 'bumbida', JP: 'konde iru' },
         examples: {
@@ -415,6 +461,29 @@ export const placesAndWeather: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Por la mañana el metro siempre está lleno.',
+              translation: 'The subway is always packed in the morning.',
+              usedNewWords: [
+                { word: 'metro', meaning: 'subway' },
+                { word: 'siempre', meaning: 'always' },
+              ],
+            },
+            {
+              exPhrase: 'Hoy hay muchísima gente.',
+              translation: 'There are tons of people today.',
+              usedNewWords: [{ word: 'gente', meaning: 'people' }],
+            },
+            {
+              exPhrase: 'Vamos a otro sitio, aquí hay demasiada gente.',
+              translation: "Let's go somewhere else, it's too crowded here.",
+              usedNewWords: [
+                { word: 'otro sitio', meaning: 'somewhere else' },
+                { word: 'demasiada', meaning: 'too much / too many' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -430,6 +499,7 @@ export const placesAndWeather: FlashcardsType<'verb'> = {
           IT: 'tranquillo',
           KR: '조용하다',
           JP: '静か',
+          ES: 'tranquilo',
         },
         pronunciation: { CN: 'ānjìng', KR: 'joyonghada', JP: 'shizuka' },
         examples: {
@@ -535,6 +605,25 @@ export const placesAndWeather: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '席', meaning: 'seat' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¿Conoces una cafetería tranquila?',
+              translation: 'Do you know a quiet café?',
+              usedNewWords: [{ word: 'cafetería', meaning: 'café' }],
+            },
+            {
+              exPhrase: 'Aquí se está bien, es tranquilo.',
+              translation: "It's nice here, it's quiet.",
+              usedNewWords: [
+                { word: 'se está bien', meaning: "it's nice (to be here)" },
+              ],
+            },
+            {
+              exPhrase: '¿Tienen una mesa más tranquila?',
+              translation: 'Do you have a quieter table?',
+              usedNewWords: [{ word: 'mesa', meaning: 'table' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -550,6 +639,7 @@ export const placesAndWeather: FlashcardsType<'verb'> = {
           IT: 'caldo',
           KR: '덥다',
           JP: '暑い',
+          ES: 'hacer calor',
         },
         pronunciation: { CN: 'rè', KR: 'deopda', JP: 'atsui' },
         examples: {
@@ -671,6 +761,26 @@ export const placesAndWeather: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '夏', meaning: 'summer' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¡Hoy hace un calor horrible!',
+              translation: "It's crazy hot today!",
+              usedNewWords: [{ word: 'horrible', meaning: 'terrible' }],
+            },
+            {
+              exPhrase: 'Tengo calor. ¿Puedes abrir la ventana?',
+              translation: "I'm hot. Can you open the window?",
+              usedNewWords: [
+                { word: 'tener calor', meaning: 'to feel hot' },
+                { word: 'ventana', meaning: 'window' },
+              ],
+            },
+            {
+              exPhrase: 'Aquí en verano hace mucho calor.',
+              translation: "It's very hot here in summer.",
+              usedNewWords: [{ word: 'verano', meaning: 'summer' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -686,6 +796,7 @@ export const placesAndWeather: FlashcardsType<'verb'> = {
           IT: 'freddo',
           KR: '춥다',
           JP: '寒い',
+          ES: 'hacer frío',
         },
         pronunciation: { CN: 'lěng', KR: 'chupda', JP: 'samui' },
         examples: {
@@ -801,6 +912,26 @@ export const placesAndWeather: FlashcardsType<'verb'> = {
               romanized: 'Kyou, samusugiru!',
               translation: "It's way too cold today!",
               usedNewWords: [{ word: '〜すぎる', meaning: 'too …' }],
+            },
+          ],
+          ES: [
+            {
+              exPhrase: 'Tengo frío.',
+              translation: "I'm cold.",
+              usedNewWords: [{ word: 'tener frío', meaning: 'to feel cold' }],
+            },
+            {
+              exPhrase: 'Abrígate bien, fuera hace frío.',
+              translation: "Bundle up, it's cold outside.",
+              usedNewWords: [
+                { word: 'abrigarse', meaning: 'to bundle up' },
+                { word: 'fuera', meaning: 'outside' },
+              ],
+            },
+            {
+              exPhrase: '¡Hoy hace un frío que pela!',
+              translation: "It's freezing today!",
+              usedNewWords: [{ word: 'que pela', meaning: 'freezing (idiom)' }],
             },
           ],
         },

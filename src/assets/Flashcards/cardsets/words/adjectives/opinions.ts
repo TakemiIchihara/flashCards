@@ -15,6 +15,7 @@ export const opinions: FlashcardsType<'verb'> = {
           IT: 'buono',
           KR: '좋다',
           JP: 'いい',
+          ES: 'bueno',
         },
         pronunciation: { CN: 'hǎo', KR: 'jota', JP: 'ii' },
         examples: {
@@ -132,6 +133,26 @@ export const opinions: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¡Buena idea!',
+              translation: 'Good idea!',
+              usedNewWords: [{ word: 'idea', meaning: 'idea' }],
+            },
+            {
+              exPhrase: 'La película estuvo muy buena.',
+              translation: 'The movie was really good.',
+              usedNewWords: [{ word: 'película', meaning: 'movie' }],
+            },
+            {
+              exPhrase: 'Vale, a mí me va bien.',
+              translation: 'OK, that works for me.',
+              usedNewWords: [
+                { word: 'vale', meaning: 'OK' },
+                { word: 'me va bien', meaning: 'works for me' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -147,6 +168,7 @@ export const opinions: FlashcardsType<'verb'> = {
           IT: 'divertente',
           KR: '재미있다',
           JP: '楽しい',
+          ES: 'divertido',
         },
         pronunciation: { CN: 'hǎowán', KR: 'jaemiitda', JP: 'tanoshii' },
         examples: {
@@ -253,6 +275,26 @@ export const opinions: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¡Ha sido divertidísimo!',
+              translation: 'That was so much fun!',
+              usedNewWords: [{ word: '-ísimo', meaning: 'super / very' }],
+            },
+            {
+              exPhrase: '¡Diviértete esta noche!',
+              translation: 'Have fun tonight!',
+              usedNewWords: [
+                { word: 'divertirse', meaning: 'to have fun' },
+                { word: 'esta noche', meaning: 'tonight' },
+              ],
+            },
+            {
+              exPhrase: 'La fiesta fue muy divertida.',
+              translation: 'The party was a lot of fun.',
+              usedNewWords: [{ word: 'fiesta', meaning: 'party' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -268,6 +310,7 @@ export const opinions: FlashcardsType<'verb'> = {
           IT: 'interessante',
           KR: '흥미롭다',
           JP: '面白い',
+          ES: 'interesante',
         },
         pronunciation: { CN: 'yǒu yìsi', KR: 'heungmiropda', JP: 'omoshiroi' },
         examples: {
@@ -398,6 +441,29 @@ export const opinions: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '話', meaning: 'story, talk' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¡Qué interesante!',
+              translation: 'How interesting!',
+              usedNewWords: [],
+            },
+            {
+              exPhrase: 'Este libro es muy interesante. ¡Léelo!',
+              translation: 'This book is really interesting. Read it!',
+              usedNewWords: [
+                { word: 'libro', meaning: 'book' },
+                { word: 'leer', meaning: 'to read' },
+              ],
+            },
+            {
+              exPhrase: 'Cuéntame, suena interesante.',
+              translation: 'Tell me, it sounds interesting.',
+              usedNewWords: [
+                { word: 'contar', meaning: 'to tell' },
+                { word: 'sonar', meaning: 'to sound' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -413,6 +479,7 @@ export const opinions: FlashcardsType<'verb'> = {
           IT: 'noioso',
           KR: '지루하다',
           JP: 'つまらない',
+          ES: 'aburrido',
         },
         pronunciation: { CN: 'wúliáo', KR: 'jiruhada', JP: 'tsumaranai' },
         examples: {
@@ -528,6 +595,29 @@ export const opinions: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¡Qué aburrido!',
+              translation: 'How boring!',
+              usedNewWords: [],
+            },
+            {
+              exPhrase: 'La película fue un poco aburrida.',
+              translation: 'The movie was a bit boring.',
+              usedNewWords: [
+                { word: 'película', meaning: 'movie' },
+                { word: 'un poco', meaning: 'a bit' },
+              ],
+            },
+            {
+              exPhrase: 'Si te aburres, ven a mi casa.',
+              translation: "If you're bored, come over to my place.",
+              usedNewWords: [
+                { word: 'aburrirse', meaning: 'to get bored' },
+                { word: 'mi casa', meaning: 'my place' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -543,6 +633,7 @@ export const opinions: FlashcardsType<'verb'> = {
           IT: 'difficile',
           KR: '어렵다',
           JP: '難しい',
+          ES: 'difícil',
         },
         pronunciation: { CN: 'nán', KR: 'eoryeopda', JP: 'muzukashii' },
         examples: {
@@ -649,6 +740,26 @@ export const opinions: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: 'かもしれません', meaning: 'might, may' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'El español es difícil, pero me gusta.',
+              translation: 'Spanish is hard, but I like it.',
+              usedNewWords: [
+                { word: 'español', meaning: 'Spanish' },
+                { word: 'me gusta', meaning: 'I like it' },
+              ],
+            },
+            {
+              exPhrase: 'Es difícil de explicar.',
+              translation: "It's hard to explain.",
+              usedNewWords: [{ word: 'explicar', meaning: 'to explain' }],
+            },
+            {
+              exPhrase: '¿El examen fue difícil?',
+              translation: 'Was the exam hard?',
+              usedNewWords: [{ word: 'examen', meaning: 'exam' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -664,6 +775,7 @@ export const opinions: FlashcardsType<'verb'> = {
           IT: 'facile',
           KR: '쉽다',
           JP: '簡単',
+          ES: 'fácil',
         },
         pronunciation: { CN: 'jiǎndān', KR: 'swipda', JP: 'kantan' },
         examples: {
@@ -777,6 +889,25 @@ export const opinions: FlashcardsType<'verb'> = {
               romanized: 'Iu no wa kantan da kedo ne.',
               translation: 'Easier said than done, though.',
               usedNewWords: [{ word: '言う', meaning: 'say' }],
+            },
+          ],
+          ES: [
+            {
+              exPhrase: 'Es facilísimo.',
+              translation: "It's super easy.",
+              usedNewWords: [{ word: '-ísimo', meaning: 'super / very' }],
+            },
+            {
+              exPhrase: 'Fue más fácil de lo que pensaba.',
+              translation: 'It was easier than I thought.',
+              usedNewWords: [
+                { word: 'de lo que pensaba', meaning: 'than I thought' },
+              ],
+            },
+            {
+              exPhrase: '¡Es fácil decirlo!',
+              translation: 'Easier said than done!',
+              usedNewWords: [{ word: 'decir', meaning: 'to say' }],
             },
           ],
         },

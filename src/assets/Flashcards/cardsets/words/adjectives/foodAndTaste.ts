@@ -15,6 +15,7 @@ export const foodAndTaste: FlashcardsType<'verb'> = {
           IT: 'buono',
           KR: '맛있다',
           JP: '美味しい',
+          ES: 'delicioso',
         },
         pronunciation: { CN: 'hǎochī', KR: 'masitda', JP: 'oishii' },
         examples: {
@@ -139,6 +140,29 @@ export const foodAndTaste: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¡Está delicioso!',
+              translation: "It's delicious!",
+              usedNewWords: [],
+            },
+            {
+              exPhrase: '¡Qué rico! ¿Quién lo ha hecho?',
+              translation: 'This is so good! Who made it?',
+              usedNewWords: [
+                { word: 'rico', meaning: 'tasty' },
+                { word: 'hecho', meaning: 'made' },
+              ],
+            },
+            {
+              exPhrase: '¿Conoces un buen restaurante cerca de aquí?',
+              translation: 'Do you know a good restaurant near here?',
+              usedNewWords: [
+                { word: 'conocer', meaning: 'to know' },
+                { word: 'cerca de aquí', meaning: 'near here' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -154,6 +178,7 @@ export const foodAndTaste: FlashcardsType<'verb'> = {
           IT: 'dolce',
           KR: '달다',
           JP: '甘い',
+          ES: 'dulce',
         },
         pronunciation: { CN: 'tián', KR: 'dalda', JP: 'amai' },
         examples: {
@@ -274,6 +299,26 @@ export const foodAndTaste: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '控えめ', meaning: 'go easy on, less' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Esta tarta es demasiado dulce para mí.',
+              translation: 'This cake is too sweet for me.',
+              usedNewWords: [
+                { word: 'tarta', meaning: 'cake' },
+                { word: 'demasiado', meaning: 'too' },
+              ],
+            },
+            {
+              exPhrase: 'Me apetece algo dulce.',
+              translation: 'I feel like something sweet.',
+              usedNewWords: [{ word: 'apetecer', meaning: 'to feel like' }],
+            },
+            {
+              exPhrase: '¿Es muy dulce?',
+              translation: 'Is it very sweet?',
+              usedNewWords: [{ word: 'muy', meaning: 'very' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -289,6 +334,7 @@ export const foodAndTaste: FlashcardsType<'verb'> = {
           IT: 'piccante',
           KR: '맵다',
           JP: '辛い',
+          ES: 'picante',
         },
         pronunciation: { CN: 'là', KR: 'maepda', JP: 'karai' },
         examples: {
@@ -400,6 +446,25 @@ export const foodAndTaste: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¿Es picante?',
+              translation: 'Is it spicy?',
+              usedNewWords: [],
+            },
+            {
+              exPhrase: 'No muy picante, por favor.',
+              translation: 'Not too spicy, please.',
+              usedNewWords: [{ word: 'muy', meaning: 'very / too' }],
+            },
+            {
+              exPhrase: 'No aguanto el picante.',
+              translation: "I can't handle spicy food.",
+              usedNewWords: [
+                { word: 'aguantar', meaning: 'to handle / to stand' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -415,6 +480,7 @@ export const foodAndTaste: FlashcardsType<'verb'> = {
           IT: 'salato',
           KR: '짜다',
           JP: 'しょっぱい',
+          ES: 'salado',
         },
         pronunciation: { CN: 'xián', KR: 'jjada', JP: 'shoppai' },
         examples: {
@@ -525,6 +591,29 @@ export const foodAndTaste: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '欲しい', meaning: 'want' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'La sopa está un poco salada.',
+              translation: 'The soup is a bit salty.',
+              usedNewWords: [
+                { word: 'sopa', meaning: 'soup' },
+                { word: 'un poco', meaning: 'a bit' },
+              ],
+            },
+            {
+              exPhrase: 'Prefiero lo salado a lo dulce.',
+              translation: 'I prefer salty food to sweet.',
+              usedNewWords: [
+                { word: 'preferir', meaning: 'to prefer' },
+                { word: 'dulce', meaning: 'sweet' },
+              ],
+            },
+            {
+              exPhrase: '¿No está demasiado salado?',
+              translation: "Isn't it too salty?",
+              usedNewWords: [{ word: 'demasiado', meaning: 'too' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -540,6 +629,7 @@ export const foodAndTaste: FlashcardsType<'verb'> = {
           IT: 'caldo',
           KR: '뜨겁다',
           JP: '熱い',
+          ES: 'caliente',
         },
         pronunciation: { CN: 'rè', KR: 'tteugeopda', JP: 'atsui' },
         examples: {
@@ -649,6 +739,29 @@ export const foodAndTaste: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '飲めない', meaning: "can't drink" }],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¡Cuidado, que quema!',
+              translation: "Careful, it's hot!",
+              usedNewWords: [
+                { word: 'cuidado', meaning: 'careful' },
+                { word: 'quemar', meaning: 'to burn' },
+              ],
+            },
+            {
+              exPhrase: 'Un té caliente, por favor.',
+              translation: 'A hot tea, please.',
+              usedNewWords: [{ word: 'té', meaning: 'tea' }],
+            },
+            {
+              exPhrase: 'La sopa todavía está demasiado caliente.',
+              translation: 'The soup is still too hot.',
+              usedNewWords: [
+                { word: 'sopa', meaning: 'soup' },
+                { word: 'todavía', meaning: 'still' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -664,6 +777,7 @@ export const foodAndTaste: FlashcardsType<'verb'> = {
           IT: 'freddo',
           KR: '차갑다',
           JP: '冷たい',
+          ES: 'frío',
         },
         pronunciation: { CN: 'liáng', KR: 'chagapda', JP: 'tsumetai' },
         examples: {
@@ -771,6 +885,26 @@ export const foodAndTaste: FlashcardsType<'verb'> = {
               romanized: 'Hayaku tabenai to samechau yo.',
               translation: "Eat quickly or it'll get cold.",
               usedNewWords: [{ word: '冷める', meaning: 'get cold (food)' }],
+            },
+          ],
+          ES: [
+            {
+              exPhrase: 'Una cerveza fría, por favor.',
+              translation: 'A cold beer, please.',
+              usedNewWords: [{ word: 'cerveza', meaning: 'beer' }],
+            },
+            {
+              exPhrase: '¡Come, que se enfría!',
+              translation: "Eat, or it'll get cold!",
+              usedNewWords: [{ word: 'enfriarse', meaning: 'to get cold' }],
+            },
+            {
+              exPhrase: '¿Tienes algo frío para beber?',
+              translation: 'Do you have anything cold to drink?',
+              usedNewWords: [
+                { word: 'algo', meaning: 'something / anything' },
+                { word: 'beber', meaning: 'to drink' },
+              ],
             },
           ],
         },

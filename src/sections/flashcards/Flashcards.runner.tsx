@@ -23,7 +23,7 @@ import {
 import type { MLChange } from '@/hooks/useSwipeableCard'
 
 // The order languages appear (and are read aloud) on noun cards
-const NOUN_LANGUAGES: LanguageCodesType[] = ['DE', 'IT', 'CN', 'KR', 'JP']
+const NOUN_LANGUAGES: LanguageCodesType[] = ['DE', 'IT', 'ES', 'CN', 'KR', 'JP']
 
 type FlashcardsRunnerProps = {
   lang: LanguageOptionsType

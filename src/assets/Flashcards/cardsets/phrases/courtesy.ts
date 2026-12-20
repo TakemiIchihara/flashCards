@@ -15,6 +15,7 @@ export const courtesy: FlashcardsType<'phrase'> = {
           IT: 'Per favore',
           KR: '부탁합니다',
           JP: 'お願いします',
+          ES: 'Por favor',
         },
         pronunciation: { CN: 'qǐng', KR: 'butakamnida', JP: 'onegai shimasu' },
         usedNewWords: [],
@@ -31,6 +32,7 @@ export const courtesy: FlashcardsType<'phrase'> = {
           IT: 'Grazie',
           KR: '감사합니다',
           JP: 'ありがとうございます',
+          ES: 'Gracias',
         },
         pronunciation: {
           CN: 'xièxie',
@@ -51,6 +53,7 @@ export const courtesy: FlashcardsType<'phrase'> = {
           IT: 'Grazie mille',
           KR: '정말 감사합니다',
           JP: 'どうもありがとうございます',
+          ES: 'Muchas gracias',
         },
         pronunciation: {
           CN: 'fēicháng gǎnxiè',
@@ -66,6 +69,7 @@ export const courtesy: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'grazie' },
               { lang: 'KR', text: '감사', pronunciation: 'gamsa' },
               { lang: 'JP', text: 'ありがとう', pronunciation: 'arigatō' },
+              { lang: 'ES', text: 'gracias' },
             ],
           },
           {
@@ -76,6 +80,7 @@ export const courtesy: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'mille' },
               { lang: 'KR', text: '정말', pronunciation: 'jeongmal' },
               { lang: 'JP', text: 'どうも', pronunciation: 'dōmo' },
+              { lang: 'ES', text: 'muchas' },
             ],
           },
         ],
@@ -92,6 +97,7 @@ export const courtesy: FlashcardsType<'phrase'> = {
           IT: 'Prego',
           KR: '천만에요',
           JP: 'どういたしまして',
+          ES: 'De nada',
         },
         pronunciation: {
           CN: 'bú kèqi',
@@ -112,6 +118,7 @@ export const courtesy: FlashcardsType<'phrase'> = {
           IT: 'Mi dispiace',
           KR: '죄송합니다',
           JP: 'ごめんなさい',
+          ES: 'Lo siento',
         },
         pronunciation: {
           CN: 'duìbuqǐ',
@@ -132,6 +139,7 @@ export const courtesy: FlashcardsType<'phrase'> = {
           IT: 'Mi scusi',
           KR: '실례합니다',
           JP: 'すみません',
+          ES: 'Disculpe',
         },
         pronunciation: {
           CN: 'bù hǎoyìsi',
@@ -152,6 +160,7 @@ export const courtesy: FlashcardsType<'phrase'> = {
           IT: "Non c'è problema",
           KR: '괜찮아요',
           JP: '大丈夫です',
+          ES: 'No hay problema',
         },
         pronunciation: {
           CN: 'méi guānxi',
@@ -164,6 +173,7 @@ export const courtesy: FlashcardsType<'phrase'> = {
             meaning: [
               { lang: 'DE', text: 'Problem' },
               { lang: 'IT', text: 'problema' },
+              { lang: 'ES', text: 'problema' },
             ],
           },
         ],
@@ -180,6 +190,7 @@ export const courtesy: FlashcardsType<'phrase'> = {
           IT: 'Congratulazioni',
           KR: '축하합니다',
           JP: 'おめでとうございます',
+          ES: '¡Felicidades!',
         },
         pronunciation: {
           CN: 'gōngxǐ',
@@ -200,6 +211,7 @@ export const courtesy: FlashcardsType<'phrase'> = {
           IT: 'Buon compleanno',
           KR: '생일 축하해요',
           JP: 'お誕生日おめでとう',
+          ES: 'Feliz cumpleaños',
         },
         pronunciation: {
           CN: 'shēngrì kuàilè',
@@ -215,6 +227,7 @@ export const courtesy: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'compleanno' },
               { lang: 'KR', text: '생일', pronunciation: 'saengil' },
               { lang: 'JP', text: '誕生日', pronunciation: 'tanjōbi' },
+              { lang: 'ES', text: 'cumpleaños' },
             ],
           },
         ],
@@ -231,6 +244,7 @@ export const courtesy: FlashcardsType<'phrase'> = {
           IT: 'Buon appetito',
           KR: '맛있게 드세요',
           JP: 'どうぞ召し上がれ',
+          ES: 'Buen provecho',
         },
         pronunciation: {
           CN: 'qǐng màn yòng',
@@ -251,6 +265,7 @@ export const courtesy: FlashcardsType<'phrase'> = {
           IT: 'Salute',
           KR: '건배',
           JP: '乾杯',
+          ES: '¡Salud!',
         },
         pronunciation: { CN: 'gānbēi', KR: 'geonbae', JP: 'kanpai' },
         usedNewWords: [],
@@ -267,6 +282,7 @@ export const courtesy: FlashcardsType<'phrase'> = {
           IT: 'In bocca al lupo',
           KR: '행운을 빌어요',
           JP: '頑張ってください',
+          ES: 'Buena suerte',
         },
         pronunciation: {
           CN: 'zhù nǐ hǎoyùn',

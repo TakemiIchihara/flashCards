@@ -14,6 +14,7 @@ const LANG_SYMBOL: Record<
   DE: '🇩🇪',
   CN: '🇨🇳',
   IT: '🇮🇹',
+  ES: '🇪🇸',
   KR: '🇰🇷',
 }
 
@@ -22,6 +23,7 @@ const HTML_LANG: Record<LanguageCodesType, string> = {
   DE: 'de',
   CN: 'zh',
   IT: 'it',
+  ES: 'es',
   KR: 'ko',
   JP: 'ja',
 }

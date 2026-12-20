@@ -15,6 +15,7 @@ export const communication: FlashcardsType<'verb'> = {
           IT: 'chiedere',
           KR: '물어보다',
           JP: '聞く',
+          ES: 'preguntar',
         },
         pronunciation: { CN: 'wèn', KR: 'mureoboda', JP: 'kiku' },
         examples: {
@@ -143,6 +144,26 @@ export const communication: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¿Puedo preguntarte algo?',
+              translation: 'May I ask you something?',
+              usedNewWords: [
+                { word: 'puedo', meaning: 'may I / can I' },
+                { word: 'algo', meaning: 'something' },
+              ],
+            },
+            {
+              exPhrase: 'Vamos a preguntarle al profesor.',
+              translation: "Let's ask the teacher.",
+              usedNewWords: [{ word: 'profesor', meaning: 'teacher' }],
+            },
+            {
+              exPhrase: 'Me preguntó mi nombre.',
+              translation: 'He asked me my name.',
+              usedNewWords: [{ word: 'nombre', meaning: 'name' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -158,6 +179,7 @@ export const communication: FlashcardsType<'verb'> = {
           IT: 'rispondere',
           KR: '대답하다',
           JP: '答える',
+          ES: 'responder',
         },
         pronunciation: { CN: 'huídá', KR: 'daedapada', JP: 'kotaeru' },
         examples: {
@@ -276,6 +298,23 @@ export const communication: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: 'わかりません', meaning: "I don't know" }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Responde a la pregunta, por favor.',
+              translation: 'Please answer the question.',
+              usedNewWords: [{ word: 'pregunta', meaning: 'question' }],
+            },
+            {
+              exPhrase: 'Respondió enseguida.',
+              translation: 'He answered right away.',
+              usedNewWords: [{ word: 'enseguida', meaning: 'right away' }],
+            },
+            {
+              exPhrase: 'No sé qué responder.',
+              translation: "I don't know how to answer.",
+              usedNewWords: [{ word: 'no sé', meaning: "I don't know" }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -291,6 +330,7 @@ export const communication: FlashcardsType<'verb'> = {
           IT: 'chiamare',
           KR: '전화하다',
           JP: '電話する',
+          ES: 'llamar',
         },
         pronunciation: {
           CN: 'dǎ diànhuà',
@@ -398,6 +438,26 @@ export const communication: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '昨日', meaning: 'yesterday' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Te llamo esta noche.',
+              translation: "I'll call you tonight.",
+              usedNewWords: [{ word: 'esta noche', meaning: 'tonight' }],
+            },
+            {
+              exPhrase: 'Llámame mañana, por favor.',
+              translation: 'Please call me tomorrow.',
+              usedNewWords: [{ word: 'mañana', meaning: 'tomorrow' }],
+            },
+            {
+              exPhrase: 'Mi madre me llamó ayer.',
+              translation: 'My mother called me yesterday.',
+              usedNewWords: [
+                { word: 'madre', meaning: 'mother' },
+                { word: 'ayer', meaning: 'yesterday' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -413,6 +473,7 @@ export const communication: FlashcardsType<'verb'> = {
           IT: 'ascoltare',
           KR: '듣다',
           JP: '聞く',
+          ES: 'escuchar',
         },
         pronunciation: { CN: 'tīng', KR: 'deutda', JP: 'kiku' },
         examples: {
@@ -513,6 +574,23 @@ export const communication: FlashcardsType<'verb'> = {
               usedNewWords: [],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Escucho música todos los días.',
+              translation: 'I listen to music every day.',
+              usedNewWords: [{ word: 'música', meaning: 'music' }],
+            },
+            {
+              exPhrase: 'Escucha bien, por favor.',
+              translation: 'Please listen carefully.',
+              usedNewWords: [{ word: 'bien', meaning: 'well / carefully' }],
+            },
+            {
+              exPhrase: '¿Qué estás escuchando?',
+              translation: 'What are you listening to?',
+              usedNewWords: [{ word: 'qué', meaning: 'what' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -528,6 +606,7 @@ export const communication: FlashcardsType<'verb'> = {
           IT: 'capire',
           KR: '이해하다',
           JP: '分かる',
+          ES: 'entender',
         },
         pronunciation: { CN: 'dǒng', KR: 'ihaehada', JP: 'wakaru' },
         examples: {
@@ -641,6 +720,23 @@ export const communication: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '今', meaning: 'now' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¿Has entendido?',
+              translation: 'Did you understand?',
+              usedNewWords: [],
+            },
+            {
+              exPhrase: 'No entiendo esta palabra.',
+              translation: "I don't understand this word.",
+              usedNewWords: [{ word: 'palabra', meaning: 'word' }],
+            },
+            {
+              exPhrase: 'Ahora lo entiendo.',
+              translation: 'Now I understand.',
+              usedNewWords: [{ word: 'ahora', meaning: 'now' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -656,6 +752,7 @@ export const communication: FlashcardsType<'verb'> = {
           IT: 'insegnare',
           KR: '가르치다',
           JP: '教える',
+          ES: 'enseñar',
         },
         pronunciation: { CN: 'jiāo', KR: 'gareuchida', JP: 'oshieru' },
         examples: {
@@ -785,6 +882,29 @@ export const communication: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: 'ピアノ', meaning: 'piano' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Ella enseña inglés en un colegio.',
+              translation: 'She teaches English at a school.',
+              usedNewWords: [
+                { word: 'inglés', meaning: 'English' },
+                { word: 'colegio', meaning: 'school' },
+              ],
+            },
+            {
+              exPhrase: '¿Quién enseña en esta clase?',
+              translation: 'Who teaches this class?',
+              usedNewWords: [
+                { word: 'quién', meaning: 'who' },
+                { word: 'clase', meaning: 'class' },
+              ],
+            },
+            {
+              exPhrase: 'Los fines de semana enseño piano.',
+              translation: 'I teach piano on weekends.',
+              usedNewWords: [{ word: 'fines de semana', meaning: 'weekends' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -800,6 +920,7 @@ export const communication: FlashcardsType<'verb'> = {
           IT: 'imparare',
           KR: '배우다',
           JP: '習う',
+          ES: 'aprender',
         },
         pronunciation: { CN: 'xué', KR: 'baeuda', JP: 'narau' },
         examples: {
@@ -928,6 +1049,32 @@ export const communication: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Estoy aprendiendo un idioma nuevo.',
+              translation: "I'm learning a new language.",
+              usedNewWords: [
+                { word: 'idioma', meaning: 'language' },
+                { word: 'nuevo', meaning: 'new' },
+              ],
+            },
+            {
+              exPhrase: '¿Dónde aprendiste a cocinar?',
+              translation: 'Where did you learn to cook?',
+              usedNewWords: [
+                { word: 'dónde', meaning: 'where' },
+                { word: 'cocinar', meaning: 'to cook' },
+              ],
+            },
+            {
+              exPhrase: 'Los niños aprenden rápido.',
+              translation: 'Children learn quickly.',
+              usedNewWords: [
+                { word: 'niños', meaning: 'children' },
+                { word: 'rápido', meaning: 'quickly' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -943,6 +1090,7 @@ export const communication: FlashcardsType<'verb'> = {
           IT: 'aiutare',
           KR: '돕다',
           JP: '手伝う',
+          ES: 'ayudar',
         },
         pronunciation: { CN: 'bāngzhù', KR: 'dopda', JP: 'tetsudau' },
         examples: {
@@ -1056,6 +1204,26 @@ export const communication: FlashcardsType<'verb'> = {
               romanized: 'Tetsudatte kurete arigatou.',
               translation: 'Thank you for helping me.',
               usedNewWords: [{ word: 'ありがとう', meaning: 'thank you' }],
+            },
+          ],
+          ES: [
+            {
+              exPhrase: '¿Me puedes ayudar?',
+              translation: 'Can you help me?',
+              usedNewWords: [{ word: 'puedes', meaning: 'can you' }],
+            },
+            {
+              exPhrase: 'Ayudo a mi madre en la cocina.',
+              translation: 'I help my mother in the kitchen.',
+              usedNewWords: [
+                { word: 'madre', meaning: 'mother' },
+                { word: 'cocina', meaning: 'kitchen' },
+              ],
+            },
+            {
+              exPhrase: 'Gracias por ayudarme.',
+              translation: 'Thank you for helping me.',
+              usedNewWords: [{ word: 'gracias por', meaning: 'thank you for' }],
             },
           ],
         },

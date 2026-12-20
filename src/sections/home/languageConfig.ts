@@ -20,6 +20,11 @@ export const LANGUAGE_LIST_CONFIG: Record<
     titleColor: '#FFFFFF',
     bgColor: ['#CD002A', '#F4F9FF', '#008C45'],
   },
+  ES: {
+    title: 'Spanish',
+    titleColor: '#FFFFFF',
+    bgColor: ['#AA151B', '#F1BF00', '#AA151B'],
+  },
   KR: {
     title: 'Korean',
     titleColor: '#FFFFFF',

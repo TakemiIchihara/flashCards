@@ -15,6 +15,7 @@ export const eating: FlashcardsType<'phrase'> = {
           IT: 'Andiamo a mangiare?',
           KR: '밥 먹으러 갈까요?',
           JP: 'ご飯を食べに行きませんか?',
+          ES: '¿Vamos a comer?',
         },
         pronunciation: {
           CN: 'wǒmen qù chīfàn ba',
@@ -30,6 +31,7 @@ export const eating: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'mangiare' },
               { lang: 'KR', text: '먹다', pronunciation: 'meokda' },
               { lang: 'JP', text: '食べる', pronunciation: 'taberu' },
+              { lang: 'ES', text: 'comer' },
             ],
           },
           {
@@ -54,6 +56,7 @@ export const eating: FlashcardsType<'phrase'> = {
           IT: 'Il menù, per favore',
           KR: '메뉴판 주세요',
           JP: 'メニューをください',
+          ES: 'La carta, por favor',
         },
         pronunciation: {
           CN: 'qǐng gěi wǒ càidān',
@@ -69,6 +72,7 @@ export const eating: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'menù' },
               { lang: 'KR', text: '메뉴판', pronunciation: 'menyupan' },
               { lang: 'JP', text: 'メニュー', pronunciation: 'menyū' },
+              { lang: 'ES', text: 'carta' },
             ],
           },
         ],
@@ -85,6 +89,7 @@ export const eating: FlashcardsType<'phrase'> = {
           IT: 'Cosa mi consiglia?',
           KR: '추천 메뉴가 뭐예요?',
           JP: 'おすすめは何ですか?',
+          ES: '¿Qué me recomienda?',
         },
         pronunciation: {
           CN: 'nín tuījiàn shénme',
@@ -100,6 +105,7 @@ export const eating: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'consigliare' },
               { lang: 'KR', text: '추천', pronunciation: 'chucheon' },
               { lang: 'JP', text: 'おすすめ', pronunciation: 'osusume' },
+              { lang: 'ES', text: 'recomendar' },
             ],
           },
         ],
@@ -116,6 +122,7 @@ export const eating: FlashcardsType<'phrase'> = {
           IT: 'Sono allergico/a a …',
           KR: '…알레르기가 있어요',
           JP: '…アレルギーがあります',
+          ES: 'Soy alérgico/a a …',
         },
         pronunciation: {
           CN: 'wǒ duì … guòmǐn',
@@ -131,6 +138,7 @@ export const eating: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'allergico' },
               { lang: 'KR', text: '알레르기', pronunciation: 'allereugi' },
               { lang: 'JP', text: 'アレルギー', pronunciation: 'arerugī' },
+              { lang: 'ES', text: 'alérgico' },
             ],
           },
         ],
@@ -147,6 +155,7 @@ export const eating: FlashcardsType<'phrase'> = {
           IT: 'Non mangio carne',
           KR: '고기는 안 먹어요',
           JP: '肉は食べません',
+          ES: 'No como carne',
         },
         pronunciation: {
           CN: 'wǒ bù chī ròu',
@@ -162,6 +171,7 @@ export const eating: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'carne' },
               { lang: 'KR', text: '고기', pronunciation: 'gogi' },
               { lang: 'JP', text: '肉', pronunciation: 'niku' },
+              { lang: 'ES', text: 'carne' },
             ],
           },
         ],
@@ -178,6 +188,7 @@ export const eating: FlashcardsType<'phrase'> = {
           IT: 'Non piccante, per favore',
           KR: '안 맵게 해 주세요',
           JP: '辛くしないでください',
+          ES: 'Sin picante, por favor',
         },
         pronunciation: {
           CN: 'qǐng bú yào là',
@@ -193,6 +204,7 @@ export const eating: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'piccante' },
               { lang: 'KR', text: '맵다', pronunciation: 'maepda' },
               { lang: 'JP', text: '辛い', pronunciation: 'karai' },
+              { lang: 'ES', text: 'picante' },
             ],
           },
         ],
@@ -209,6 +221,7 @@ export const eating: FlashcardsType<'phrase'> = {
           IT: 'È buonissimo',
           KR: '맛있어요',
           JP: 'おいしいです',
+          ES: 'Está riquísimo',
         },
         pronunciation: {
           CN: 'hěn hǎochī',
@@ -224,6 +237,7 @@ export const eating: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'buono' },
               { lang: 'KR', text: '맛있다', pronunciation: 'masitda' },
               { lang: 'JP', text: 'おいしい', pronunciation: 'oishii' },
+              { lang: 'ES', text: 'rico' },
             ],
           },
         ],
@@ -240,6 +254,7 @@ export const eating: FlashcardsType<'phrase'> = {
           IT: 'Un altro, per favore',
           KR: '하나 더 주세요',
           JP: 'もう一つください',
+          ES: 'Otro, por favor',
         },
         pronunciation: {
           CN: 'zài lái yí ge',
@@ -255,6 +270,7 @@ export const eating: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'altro' },
               { lang: 'KR', text: '더', pronunciation: 'deo' },
               { lang: 'JP', text: 'もう', pronunciation: 'mō' },
+              { lang: 'ES', text: 'otro' },
             ],
           },
           {
@@ -280,6 +296,7 @@ export const eating: FlashcardsType<'phrase'> = {
           IT: 'Sono pieno/a',
           KR: '배불러요',
           JP: 'お腹いっぱいです',
+          ES: 'Estoy lleno/a',
         },
         pronunciation: {
           CN: 'wǒ chībǎo le',
@@ -295,6 +312,7 @@ export const eating: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'pieno' },
               { lang: 'KR', text: '배부르다', pronunciation: 'baebureuda' },
               { lang: 'JP', text: 'いっぱい', pronunciation: 'ippai' },
+              { lang: 'ES', text: 'lleno' },
             ],
           },
         ],
@@ -311,6 +329,7 @@ export const eating: FlashcardsType<'phrase'> = {
           IT: 'Da portare via, per favore',
           KR: '포장해 주세요',
           JP: '持ち帰りでお願いします',
+          ES: 'Para llevar, por favor',
         },
         pronunciation: {
           CN: 'wǒ yào dàizǒu',
@@ -326,6 +345,7 @@ export const eating: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'portare via' },
               { lang: 'KR', text: '포장', pronunciation: 'pojang' },
               { lang: 'JP', text: '持ち帰り', pronunciation: 'mochikaeri' },
+              { lang: 'ES', text: 'para llevar' },
             ],
           },
         ],
@@ -342,6 +362,7 @@ export const eating: FlashcardsType<'phrase'> = {
           IT: 'Facciamo alla romana?',
           KR: '각자 계산할까요?',
           JP: '割り勘にしましょうか?',
+          ES: '¿Pagamos a medias?',
         },
         pronunciation: {
           CN: 'wǒmen fēnkāi fù ba',
@@ -357,6 +378,7 @@ export const eating: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'alla romana' },
               { lang: 'KR', text: '각자', pronunciation: 'gakja' },
               { lang: 'JP', text: '割り勘', pronunciation: 'warikan' },
+              { lang: 'ES', text: 'a medias' },
             ],
           },
         ],
@@ -373,6 +395,7 @@ export const eating: FlashcardsType<'phrase'> = {
           IT: 'Offro io',
           KR: '제가 살게요',
           JP: '私がおごります',
+          ES: 'Invito yo',
         },
         pronunciation: {
           CN: 'wǒ qǐngkè',
@@ -388,6 +411,7 @@ export const eating: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'offrire' },
               { lang: 'KR', text: '사다', pronunciation: 'sada' },
               { lang: 'JP', text: 'おごる', pronunciation: 'ogoru' },
+              { lang: 'ES', text: 'invitar' },
             ],
           },
         ],

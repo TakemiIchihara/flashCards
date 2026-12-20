@@ -15,6 +15,7 @@ export const reactions: FlashcardsType<'phrase'> = {
           IT: 'Davvero?',
           KR: '정말요?',
           JP: '本当ですか?',
+          ES: '¿De verdad?',
         },
         pronunciation: {
           CN: 'zhēn de ma',
@@ -30,6 +31,7 @@ export const reactions: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'davvero' },
               { lang: 'KR', text: '정말', pronunciation: 'jeongmal' },
               { lang: 'JP', text: '本当', pronunciation: 'hontō' },
+              { lang: 'ES', text: 'de verdad' },
             ],
           },
         ],
@@ -46,6 +48,7 @@ export const reactions: FlashcardsType<'phrase'> = {
           IT: "Anch'io",
           KR: '저도요',
           JP: '私もです',
+          ES: 'Yo también',
         },
         pronunciation: {
           CN: 'wǒ yě shì',
@@ -61,6 +64,7 @@ export const reactions: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'anche' },
               { lang: 'KR', text: '도', pronunciation: 'do' },
               { lang: 'JP', text: 'も', pronunciation: 'mo' },
+              { lang: 'ES', text: 'también' },
             ],
           },
         ],
@@ -77,6 +81,7 @@ export const reactions: FlashcardsType<'phrase'> = {
           IT: 'Ah, capisco',
           KR: '아, 그렇군요',
           JP: 'なるほど',
+          ES: 'Ah, ya veo',
         },
         pronunciation: {
           CN: 'yuánlái rúcǐ',
@@ -97,6 +102,7 @@ export const reactions: FlashcardsType<'phrase'> = {
           IT: 'Che bello!',
           KR: '잘됐네요!',
           JP: 'よかったですね!',
+          ES: '¡Genial!',
         },
         pronunciation: {
           CN: 'tài hǎo le',
@@ -109,6 +115,7 @@ export const reactions: FlashcardsType<'phrase'> = {
             meaning: [
               { lang: 'DE', text: 'toll' },
               { lang: 'IT', text: 'bello' },
+              { lang: 'ES', text: 'genial' },
             ],
           },
         ],
@@ -125,6 +132,7 @@ export const reactions: FlashcardsType<'phrase'> = {
           IT: 'Che peccato',
           KR: '아쉽네요',
           JP: '残念ですね',
+          ES: '¡Qué pena!',
         },
         pronunciation: {
           CN: 'tài kěxī le',
@@ -139,6 +147,7 @@ export const reactions: FlashcardsType<'phrase'> = {
               { lang: 'CN', text: '可惜', pronunciation: 'kěxī' },
               { lang: 'IT', text: 'peccato' },
               { lang: 'JP', text: '残念', pronunciation: 'zannen' },
+              { lang: 'ES', text: 'pena' },
             ],
           },
         ],
@@ -155,6 +164,7 @@ export const reactions: FlashcardsType<'phrase'> = {
           IT: 'Certo',
           KR: '물론이죠',
           JP: 'もちろんです',
+          ES: 'Claro',
         },
         pronunciation: {
           CN: 'dāngrán',
@@ -175,6 +185,7 @@ export const reactions: FlashcardsType<'phrase'> = {
           IT: 'Penso di sì',
           KR: '그런 것 같아요',
           JP: 'そう思います',
+          ES: 'Creo que sí',
         },
         pronunciation: {
           CN: 'wǒ juéde shì',
@@ -189,6 +200,7 @@ export const reactions: FlashcardsType<'phrase'> = {
               { lang: 'CN', text: '觉得', pronunciation: 'juéde' },
               { lang: 'IT', text: 'pensare' },
               { lang: 'JP', text: '思う', pronunciation: 'omou' },
+              { lang: 'ES', text: 'creer' },
             ],
           },
         ],
@@ -205,6 +217,7 @@ export const reactions: FlashcardsType<'phrase'> = {
           IT: 'Non credo',
           KR: '아닌 것 같아요',
           JP: 'そうは思いません',
+          ES: 'Creo que no',
         },
         pronunciation: {
           CN: 'wǒ bú zhème juéde',
@@ -212,7 +225,13 @@ export const reactions: FlashcardsType<'phrase'> = {
           JP: 'sō wa omoimasen',
         },
         usedNewWords: [
-          { word: 'believe', meaning: [{ lang: 'IT', text: 'credere' }] },
+          {
+            word: 'believe',
+            meaning: [
+              { lang: 'IT', text: 'credere' },
+              { lang: 'ES', text: 'creer' },
+            ],
+          },
         ],
       },
     },
@@ -227,6 +246,7 @@ export const reactions: FlashcardsType<'phrase'> = {
           IT: 'Cosa ne pensa?',
           KR: '어떻게 생각해요?',
           JP: 'どう思いますか?',
+          ES: '¿Qué le parece?',
         },
         pronunciation: {
           CN: 'nín juéde zěnmeyàng',
@@ -242,6 +262,7 @@ export const reactions: FlashcardsType<'phrase'> = {
               { lang: 'IT', text: 'cosa' },
               { lang: 'KR', text: '어떻게', pronunciation: 'eotteoke' },
               { lang: 'JP', text: 'どう', pronunciation: 'dō' },
+              { lang: 'ES', text: 'qué' },
             ],
           },
           {
@@ -265,6 +286,7 @@ export const reactions: FlashcardsType<'phrase'> = {
           IT: 'Va bene',
           KR: '좋아요',
           JP: 'いいですね',
+          ES: 'Me parece bien',
         },
         pronunciation: {
           CN: 'hǎo a',
@@ -285,6 +307,7 @@ export const reactions: FlashcardsType<'phrase'> = {
           IT: 'Esatto',
           KR: '맞아요',
           JP: 'その通りです',
+          ES: 'Exacto',
         },
         pronunciation: {
           CN: 'méi cuò',
@@ -305,6 +328,7 @@ export const reactions: FlashcardsType<'phrase'> = {
           IT: 'Forse',
           KR: '아마도요',
           JP: 'たぶん',
+          ES: 'Quizás',
         },
         pronunciation: {
           CN: 'yěxǔ',

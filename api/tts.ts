@@ -4,6 +4,7 @@ const VOICES = {
   DE: { languageCode: 'de-DE', name: 'de-DE-Chirp3-HD-Algieba' },
   CN: { languageCode: 'cmn-CN', name: 'cmn-CN-Chirp3-HD-Iapetus' },
   IT: { languageCode: 'it-IT', name: 'it-IT-Chirp3-HD-Iapetus' },
+  ES: { languageCode: 'es-ES', name: 'es-ES-Chirp3-HD-Iapetus' },
   KR: { languageCode: 'ko-KR', name: 'ko-KR-Chirp3-HD-Iapetus' },
   JP: { languageCode: 'ja-JP', name: 'ja-JP-Chirp3-HD-Alnilam' },
 } as const

@@ -15,6 +15,7 @@ export const thingsAndPrices: FlashcardsType<'verb'> = {
           IT: 'caro',
           KR: '비싸다',
           JP: '高い',
+          ES: 'caro',
         },
         pronunciation: { CN: 'guì', KR: 'bissada', JP: 'takai' },
         examples: {
@@ -130,6 +131,28 @@ export const thingsAndPrices: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '思ったより', meaning: 'than I thought' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Es demasiado caro para mí.',
+              translation: "It's too expensive for me.",
+              usedNewWords: [{ word: 'demasiado', meaning: 'too' }],
+            },
+            {
+              exPhrase: '¿Cuánto cuesta? ¿No es demasiado caro?',
+              translation: "How much is it? Isn't it too expensive?",
+              usedNewWords: [
+                { word: '¿Cuánto cuesta?', meaning: 'How much is it?' },
+              ],
+            },
+            {
+              exPhrase: '¡Aquí todo es carísimo!',
+              translation: 'Everything is super expensive here!',
+              usedNewWords: [
+                { word: 'todo', meaning: 'everything' },
+                { word: '-ísimo', meaning: 'super / very' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -145,6 +168,7 @@ export const thingsAndPrices: FlashcardsType<'verb'> = {
           IT: 'economico',
           KR: '싸다',
           JP: '安い',
+          ES: 'barato',
         },
         pronunciation: { CN: 'piányi', KR: 'ssada', JP: 'yasui' },
         examples: {
@@ -264,6 +288,26 @@ export const thingsAndPrices: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '一番', meaning: 'the most' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¡Es muy barato!',
+              translation: "It's really cheap!",
+              usedNewWords: [{ word: 'muy', meaning: 'very / really' }],
+            },
+            {
+              exPhrase: '¿Tienen algo más barato?',
+              translation: 'Do you have anything cheaper?',
+              usedNewWords: [{ word: 'más', meaning: 'more' }],
+            },
+            {
+              exPhrase: '¿Dónde se come bien y barato?',
+              translation: 'Where can you eat well for cheap?',
+              usedNewWords: [
+                { word: 'dónde', meaning: 'where' },
+                { word: 'se come', meaning: 'one eats / you eat' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -279,6 +323,7 @@ export const thingsAndPrices: FlashcardsType<'verb'> = {
           IT: 'grande',
           KR: '크다',
           JP: '大きい',
+          ES: 'grande',
         },
         pronunciation: { CN: 'dà', KR: 'keuda', JP: 'ookii' },
         examples: {
@@ -390,6 +435,29 @@ export const thingsAndPrices: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '方', meaning: 'the one (of two)' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¿Lo tiene en una talla más grande?',
+              translation: 'Do you have it in a bigger size?',
+              usedNewWords: [{ word: 'talla', meaning: 'size' }],
+            },
+            {
+              exPhrase: 'Estos zapatos me quedan grandes.',
+              translation: 'These shoes are too big on me.',
+              usedNewWords: [
+                { word: 'zapatos', meaning: 'shoes' },
+                {
+                  word: 'quedar grande',
+                  meaning: 'to be too big (on someone)',
+                },
+              ],
+            },
+            {
+              exPhrase: '¡Qué casa tan grande!',
+              translation: 'What a big house!',
+              usedNewWords: [{ word: 'casa', meaning: 'house' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -405,6 +473,7 @@ export const thingsAndPrices: FlashcardsType<'verb'> = {
           IT: 'piccolo',
           KR: '작다',
           JP: '小さい',
+          ES: 'pequeño',
         },
         pronunciation: { CN: 'xiǎo', KR: 'jakda', JP: 'chiisai' },
         examples: {
@@ -527,6 +596,26 @@ export const thingsAndPrices: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Esta chaqueta me queda pequeña.',
+              translation: 'This jacket is too small on me.',
+              usedNewWords: [{ word: 'chaqueta', meaning: 'jacket' }],
+            },
+            {
+              exPhrase: 'Quiero la ración pequeña.',
+              translation: "I'll have the small portion.",
+              usedNewWords: [{ word: 'ración', meaning: 'portion' }],
+            },
+            {
+              exPhrase: 'El piso es pequeño pero acogedor.',
+              translation: 'The apartment is small but cozy.',
+              usedNewWords: [
+                { word: 'piso', meaning: 'apartment' },
+                { word: 'acogedor', meaning: 'cozy' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -542,6 +631,7 @@ export const thingsAndPrices: FlashcardsType<'verb'> = {
           IT: 'nuovo',
           KR: '새',
           JP: '新しい',
+          ES: 'nuevo',
         },
         pronunciation: { CN: 'xīn', KR: 'sae', JP: 'atarashii' },
         examples: {
@@ -656,6 +746,31 @@ export const thingsAndPrices: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¿Es nuevo? ¡Te queda genial!',
+              translation: 'Is that new? It looks great on you!',
+              usedNewWords: [
+                {
+                  word: 'quedar genial',
+                  meaning: 'to look great (on someone)',
+                },
+              ],
+            },
+            {
+              exPhrase: 'Necesito un móvil nuevo.',
+              translation: 'I need a new phone.',
+              usedNewWords: [
+                { word: 'necesitar', meaning: 'to need' },
+                { word: 'móvil', meaning: 'mobile phone' },
+              ],
+            },
+            {
+              exPhrase: '¿Qué hay de nuevo?',
+              translation: "What's new?",
+              usedNewWords: [],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -671,6 +786,7 @@ export const thingsAndPrices: FlashcardsType<'verb'> = {
           IT: 'vecchio',
           KR: '오래되다',
           JP: '古い',
+          ES: 'viejo',
         },
         pronunciation: { CN: 'jiù', KR: 'oraedoeda', JP: 'furui' },
         examples: {
@@ -783,6 +899,32 @@ export const thingsAndPrices: FlashcardsType<'verb'> = {
               romanized: 'Kono gyuunyuu, furuku nai?',
               translation: "Isn't this milk old?",
               usedNewWords: [{ word: '牛乳', meaning: 'milk' }],
+            },
+          ],
+          ES: [
+            {
+              exPhrase: 'Mi móvil ya está viejo.',
+              translation: 'My phone is old by now.',
+              usedNewWords: [
+                { word: 'móvil', meaning: 'mobile phone' },
+                { word: 'ya', meaning: 'by now / already' },
+              ],
+            },
+            {
+              exPhrase: 'Esta camiseta es vieja, pero me encanta.',
+              translation: 'This T-shirt is old, but I love it.',
+              usedNewWords: [
+                { word: 'camiseta', meaning: 'T-shirt' },
+                { word: 'encantar', meaning: 'to love' },
+              ],
+            },
+            {
+              exPhrase: 'La versión vieja era mejor.',
+              translation: 'The old version was better.',
+              usedNewWords: [
+                { word: 'versión', meaning: 'version' },
+                { word: 'mejor', meaning: 'better' },
+              ],
             },
           ],
         },

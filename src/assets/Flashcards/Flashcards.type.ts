@@ -1,5 +1,5 @@
 // when you want to create a type using the content of an array, define the array first and turn it into a type
-export const LANGUAGE_CODES = ['DE', 'CN', 'IT', 'KR', 'JP'] as const
+export const LANGUAGE_CODES = ['DE', 'CN', 'IT', 'ES', 'KR', 'JP'] as const
 export type LanguageCodesType = (typeof LANGUAGE_CODES)[number]
 
 export type LanguageOptionsType = 'noun' | Exclude<LanguageCodesType, 'JP'>
@@ -59,6 +59,7 @@ export type WordExample = {
 const ART = {
   DE: { m: 'der', f: 'die', n: 'das' },
   IT: { m: 'il', f: 'la' },
+  ES: { m: 'el', f: 'la' },
 } as const
 
 type ArtLang = keyof typeof ART

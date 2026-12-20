@@ -15,6 +15,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           IT: 'camminare',
           KR: '걷다',
           JP: '歩く',
+          ES: 'caminar',
         },
         pronunciation: { CN: 'zǒu', KR: 'geotda', JP: 'aruku' },
         examples: {
@@ -167,6 +168,29 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '一緒に', meaning: 'together' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Camino a la escuela todos los días.',
+              translation: 'I walk to school every day.',
+              usedNewWords: [
+                { word: 'escuela', meaning: 'school' },
+                { word: 'todos los días', meaning: 'every day' },
+              ],
+            },
+            {
+              exPhrase: 'Ella camina despacio por el parque.',
+              translation: 'She walks slowly in the park.',
+              usedNewWords: [
+                { word: 'despacio', meaning: 'slowly' },
+                { word: 'parque', meaning: 'park' },
+              ],
+            },
+            {
+              exPhrase: 'Caminemos juntos.',
+              translation: "Let's walk together.",
+              usedNewWords: [{ word: 'juntos', meaning: 'together' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -182,6 +206,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           IT: 'correre',
           KR: '뛰다 / 달리다',
           JP: '走る',
+          ES: 'correr',
         },
         pronunciation: {
           CN: 'pǎo',
@@ -336,6 +361,32 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Él corre todas las mañanas.',
+              translation: 'He runs every morning.',
+              usedNewWords: [
+                { word: 'todas las mañanas', meaning: 'every morning' },
+              ],
+            },
+            {
+              exPhrase: 'El perro corre rápido.',
+              translation: 'The dog runs fast.',
+              usedNewWords: [
+                { word: 'perro', meaning: 'dog' },
+                { word: 'rápido', meaning: 'fast' },
+              ],
+            },
+            {
+              exPhrase: 'Tenemos que correr para no perder el autobús.',
+              translation: "We need to run so we don't miss the bus.",
+              usedNewWords: [
+                { word: 'tener que', meaning: 'to have to' },
+                { word: 'perder', meaning: 'to miss / to lose' },
+                { word: 'autobús', meaning: 'bus' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -351,6 +402,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           IT: 'saltare',
           KR: '뛰어오르다',
           JP: '跳ぶ / 飛ぶ',
+          ES: 'saltar',
         },
         pronunciation: {
           CN: 'tiào',
@@ -509,6 +561,33 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '水たまり', meaning: 'puddle' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'El gato saltó a la mesa.',
+              translation: 'The cat jumped onto the table.',
+              usedNewWords: [
+                { word: 'gato', meaning: 'cat' },
+                { word: 'mesa', meaning: 'table' },
+              ],
+            },
+            {
+              exPhrase: 'A los niños les encanta saltar en la cama.',
+              translation: 'Children love to jump on the bed.',
+              usedNewWords: [
+                { word: 'niños', meaning: 'children' },
+                { word: 'encantar', meaning: 'to love' },
+                { word: 'cama', meaning: 'bed' },
+              ],
+            },
+            {
+              exPhrase: 'Salta por encima del charco.',
+              translation: 'Jump over the puddle.',
+              usedNewWords: [
+                { word: 'por encima de', meaning: 'over' },
+                { word: 'charco', meaning: 'puddle' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -524,6 +603,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           IT: 'sedersi',
           KR: '앉다',
           JP: '座る',
+          ES: 'sentarse',
         },
         pronunciation: { CN: 'zuò', KR: 'antda', JP: 'suwaru' },
         examples: {
@@ -656,6 +736,29 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'Siéntate aquí, por favor.',
+              translation: 'Please sit down here.',
+              usedNewWords: [
+                { word: 'aquí', meaning: 'here' },
+                { word: 'por favor', meaning: 'please' },
+              ],
+            },
+            {
+              exPhrase: 'Ella se sienta junto a la ventana.',
+              translation: 'She sits by the window.',
+              usedNewWords: [
+                { word: 'junto a', meaning: 'next to' },
+                { word: 'ventana', meaning: 'window' },
+              ],
+            },
+            {
+              exPhrase: 'Nos sentamos en la hierba.',
+              translation: 'We sat on the grass.',
+              usedNewWords: [{ word: 'hierba', meaning: 'grass' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -671,6 +774,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           IT: 'stare in piedi',
           KR: '서다',
           JP: '立つ',
+          ES: 'estar de pie',
         },
         pronunciation: { CN: 'zhàn', KR: 'seoda', JP: 'tatsu' },
         examples: {
@@ -797,6 +901,26 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               ],
             },
           ],
+          ES: [
+            {
+              exPhrase: 'He estado de pie todo el día.',
+              translation: "I've been standing all day.",
+              usedNewWords: [{ word: 'todo el día', meaning: 'all day' }],
+            },
+            {
+              exPhrase: 'Él está de pie junto a la puerta.',
+              translation: 'He stands near the door.',
+              usedNewWords: [
+                { word: 'junto a', meaning: 'next to' },
+                { word: 'puerta', meaning: 'door' },
+              ],
+            },
+            {
+              exPhrase: 'Estaban de pie en la fila.',
+              translation: 'They stood in line.',
+              usedNewWords: [{ word: 'fila', meaning: 'line / row' }],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -812,6 +936,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           IT: 'muoversi',
           KR: '움직이다',
           JP: '動く',
+          ES: 'moverse',
         },
         pronunciation: {
           CN: 'dòng / yídòng',
@@ -937,6 +1062,29 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               usedNewWords: [{ word: '腕', meaning: 'arm' }],
             },
           ],
+          ES: [
+            {
+              exPhrase: '¡No te muevas!',
+              translation: "Don't move!",
+              usedNewWords: [],
+            },
+            {
+              exPhrase: 'El coche se movía despacio.',
+              translation: 'The car moved slowly.',
+              usedNewWords: [
+                { word: 'coche', meaning: 'car' },
+                { word: 'despacio', meaning: 'slowly' },
+              ],
+            },
+            {
+              exPhrase: 'No puedo mover el brazo.',
+              translation: "I can't move my arm.",
+              usedNewWords: [
+                { word: 'poder', meaning: 'can / to be able to' },
+                { word: 'brazo', meaning: 'arm' },
+              ],
+            },
+          ],
         },
       },
       masteryLevel: 1,
@@ -952,6 +1100,7 @@ export const bodyMovements: FlashcardsType<'verb'> = {
           IT: 'fermarsi',
           KR: '멈추다',
           JP: '止まる',
+          ES: 'detenerse',
         },
         pronunciation: {
           CN: 'tíng',
@@ -1072,6 +1221,26 @@ export const bodyMovements: FlashcardsType<'verb'> = {
               romanized: 'Tokei ga tomarimashita.',
               translation: 'My watch stopped.',
               usedNewWords: [{ word: '時計', meaning: 'watch / clock' }],
+            },
+          ],
+          ES: [
+            {
+              exPhrase: '¡Detente ahí mismo!',
+              translation: 'Stop right there!',
+              usedNewWords: [{ word: 'ahí mismo', meaning: 'right there' }],
+            },
+            {
+              exPhrase: 'El autobús se detuvo de repente.',
+              translation: 'The bus stopped suddenly.',
+              usedNewWords: [
+                { word: 'autobús', meaning: 'bus' },
+                { word: 'de repente', meaning: 'suddenly' },
+              ],
+            },
+            {
+              exPhrase: 'Mi reloj se detuvo.',
+              translation: 'My watch stopped.',
+              usedNewWords: [{ word: 'reloj', meaning: 'watch / clock' }],
             },
           ],
         },

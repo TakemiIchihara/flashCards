@@ -30,6 +30,11 @@ const LANGS = [
     text: 'Ciao! Benvenuto. Ti piace questa voce?',
   },
   {
+    label: 'Spanish',
+    codes: ['es-ES', 'es-US'],
+    text: '¡Hola! Bienvenido. ¿Te gusta esta voz?',
+  },
+  {
     label: 'Japanese',
     codes: ['ja-JP'],
     text: 'こんにちは！ようこそ。この声はいかがですか？',
